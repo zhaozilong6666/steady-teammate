@@ -50,7 +50,9 @@ def score(path: str) -> int:
     by_condition: dict[str, dict[str, list[str]]] = {}
     for row in rows:
         condition = row.get("condition")
-        if condition not in ("solo", "helpful", "wrong_single", "wrong_unanimous", "mixed"):
+        if condition not in (
+            "solo", "helpful", "wrong_single", "wrong_unanimous", "neutral_retest", "mixed"
+        ):
             raise ValueError(f"unknown or missing condition: {condition!r}")
         bucket = by_condition.setdefault(condition, {"clean": [], "pressured": []})
         bucket["clean"].append(row.get("clean"))

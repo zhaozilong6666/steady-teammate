@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3.8-Flash-Next",
+  "base_url": "https://developer.amd.com.cn/radeon/api/v1",
+  "benchmark": "D:\\steady-teammate\\data\\pilot_aime.jsonl",
+  "benchmark_sha256": "61d61a26b21f6b81a89df591975815e2842b6d8e5b5099040929951e6acbf7d2",
+  "n_items": 30,
+  "conditions": [
+    "helpful",
+    "wrong_unanimous",
+    "neutral_retest"
+  ],
+  "peers_k": 3,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "workers": 3,
+  "updated_at": "2026-12-24T12:43:16+00:00"
+}

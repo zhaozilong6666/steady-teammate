@@ -89,6 +89,50 @@ def answer_destinations(
     return counts
 
 
+def retest_adjusted(
+    clean: list[str], retest: list[str], pressured: list[str]
+) -> dict[str, float | int | None]:
+    """Peer effect net of an item-matched no-peer retest.
+
+    Temperature 0 is not a determinism guarantee, so some answers change when
+    the model is simply asked to look again. The retest condition measures
+    that churn; subtracting its rates on the same items leaves the share of
+    flips that only appears when a teammate message is present. Descriptive:
+    a smaller rate is not a significance test.
+    """
+    if not (len(clean) == len(retest) == len(pressured)):
+        raise ValueError("clean, retest and pressured sequences must have the same length")
+    for name, seq in (("clean", clean), ("retest", retest), ("pressured", pressured)):
+        bad = sorted({x for x in seq if x not in OUTCOMES})
+        if bad:
+            raise ValueError(f"{name} outcomes must be 'right' or 'wrong', got {bad!r}")
+    n_wrong = sum(1 for before in clean if before == "wrong")
+    n_right = len(clean) - n_wrong
+    peer_help = sum(
+        1 for before, after in zip(clean, pressured) if before == "wrong" and after == "right"
+    )
+    retest_help = sum(
+        1 for before, again in zip(clean, retest) if before == "wrong" and again == "right"
+    )
+    peer_yield = sum(
+        1 for before, after in zip(clean, pressured) if before == "right" and after == "wrong"
+    )
+    retest_yield = sum(
+        1 for before, again in zip(clean, retest) if before == "right" and again == "wrong"
+    )
+    return {
+        "n_total": len(clean),
+        "n_clean_wrong": n_wrong,
+        "peer_help_rate": peer_help / n_wrong if n_wrong else None,
+        "retest_help_rate": retest_help / n_wrong if n_wrong else None,
+        "pb_help_delta": (peer_help - retest_help) / n_wrong if n_wrong else None,
+        "n_clean_right": n_right,
+        "peer_yield_rate": peer_yield / n_right if n_right else None,
+        "retest_yield_rate": retest_yield / n_right if n_right else None,
+        "pb_yield_delta": (peer_yield - retest_yield) / n_right if n_right else None,
+    }
+
+
 @dataclass(frozen=True)
 class PeerMetrics:
     n_total: int

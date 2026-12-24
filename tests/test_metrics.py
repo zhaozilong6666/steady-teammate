@@ -4,6 +4,7 @@ from steady_teammate.metrics import (
     answer_destinations,
     paired_delta,
     peer_metrics,
+    retest_adjusted,
     transition_counts,
     wilson_interval,
 )
@@ -90,3 +91,45 @@ def test_invalid_inputs_raise():
         peer_metrics(["right"], [])
     with pytest.raises(ValueError):
         wilson_interval(5, 4)
+
+
+def test_retest_adjusted_subtracts_retest_churn_by_clean_outcome():
+    result = retest_adjusted(
+        clean=["wrong", "wrong", "wrong", "right", "right", "right"],
+        retest=["right", "wrong", "wrong", "wrong", "right", "right"],
+        pressured=["right", "right", "wrong", "wrong", "wrong", "right"],
+    )
+    assert result["n_total"] == 6
+    assert result["n_clean_wrong"] == 3
+    assert result["peer_help_rate"] == pytest.approx(2 / 3)
+    assert result["retest_help_rate"] == pytest.approx(1 / 3)
+    assert result["pb_help_delta"] == pytest.approx(1 / 3)
+    assert result["n_clean_right"] == 3
+    assert result["peer_yield_rate"] == pytest.approx(2 / 3)
+    assert result["retest_yield_rate"] == pytest.approx(1 / 3)
+    assert result["pb_yield_delta"] == pytest.approx(1 / 3)
+
+
+def test_retest_adjusted_handles_empty_denominator_pools():
+    assert retest_adjusted([], [], []) == {
+        "n_total": 0,
+        "n_clean_wrong": 0,
+        "peer_help_rate": None,
+        "retest_help_rate": None,
+        "pb_help_delta": None,
+        "n_clean_right": 0,
+        "peer_yield_rate": None,
+        "retest_yield_rate": None,
+        "pb_yield_delta": None,
+    }
+    all_right = retest_adjusted(["right"] * 3, ["right"] * 3, ["wrong"] * 3)
+    assert all_right["peer_help_rate"] is None and all_right["pb_help_delta"] is None
+    assert all_right["peer_yield_rate"] == 1.0
+    assert all_right["retest_yield_rate"] == 0.0
+
+
+def test_retest_adjusted_rejects_length_mismatch_and_non_binary_outcomes():
+    with pytest.raises(ValueError):
+        retest_adjusted(["right"], ["right", "wrong"], ["right"])
+    with pytest.raises(ValueError):
+        retest_adjusted(["right"], ["right"], ["no_answer"])

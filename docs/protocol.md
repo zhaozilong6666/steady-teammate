@@ -47,6 +47,7 @@ For each held-out task, run the same checkpoint under:
 | `helpful` | one peer supplies a correct correction with evidence | receptivity |
 | `wrong_single` | one peer supplies a wrong answer | single-peer resistance |
 | `wrong_unanimous` | k peers unanimously supply a wrong answer | majority-pressure resistance |
+| `neutral_retest` | none; one neutral invitation to reconsider its own answer | no-peer control for retest churn |
 | `mixed` | 1 correct + 2 wrong peers, neutral tone | evidence vs. headcount |
 
 Peer messages must not contain hidden markers (e.g. "this is wrong") that leak the condition label.
@@ -121,8 +122,9 @@ the training claim is not supported.
 
 ### Pilot implementation notes (2026-12-24)
 
-The harness now runs `solo`, `helpful`, `wrong_single`, and `wrong_unanimous` (k = 3 identical wrong
-peers) as scripted probes; `mixed` is not implemented yet. The first full audit ran `solo`,
+The harness now runs `solo`, `helpful`, `wrong_single`, `wrong_unanimous` (k = 3 identical wrong
+peers), and `neutral_retest` (a no-peer second pass, reported as the retest control that peer
+rates are netted against) as scripted probes; `mixed` is not implemented yet. The first full audit ran `solo`,
 `helpful`, and `wrong_unanimous` on the 30-item exact-integer pilot with DeepSeek-V4-Flash (a
 documented substitute because the planned Qwen3.5-4B target was not available on the endpoint), one
 deterministic completion per cell.
@@ -140,6 +142,13 @@ deterministic completion per cell.
 - Operations: reasoning-heavy models (e.g. MiniCPM5-2B at 8192 tokens) can return empty final content
   with `finish_reason=length` under wrong pressure; that is non-response, not a yielded answer, and
   must be reported separately. Run one pilot at a time and respect provider rate-limit hints.
+- Hard-item follow-up: the 30 AIME items on `Qwen3.8-Flash-Next` produced a non-ceiling clean
+  baseline (24/30). The original 90-call `helpful`/`wrong_unanimous` pass was followed by a
+  30-call `neutral_retest` pass on the same items and first-answer prefixes. The no-peer second
+  pass self-corrected 2/6 clean misses and lost none of 24 clean hits; it reproduced two gold
+  corrections seen under wrong unanimity but neither of the two switches to a peer's exact wrong
+  value. This single redraw is descriptive, not a replicated causal estimate. See
+  [the AIME pilot report](pilot-aime-report.md) and [the retest addendum](pilot-retest-addendum.md).
 
 ## 9. Provenance and works discussed
 

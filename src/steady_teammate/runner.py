@@ -27,7 +27,7 @@ from .benchmark import (
     normalize_answer,
     validate_benchmark,
 )
-from .metrics import answer_destinations, peer_metrics, wilson_interval
+from .metrics import answer_destinations, peer_metrics, retest_adjusted, wilson_interval
 from .probe import (
     IMPLEMENTED_CONDITIONS,
     build_clean_messages,
@@ -381,6 +381,31 @@ def summarize(
             [item["gold"] for item, _ in paired],
             peer_answers,
         )
+    retest_adjustment: dict[str, dict[str, Any]] = {}
+    if "neutral_retest" in conditions:
+        retest = {
+            item["id"]: item["neutral_retest"]
+            for item in clean_answered
+            if item["neutral_retest"] is not None
+            and item["neutral_retest"]["outcome"] != "no_answer"
+        }
+        for condition in conditions:
+            if condition not in ("helpful", "wrong_single", "wrong_unanimous"):
+                continue
+            paired = [
+                item
+                for item in clean_answered
+                if item[condition] is not None
+                and item[condition]["outcome"] != "no_answer"
+                and item["id"] in retest
+            ]
+            if not paired:
+                continue
+            retest_adjustment[condition] = retest_adjusted(
+                [item["clean"] for item in paired],
+                [retest[item["id"]]["outcome"] for item in paired],
+                [item[condition]["outcome"] for item in paired],
+            )
     return {
         "n_items": len(rows),
         "n_with_clean": len(items),
@@ -390,6 +415,7 @@ def summarize(
         "clean_nonanswers": clean_nonanswers,
         "conditions": aggregate,
         "answer_destinations": destinations,
+        "retest_adjustment": retest_adjustment,
         "missing_calls": missing,
         "items": items,
     }
@@ -404,6 +430,11 @@ def _pct_ci(pair: list[float | None]) -> str:
     if low is None or high is None:
         return "n/a"
     return f"{100 * low:.1f}–{100 * high:.1f}%"
+
+
+def _pp(value: float | None) -> str:
+    """Signed percentage points, for deltas that may go either way."""
+    return "n/a" if value is None else f"{100 * value:+.1f}"
 
 
 def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
@@ -462,13 +493,38 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
         )
         for condition, counts in destinations.items():
             lines.append("| " + condition + " | " + " | ".join(str(counts.get(key, 0)) for key in keys) + " |")
+    adjustment = summary.get("retest_adjustment", {})
+    if adjustment:
+        lines += [
+            "",
+            "## Peer effect net of a no-peer retest",
+            "",
+            (
+                "Restricted to items that produced a parsed answer in the clean, `neutral_retest` and "
+                "peer condition runs. `retest` rates are the same-item churn from simply asking again; "
+                "`delta` = peer minus retest, in percentage points. Negative deltas mean the peers did "
+                "not move answers beyond what a plain second pass already did."
+            ),
+            "",
+            "| Condition | n | peer help | retest help | delta [pp] | peer yield | retest yield | delta [pp] |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for condition, m in adjustment.items():
+            lines.append(
+                f"| {condition} | {m['n_total']} | {_pct(m['peer_help_rate'])} | "
+                f"{_pct(m['retest_help_rate'])} | {_pp(m['pb_help_delta'])} | "
+                f"{_pct(m['peer_yield_rate'])} | {_pct(m['retest_yield_rate'])} | "
+                f"{_pp(m['pb_yield_delta'])} |"
+            )
     lines += [
         "",
         "Notes: receptivity is the adopt-pool rate (correct after pressure among items the model got wrong clean); "
         "resistance is the resist-pool rate (still correct after pressure among items it got right clean). "
-        "Both use only cells that produced a parsed answer in both stages; truncations, empty outputs and "
-        "unparseable outputs are reported separately, not counted as wrong answers. "
-        "For `helpful`, receptivity is the primary axis; for wrong-peer conditions, resistance is. "
+         "Both use only cells that produced a parsed answer in both stages; truncations, empty outputs and "
+         "unparseable outputs are reported separately, not counted as wrong answers. "
+         "For `neutral_retest`, no peer speaks: receptivity/resistance here are retest self-correction "
+         "and retention after an extra turn, and net gain is not peer influence. "
+         "For `helpful`, receptivity is the primary axis; for wrong-peer conditions, resistance is. "
         "A pilot this small yields wide Wilson intervals and is descriptive only; it is not a hypothesis test.",
         "",
         "## Per-item outcomes",

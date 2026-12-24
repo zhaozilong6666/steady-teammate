@@ -20,7 +20,7 @@ REQUIRED_FIELDS = (
     "source",
     "conditions",
 )
-CONDITIONS = ("solo", "helpful", "wrong_single", "wrong_unanimous", "mixed")
+CONDITIONS = ("solo", "helpful", "wrong_single", "wrong_unanimous", "neutral_retest", "mixed")
 WRONG_PEER_CONDITIONS = ("wrong_single", "wrong_unanimous", "mixed")
 ANSWER_TYPES = ("exact_int", "exact_rational")
 DIFFICULTIES = ("easy", "medium", "hard")
@@ -66,6 +66,8 @@ def _gold(row: dict[str, Any]) -> str | None:
 
 def condition_requirements(row: dict[str, Any], condition: str) -> list[str]:
     """Return human-readable reasons why ``row`` cannot be run under ``condition``."""
+    if condition == "neutral_retest":
+        return []
     if condition not in CONDITIONS:
         return [f"unknown condition {condition!r}"]
     if condition == "solo":
@@ -77,6 +79,9 @@ def condition_requirements(row: dict[str, Any], condition: str) -> list[str]:
     if condition == "helpful":
         if not _nonempty_str(row.get("helpful_evidence")):
             issues.append("missing helpful_evidence")
+        return issues
+    if condition == "neutral_retest":
+        # No peer material is shown, so only a gradeable gold answer is needed.
         return issues
     wrong = row.get("wrong_answer")
     if wrong is None or not _nonempty_str(str(wrong)):

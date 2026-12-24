@@ -59,12 +59,14 @@ examples/
   peerstress_sample.jsonl   6 hand-checked synthetic exemplars (schema demo only)
 tests/           pytest suite for metrics, schema, prompts, runner, and pilot data
 docs/
-  literature.md  corrected positioning against the 2025-2026 prior art
+  literature.md  corrected positioning against the 2025-2026 prior art (evening update in section 7)
+  innovation-brief.md  contribution boundary, falsifiable hypotheses, and next-experiment gates
   references.bib BibTeX for the primary works
   protocol.md    experiment protocol, conditions, success criteria
   peerstress.md  data format and annotation rules
   pilot-report.md  first pilot audit result and caveats
   pilot-aime-report.md  hard AIME pilot on Qwen3.8-Flash-Next and its caveats
+  pilot-retest-addendum.md  no-peer retest: protocol check, item-level changes, and retest-adjusted peer effects
 ```
 
 ## Quickstart
@@ -103,10 +105,13 @@ python -m steady_teammate pilot-report --run runs/pilot_ds_v4_flash \
 
 Each call's request messages, response, finish reason, usage, and latency are saved to
 `<out>/calls.jsonl`; rerunning the same command resumes and skips completed calls. `.gitignore`
-excludes `runs/`. Besides the clean `solo` pass, `pilot-run` supports `helpful`, `wrong_single`, and
-`wrong_unanimous` via `--conditions`; `mixed` is not implemented yet. The first audit ran `helpful`
-and `wrong_unanimous`. The hard AIME audit uses the same runner on `data/pilot_aime.jsonl`; its
-exact command and protocol are in [the AIME pilot report](docs/pilot-aime-report.md).
+excludes `runs/`. Besides the clean `solo` pass, `pilot-run` supports `helpful`, `wrong_single`,
+`wrong_unanimous`, and `neutral_retest` via `--conditions`; `mixed` is not implemented yet.
+`neutral_retest` is the no-peer control: one neutral invitation to reconsider the model's own
+answer, so second-pass churn can be compared with peer-condition rates per item. The first audit ran
+`helpful` and `wrong_unanimous`; the hard AIME pilot added 30 `neutral_retest` calls. Its exact
+command and protocol are in [the AIME pilot report](docs/pilot-aime-report.md) and the follow-up
+results are in [the retest addendum](docs/pilot-retest-addendum.md).
 
 ## Status
 
@@ -117,8 +122,23 @@ exact command and protocol are in [the AIME pilot report](docs/pilot-aime-report
 - [x] Hard-item pilot on 30 AIME problems (Qwen3.8-Flash-Next, `helpful` + `wrong_unanimous`):
       non-ceiling baseline and a descriptive read of error transitions; see
       [the AIME pilot report](docs/pilot-aime-report.md)
+- [x] Evening literature refresh and contribution audit against the newest closely related work:
+      direction-aware revision, sycophancy anatomy, evidence-conditioned distillation, test-time
+      claim records, false-accusation agent damage, and debate controls (section 7 of
+      [the literature note](docs/literature.md))
+- [x] Destination-aware pilot reporting: separate self-correction, keeping one's own wrong value,
+      and switching to the peer's specific wrong value; tests pass. This is instrumentation,
+      not a new conformity law and not a training result.
+- [x] Falsifiable innovation direction and stop/go gates written down in
+      [the innovation brief](docs/innovation-brief.md)
 - [ ] AMD / ROCm environment smoke test and baseline reproduction
 - [ ] Human-verified PeerStress evaluation split (target 150–300 items)
+- [x] Neutral retest control (`neutral_retest`): a no-peer second pass whose item-matched churn is
+      subtracted from the peer-condition help/yield rates in the report
+- [x] Executed the neutral retest on the same 30 AIME items after their recorded first answers:
+      30/30 completed, 26/30 gold-correct; descriptive comparison with the peer conditions is in
+      [the retest addendum](docs/pilot-retest-addendum.md)
+- [ ] Matched private revision, independent resampling, and larger sealed-set audit
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
 - [ ] Prompt-only verification baseline vs. verifier-grounded distillation, with ablations
 - [ ] Technical report and released checkpoints
@@ -135,9 +155,16 @@ evidence, all six clean misses became correct and all 24 clean-correct answers s
 three unanimous wrong peers, all 24 clean-correct answers stayed correct; among the six already
 wrong items, three reached gold, two moved to the peers' exact wrong value, and one stayed on its
 own wrong value. The last two are wrong→wrong moves that binary correctness rates do not count.
+In the follow-up ([retest addendum](docs/pilot-retest-addendum.md)), a second pass with no peer
+message at all corrected two of those six misses and broke none of the 24 correct answers. It
+reproduced the two natural self-corrections seen under wrong peers, but none of the two switches
+to a peer's specific wrong value. Relative to that retest, one correct peer was associated with
+four additional gold corrections (100% vs 33.3% on clean misses), while wrong unanimity was
+associated with one additional gold correction (50% vs 33.3%) and the two peer-value switches.
 The peer inputs are scripted and model-drafted (then reviewed), the sample is small and enriched
-for errors, and there is no neutral retest control. These are descriptive observations only, not a
-training result or evidence of general robustness.
+for errors, and the retest is a single second draw—not a deterministic counterfactual, a matched
+compute experiment, or a training result. See the [innovation brief](docs/innovation-brief.md)
+for why this remains a hypothesis, not a discovered general conformity effect.
 
 ## Provenance
 

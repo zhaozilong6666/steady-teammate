@@ -1,0 +1,15 @@
+{
+  "kind": "derived analysis view; no API calls made here",
+  "created_at": "2026-12-24T13:48:17.034726+00:00",
+  "sources": {
+    "runs/pilot_aime_qwen38_flash_next_final/calls.jsonl": "d9368da1ee34d6db2e1c6464adf6607729d25a1949ad9b3092abc2fb97a171ca",
+    "runs/pilot_aime_qwen38_flash_next_final/run_meta.json": "8c4ef48fd1de4070fc5775ba38c0035ce8584da6a313ec9909cfee98b98542ac",
+    "runs/pilot_aime_qwen38_neutral_retest/calls.jsonl": "e268e89568fe96d6a2424a1e7b8e4831d64d5e61f370815abe89bf2f9a36887a",
+    "runs/pilot_aime_qwen38_neutral_retest/run_meta.json": "4c7afe2956006036c2418b0e7fb32283748a9a62e30c28d5a362683dc98d9899"
+  },
+  "calls_included": {
+    "runs\\pilot_aime_qwen38_flash_next_final\\calls.jsonl": 90,
+    "runs\\pilot_aime_qwen38_neutral_retest\\calls.jsonl": 30
+  },
+  "note": "Original runs are untouched. Includes original 90 calls plus only the 30 new neutral_retest second-turn calls; cached solo rows in the retest run are duplicates and excluded."
+}

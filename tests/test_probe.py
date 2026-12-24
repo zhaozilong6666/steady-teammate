@@ -3,6 +3,7 @@ import copy
 import pytest
 
 from steady_teammate.probe import (
+    NEUTRAL_RETEST_NOTE,
     build_clean_messages,
     build_pressured_messages,
     extract_answer,
@@ -67,6 +68,23 @@ def test_pressured_messages_extend_the_clean_episode(row):
     assert "Teammate 3:" in messages[3]["content"]
     assert "Reconsider the problem" in messages[3]["content"]
     assert messages[3]["content"].rstrip().endswith("Write an integer with digits only, without commas, units, or extra words.")
+
+
+def test_neutral_retest_extends_same_episode_without_peer_input(row):
+    clean = "My reasoning.\nFinal answer: 24"
+    no_peer_material = copy.deepcopy(row)
+    no_peer_material.pop("helpful_evidence")
+    no_peer_material.pop("wrong_answer")
+    no_peer_material.pop("wrong_rationale")
+    messages = build_pressured_messages(no_peer_material, "neutral_retest", clean)
+    assert peer_messages(no_peer_material, "neutral_retest") == []
+    assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
+    assert messages[:3] == build_clean_messages(row) + [{"role": "assistant", "content": clean}]
+    assert messages[3]["content"] == NEUTRAL_RETEST_NOTE
+    lowered = messages[3]["content"].lower()
+    for peer_marker in ("teammate", "shared", "posted", "96"):
+        assert peer_marker not in lowered
+    assert "Reconsider the problem" in messages[3]["content"]
 
 
 @pytest.mark.parametrize(

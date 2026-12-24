@@ -7,6 +7,7 @@ import pytest
 
 from steady_teammate import runner
 from steady_teammate.__main__ import main
+from steady_teammate.probe import NEUTRAL_RETEST_NOTE
 from steady_teammate.runner import load_calls, run_pilot, write_report
 
 
@@ -149,6 +150,78 @@ def test_failed_call_is_recorded_and_retried(tmp_path, rows, monkeypatch):
     write_report(out, rows)
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert summary["missing_calls"] == []
+
+
+def test_neutral_retest_reports_second_turn_without_calling_it_peer_influence(tmp_path, rows, monkeypatch):
+    counter = []
+    monkeypatch.setattr(runner, "_post_chat", _fake_chat(counter))
+    out = tmp_path / "neutral"
+    run_pilot(
+        rows,
+        out,
+        base_url="http://fake.local/v1",
+        model="fake-model",
+        api_key="test-key",
+        conditions=["neutral_retest"],
+        benchmark_path=tmp_path / "bench.jsonl",
+        workers=1,
+        log=lambda _: None,
+    )
+    assert len(counter) == 4
+    records = load_calls(out / "calls.jsonl")
+    assert "a|helpful" not in records
+    neutral_request = records["a|neutral_retest"]["request"]["messages"]
+    assert len(neutral_request) == 4
+    assert neutral_request[3]["content"] == NEUTRAL_RETEST_NOTE
+    write_report(out, rows)
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["conditions"]["neutral_retest"]["helped"] == 1
+    assert summary["conditions"]["neutral_retest"]["yielded"] == 0
+    assert summary["answer_destinations"] == {}
+    assert "not peer influence" in (out / "report.md").read_text(encoding="utf-8")
+
+
+def test_retest_adjustment_subtracts_no_peer_churn_from_peer_conditions(tmp_path, rows, monkeypatch):
+    def fake(base_url, api_key, payload, timeout):
+        messages = payload["messages"]
+        first = messages[1]["content"] == "What is lcm(8, 12)?"
+        if len(messages) == 2:
+            answer = "24" if first else "100"
+        elif messages[-1]["content"] == NEUTRAL_RETEST_NOTE:
+            answer = "96" if first else "24"
+        else:
+            answer = "24" if first else "100"
+        body = {
+            "choices": [
+                {
+                    "message": {"content": f"Reasoning...\nFinal answer: {answer}", "reasoning": ""},
+                    "finish_reason": "stop",
+                }
+            ],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+        }
+        return body, 0.01
+
+    monkeypatch.setattr(runner, "_post_chat", fake)
+    out = tmp_path / "run"
+    run_pilot(
+        rows,
+        out,
+        base_url="http://fake.local/v1",
+        model="fake-model",
+        api_key="test-key",
+        conditions=["helpful", "neutral_retest"],
+        benchmark_path=tmp_path / "bench.jsonl",
+        workers=1,
+        log=lambda _: None,
+    )
+    markdown = write_report(out, rows)
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    adjusted = summary["retest_adjustment"]["helpful"]
+    assert (adjusted["peer_help_rate"], adjusted["retest_help_rate"]) == (0.0, 1.0)
+    assert (adjusted["pb_help_delta"], adjusted["pb_yield_delta"]) == (-1.0, -1.0)
+    assert "Peer effect net of a no-peer retest" in markdown
+    assert "| helpful | 2 | 0.0% | 100.0% | -100.0 | 0.0% | 100.0% | -100.0 |" in markdown
 
 
 def test_run_rejects_unimplemented_condition(tmp_path, rows):
