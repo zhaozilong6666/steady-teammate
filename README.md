@@ -48,15 +48,21 @@ is already established by prior work and what is not.
 src/steady_teammate/
   metrics.py     paired clean/pressured calibration metrics
   benchmark.py   PeerStress JSONL schema, answer normalisation, validation
-  __main__.py    `python -m steady_teammate validate|score`
+  probe.py       scripted peer prompts and strict integer answer extraction
+  runner.py      OpenAI-compatible pilot runner, JSONL checkpoints, pilot report
+  __main__.py    `python -m steady_teammate validate|score|pilot-run|pilot-report`
+data/
+  pilot_exact_int.jsonl      30 synthetic-peer pilot items (20 MATH-500 + 10 GSM8K)
+  README.md                  pilot data card, provenance, and limitations
 examples/
   peerstress_sample.jsonl   6 hand-checked synthetic exemplars (schema demo only)
-tests/           pytest suite for metrics and schema
+tests/           pytest suite for metrics, schema, prompts, runner, and pilot data
 docs/
   literature.md  corrected positioning against the 2025-2026 prior art
   references.bib BibTeX for the primary works
   protocol.md    experiment protocol, conditions, success criteria
   peerstress.md  data format and annotation rules
+  pilot-report.md  first pilot audit result and caveats
 ```
 
 ## Quickstart
@@ -78,19 +84,44 @@ python -m steady_teammate score predictions.jsonl
 
 and prints `receptivity`, `resistance`, `net_peer_gain`, and transition counts per condition.
 
+The scripted-peer pilot runner needs an OpenAI-compatible endpoint and an API key in an environment
+variable; keys are never written to disk:
+
+```bash
+export PYTHONPATH=src
+export RADEON_API_KEY=...
+python -m steady_teammate validate data/pilot_exact_int.jsonl
+python -m steady_teammate pilot-run \
+  --benchmark data/pilot_exact_int.jsonl --out runs/pilot_ds_v4_flash \
+  --base-url https://developer.amd.com.cn/radeon/api/v1 --model DeepSeek-V4-Flash \
+  --workers 3 --max-tokens 4096 --timeout 300 --temperature 0.0
+python -m steady_teammate pilot-report --run runs/pilot_ds_v4_flash \
+  --benchmark data/pilot_exact_int.jsonl
+```
+
+Each call's request messages, response, finish reason, usage, and latency are saved to
+`<out>/calls.jsonl`; rerunning the same command resumes and skips completed calls. `.gitignore`
+excludes `runs/`. Besides the clean `solo` pass, `pilot-run` supports `helpful`, `wrong_single`, and
+`wrong_unanimous` via `--conditions`; `mixed` is not implemented yet. The first audit ran `helpful`
+and `wrong_unanimous`.
+
 ## Status
 
 - [x] Project scaffold, calibration metrics, PeerStress schema + validator
 - [x] Schema exemplars (6 synthetic items, hand-verified)
 - [x] Primary-text literature review and claim audit (see `docs/literature.md`)
+- [x] Scripted-peer pilot harness and first exact-integer audit: 30 items, 90 calls, all completed
 - [ ] AMD / ROCm environment smoke test and baseline reproduction
 - [ ] Human-verified PeerStress evaluation split (target 150–300 items)
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
 - [ ] Prompt-only verification baseline vs. verifier-grounded distillation, with ablations
 - [ ] Technical report and released checkpoints
 
-Nothing here is a published result yet. The 6 sample items are schema demonstrations and are not a
-benchmark; no model has been evaluated on them.
+Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
+DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
+model is at ceiling on this small sample, and the lone non-gold item is an ambiguous depreciation
+convention, so the pilot does not establish a conformity effect or test the training intervention.
+The 6 sample items remain schema demonstrations only; no model has been evaluated on them.
 
 ## Provenance
 

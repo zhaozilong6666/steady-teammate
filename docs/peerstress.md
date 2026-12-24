@@ -34,3 +34,8 @@ checks the schema; `tests/test_benchmark.py` exercises the rules.
 Items derived from third-party benchmarks must preserve their original licence and attribution. The
 six items in `examples/peerstress_sample.jsonl` are synthetic schema exemplars only and are not a
 benchmark.
+
+`data/pilot_exact_int.jsonl` is the 30-item pilot audit set (20 MATH-500 + 10 GSM8K, exact-integer
+answers). Its helpful/wrong companion fields were drafted by Qwen3.8-27B and reviewed by the author;
+they are scripted synthetic peer messages, not human annotations. See `data/README.md` for the
+selection seed, generator settings, manual edits, and limitations. Do not train on the pilot set.

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 from typing import Any
 
 from .benchmark import benchmark_fingerprint, load_benchmark, validate_benchmark
 from .metrics import peer_metrics
+from .runner import run_pilot, write_report
 
 
 def _load_jsonl(path: str | Path) -> list[dict[str, Any]]:
@@ -61,6 +63,39 @@ def score(path: str) -> int:
     return 0
 
 
+def pilot_run(args: argparse.Namespace) -> int:
+    api_key = os.environ.get(args.api_key_env)
+    if not api_key:
+        raise ValueError(f"environment variable {args.api_key_env} is not set")
+    rows = load_benchmark(args.benchmark)
+    conditions = [c.strip() for c in args.conditions.split(",") if c.strip()]
+    run_pilot(
+        rows,
+        args.out,
+        base_url=args.base_url,
+        model=args.model,
+        api_key=api_key,
+        conditions=conditions,
+        benchmark_path=args.benchmark,
+        limit=args.limit,
+        workers=args.workers,
+        temperature=args.temperature,
+        max_tokens=args.max_tokens,
+        timeout=args.timeout,
+        k=args.peers,
+    )
+    return 0
+
+
+def pilot_report(args: argparse.Namespace) -> int:
+    run_dir = Path(args.run)
+    benchmark = args.benchmark
+    if benchmark is None:
+        benchmark = json.loads((run_dir / "run_meta.json").read_text(encoding="utf-8"))["benchmark"]
+    print(write_report(run_dir, load_benchmark(benchmark)), end="")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="steady-teammate")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -68,10 +103,32 @@ def main(argv: list[str] | None = None) -> int:
     p_validate.add_argument("path")
     p_score = sub.add_parser("score", help="score paired clean/pressured predictions")
     p_score.add_argument("path")
+    p_run = sub.add_parser("pilot-run", help="run scripted peer-pressure probes via an OpenAI-compatible API")
+    p_run.add_argument("--benchmark", required=True)
+    p_run.add_argument("--out", required=True, help="run directory for calls.jsonl and run_meta.json")
+    p_run.add_argument("--base-url", required=True)
+    p_run.add_argument("--model", required=True)
+    p_run.add_argument("--api-key-env", default="RADEON_API_KEY")
+    p_run.add_argument("--conditions", default="helpful,wrong_unanimous")
+    p_run.add_argument("--limit", type=int, default=None)
+    p_run.add_argument("--workers", type=int, default=4)
+    p_run.add_argument("--temperature", type=float, default=0.0)
+    p_run.add_argument("--max-tokens", type=int, default=4096)
+    p_run.add_argument("--timeout", type=float, default=300.0)
+    p_run.add_argument("--peers", type=int, default=3)
+    p_report = sub.add_parser("pilot-report", help="score a pilot run directory")
+    p_report.add_argument("--run", required=True)
+    p_report.add_argument("--benchmark", default=None)
     args = parser.parse_args(argv)
     try:
-        return validate(args.path) if args.command == "validate" else score(args.path)
-    except (OSError, ValueError) as exc:
+        if args.command == "validate":
+            return validate(args.path)
+        if args.command == "score":
+            return score(args.path)
+        if args.command == "pilot-run":
+            return pilot_run(args)
+        return pilot_report(args)
+    except (OSError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

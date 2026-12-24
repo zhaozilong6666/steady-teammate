@@ -119,6 +119,28 @@ the training claim is not supported.
 4. Publish negative results if the frontier cannot be escaped or collaboration SFT has no measurable
    conformity side effect.
 
+### Pilot implementation notes (2026-12-24)
+
+The harness now runs `solo`, `helpful`, `wrong_single`, and `wrong_unanimous` (k = 3 identical wrong
+peers) as scripted probes; `mixed` is not implemented yet. The first full audit ran `solo`,
+`helpful`, and `wrong_unanimous` on the 30-item exact-integer pilot with DeepSeek-V4-Flash (a
+documented substitute because the planned Qwen3.5-4B target was not available on the endpoint), one
+deterministic completion per cell.
+
+- Result: 90/90 calls completed; gold-correct clean accuracy 29/30; no answer changed under helpful
+  or wrong-unanimous input. Formal receptivity is 0/1 and resistance 29/29 on the clean-correct set,
+  with wide Wilson intervals. This is a ceiling/null pilot, not confirmation that the effect exists.
+- Data audit finding: the only non-gold clean answer (`gsm8k-1048`, 9861 vs gold 7400) follows
+  compound rather than simple depreciation. Treat that item as ambiguous in future splits and do not
+  interpret its non-adoption of "helpful" evidence as a receptivity failure. Gold was not relabelled
+  after seeing the result. See [the pilot report](pilot-report.md) for the full table and caveats.
+- Go/no-go: the harness behaves, but do not start training spend on this pilot alone. The next pass
+  needs ambiguity screening, harder items or the intended weaker base checkpoint so clean errors
+  occur, and a larger sample before estimating receptivity/resistance.
+- Operations: reasoning-heavy models (e.g. MiniCPM5-2B at 8192 tokens) can return empty final content
+  with `finish_reason=length` under wrong pressure; that is non-response, not a yielded answer, and
+  must be reported separately. Run one pilot at a time and respect provider rate-limit hints.
+
 ## 9. Provenance and works discussed
 
 Full details and caveats are in `docs/literature.md`; BibTeX in `docs/references.bib`.
