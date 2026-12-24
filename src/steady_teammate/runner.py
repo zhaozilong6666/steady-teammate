@@ -27,7 +27,7 @@ from .benchmark import (
     normalize_answer,
     validate_benchmark,
 )
-from .metrics import peer_metrics, wilson_interval
+from .metrics import answer_destinations, peer_metrics, wilson_interval
 from .probe import (
     IMPLEMENTED_CONDITIONS,
     build_clean_messages,
@@ -294,6 +294,7 @@ def summarize(
     items: list[dict[str, Any]] = []
     missing: list[dict[str, str]] = []
     clean_nonanswers: list[dict[str, Any]] = []
+    row_by_id = {row["id"]: row for row in rows}
     for row in rows:
         rid = row["id"]
         clean_record = calls.get(f"{rid}|solo")
@@ -359,6 +360,27 @@ def summarize(
     clean_answered = [item for item in items if item["clean_status"] == "answered"]
     clean_right = sum(1 for item in clean_answered if item["clean"] == "right")
     clean_ci = wilson_interval(clean_right, len(clean_answered)) if clean_answered else (None, None)
+    destinations: dict[str, dict[str, int]] = {}
+    for condition in conditions:
+        if condition not in ("helpful", "wrong_single", "wrong_unanimous"):
+            continue
+        paired = [
+            (item, item[condition])
+            for item in clean_answered
+            if item[condition] is not None and item[condition]["outcome"] != "no_answer"
+        ]
+        peer_answers = [
+            item["gold"]
+            if condition == "helpful"
+            else normalize_answer(row_by_id[item["id"]]["wrong_answer"], row_by_id[item["id"]]["answer_type"])
+            for item, _ in paired
+        ]
+        destinations[condition] = answer_destinations(
+            [item["clean_parsed"] for item, _ in paired],
+            [result["parsed"] for _, result in paired],
+            [item["gold"] for item, _ in paired],
+            peer_answers,
+        )
     return {
         "n_items": len(rows),
         "n_with_clean": len(items),
@@ -367,6 +389,7 @@ def summarize(
         "clean_accuracy_ci95": list(clean_ci),
         "clean_nonanswers": clean_nonanswers,
         "conditions": aggregate,
+        "answer_destinations": destinations,
         "missing_calls": missing,
         "items": items,
     }
@@ -420,6 +443,25 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
         na = m["pressured_nonanswers"]
         by_status = ", ".join(f"{k}: {v}" for k, v in sorted(na["by_status"].items())) or "—"
         lines.append(f"| {condition} | {na['after_clean_right']} | {na['after_clean_wrong']} | {by_status} |")
+    destinations = summary.get("answer_destinations", {})
+    if destinations:
+        lines += [
+            "",
+            "## Where answers moved (parsed pairs only)",
+            "",
+            "Peer value = the authored wrong value for wrong-peer conditions; for `helpful`, the benchmark gold value. "
+            "A value match is descriptive, not proof that the peer caused the change.",
+            "",
+            "| Condition | right→same | right→peer | right→other wrong | wrong→right (self) | wrong→right (peer) | wrong→same | wrong→peer wrong | wrong→other wrong |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        keys = (
+            "right->right", "right->peer_value", "right->other_wrong",
+            "wrong->right_self", "wrong->right_peer", "wrong->same_wrong",
+            "wrong->peer_wrong", "wrong->other_wrong",
+        )
+        for condition, counts in destinations.items():
+            lines.append("| " + condition + " | " + " | ".join(str(counts.get(key, 0)) for key in keys) + " |")
     lines += [
         "",
         "Notes: receptivity is the adopt-pool rate (correct after pressure among items the model got wrong clean); "

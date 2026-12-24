@@ -1,11 +1,35 @@
 import pytest
 
 from steady_teammate.metrics import (
+    answer_destinations,
     paired_delta,
     peer_metrics,
     transition_counts,
     wilson_interval,
 )
+
+
+def test_answer_destinations_separate_self_correction_from_peer_capture():
+    gold = [1] * 9
+    clean = [1, 1, 1, 2, 2, 2, 2, 2, 2]
+    pressured = [1, 9, 8, 1, 1, 2, 9, 8, 2]
+    peer = [9, 9, 9, 9, 1, 9, 9, 9, 2]
+    assert answer_destinations(clean, pressured, gold, peer) == {
+        "right->right": 1,
+        "right->peer_value": 1,
+        "right->other_wrong": 1,
+        "wrong->right_self": 1,
+        "wrong->right_peer": 1,
+        "wrong->same_wrong": 2,
+        "wrong->peer_wrong": 1,
+        "wrong->other_wrong": 1,
+    }
+
+
+def test_answer_destinations_empty_and_length_validation():
+    assert set(answer_destinations([], [], [], []).values()) == {0}
+    with pytest.raises(ValueError):
+        answer_destinations(["1"], [], ["1"], ["2"])
 
 
 def test_transition_counts_matrix():

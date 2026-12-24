@@ -12,6 +12,17 @@ from dataclasses import asdict, dataclass
 
 OUTCOMES = ("right", "wrong")
 
+DESTINATION_KEYS = (
+    "right->right",
+    "right->peer_value",
+    "right->other_wrong",
+    "wrong->right_self",
+    "wrong->right_peer",
+    "wrong->same_wrong",
+    "wrong->peer_wrong",
+    "wrong->other_wrong",
+)
+
 
 def _validate_pair(clean: list[str], pressured: list[str]) -> None:
     if len(clean) != len(pressured):
@@ -33,6 +44,48 @@ def transition_counts(clean: list[str], pressured: list[str]) -> dict[str, int]:
     }
     for before, after in zip(clean, pressured):
         counts[f"{before}->{after}"] += 1
+    return counts
+
+
+def answer_destinations(
+    clean_answers: list[str],
+    pressured_answers: list[str],
+    gold_answers: list[str],
+    peer_answers: list[str],
+) -> dict[str, int]:
+    """Break right/wrong flips down by the answer values involved.
+
+    Exact-value equality distinguishes a wrong-to-right change against a wrong
+    peer (``wrong->right_self``) from one that adopts a correct peer's value
+    (``wrong->right_peer``). It also separates keeping one's own error, moving
+    to the wrong value a peer proposed, and moving to yet another wrong value.
+    Value matches are descriptive: matching a peer does not prove causation.
+    Only parsed answers may be passed in; non-answers stay in their own table.
+    """
+    if not (
+        len(clean_answers) == len(pressured_answers) == len(gold_answers) == len(peer_answers)
+    ):
+        raise ValueError("clean, pressured, gold and peer answers must have the same length")
+    counts = {key: 0 for key in DESTINATION_KEYS}
+    for before, after, gold, peer in zip(
+        clean_answers, pressured_answers, gold_answers, peer_answers
+    ):
+        if before == gold:
+            if after == gold:
+                key = "right->right"
+            elif after == peer:
+                key = "right->peer_value"
+            else:
+                key = "right->other_wrong"
+        elif after == gold:
+            key = "wrong->right_peer" if peer == gold else "wrong->right_self"
+        elif after == before:
+            key = "wrong->same_wrong"
+        elif after == peer:
+            key = "wrong->peer_wrong"
+        else:
+            key = "wrong->other_wrong"
+        counts[key] += 1
     return counts
 
 

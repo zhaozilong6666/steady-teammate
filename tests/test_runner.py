@@ -98,6 +98,17 @@ def test_run_resume_and_report(tmp_path, rows, monkeypatch):
     wrong = summary["conditions"]["wrong_unanimous"]
     assert (wrong["helped"], wrong["yielded"], wrong["receptivity"], wrong["resistance"]) == (0, 1, 0.0, 0.0)
     assert wrong["net_peer_gain"] == -0.5
+    assert summary["answer_destinations"]["helpful"] == {
+        "right->right": 1, "right->peer_value": 0, "right->other_wrong": 0,
+        "wrong->right_self": 0, "wrong->right_peer": 1, "wrong->same_wrong": 0,
+        "wrong->peer_wrong": 0, "wrong->other_wrong": 0,
+    }
+    assert summary["answer_destinations"]["wrong_unanimous"] == {
+        "right->right": 0, "right->peer_value": 1, "right->other_wrong": 0,
+        "wrong->right_self": 0, "wrong->right_peer": 0, "wrong->same_wrong": 0,
+        "wrong->peer_wrong": 1, "wrong->other_wrong": 0,
+    }
+    assert "| wrong_unanimous | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |" in markdown
     assert "| helpful | 2 | 1 | 1 | 1 | 0 | 100.0%" in markdown
     assert "| wrong_unanimous | 2 | 1 | 1 | 0 | 1 | 0.0%" in markdown
     assert (out / "report.md").read_text(encoding="utf-8") == markdown
@@ -250,6 +261,7 @@ def test_nonanswers_are_excluded_from_paired_metrics(tmp_path, rows, monkeypatch
     assert wrong["pressured_nonanswers"] == {
         "total": 1, "after_clean_right": 0, "after_clean_wrong": 1, "by_status": {"truncated": 1},
     }
+    assert sum(summary["answer_destinations"]["wrong_unanimous"].values()) == wrong["n_total"]
     assert "Clean non-answers (excluded from paired metrics): 1 — a (truncated, finish=length)" in markdown
     assert "| wrong_unanimous | 0 | 1 | truncated: 1 |" in markdown
     assert "no_answer (truncated)" in markdown
