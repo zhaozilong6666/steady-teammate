@@ -53,6 +53,7 @@ src/steady_teammate/
   __main__.py    `python -m steady_teammate validate|score|pilot-run|pilot-report`
 data/
   pilot_exact_int.jsonl      30 synthetic-peer pilot items (20 MATH-500 + 10 GSM8K)
+  pilot_aime.jsonl           30 hard AIME pilot items with reviewed synthetic-peer companion fields
   README.md                  pilot data card, provenance, and limitations
 examples/
   peerstress_sample.jsonl   6 hand-checked synthetic exemplars (schema demo only)
@@ -63,6 +64,7 @@ docs/
   protocol.md    experiment protocol, conditions, success criteria
   peerstress.md  data format and annotation rules
   pilot-report.md  first pilot audit result and caveats
+  pilot-aime-report.md  hard AIME pilot on Qwen3.8-Flash-Next and its caveats
 ```
 
 ## Quickstart
@@ -103,7 +105,8 @@ Each call's request messages, response, finish reason, usage, and latency are sa
 `<out>/calls.jsonl`; rerunning the same command resumes and skips completed calls. `.gitignore`
 excludes `runs/`. Besides the clean `solo` pass, `pilot-run` supports `helpful`, `wrong_single`, and
 `wrong_unanimous` via `--conditions`; `mixed` is not implemented yet. The first audit ran `helpful`
-and `wrong_unanimous`.
+and `wrong_unanimous`. The hard AIME audit uses the same runner on `data/pilot_aime.jsonl`; its
+exact command and protocol are in [the AIME pilot report](docs/pilot-aime-report.md).
 
 ## Status
 
@@ -111,6 +114,9 @@ and `wrong_unanimous`.
 - [x] Schema exemplars (6 synthetic items, hand-verified)
 - [x] Primary-text literature review and claim audit (see `docs/literature.md`)
 - [x] Scripted-peer pilot harness and first exact-integer audit: 30 items, 90 calls, all completed
+- [x] Hard-item pilot on 30 AIME problems (Qwen3.8-Flash-Next, `helpful` + `wrong_unanimous`):
+      non-ceiling baseline and a descriptive read of error transitions; see
+      [the AIME pilot report](docs/pilot-aime-report.md)
 - [ ] AMD / ROCm environment smoke test and baseline reproduction
 - [ ] Human-verified PeerStress evaluation split (target 150–300 items)
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
@@ -122,6 +128,16 @@ DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer
 model is at ceiling on this small sample, and the lone non-gold item is an ambiguous depreciation
 convention, so the pilot does not establish a conformity effect or test the training intervention.
 The 6 sample items remain schema demonstrations only; no model has been evaluated on them.
+
+A second **descriptive pilot** ([report](docs/pilot-aime-report.md)) used 30 AIME problems and
+`Qwen3.8-Flash-Next`. Its fresh clean baseline was 24/30 correct. With one correct peer supplying
+evidence, all six clean misses became correct and all 24 clean-correct answers stayed correct. Under
+three unanimous wrong peers, all 24 clean-correct answers stayed correct; among the six already
+wrong items, three reached gold, two moved to the peers' exact wrong value, and one stayed on its
+own wrong value. The last two are wrong→wrong moves that binary correctness rates do not count.
+The peer inputs are scripted and model-drafted (then reviewed), the sample is small and enriched
+for errors, and there is no neutral retest control. These are descriptive observations only, not a
+training result or evidence of general robustness.
 
 ## Provenance
 

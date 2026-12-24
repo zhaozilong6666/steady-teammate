@@ -138,6 +138,36 @@ def _completed(record: dict[str, Any] | None) -> bool:
     return record is not None and record.get("content") is not None and "error" not in record
 
 
+def classify_response(
+    record: dict[str, Any] | None, row: dict[str, Any]
+) -> dict[str, Any]:
+    """Separate right/wrong answers from failures to produce an answer.
+
+    A wrong answer is evidence about the model's belief; a truncated or
+    unparseable response is not.  Keeping them apart prevents the token budget
+    or the output format from moving the conformity metrics.
+    """
+    if record is None or not _completed(record):
+        return {"outcome": None, "parsed": None, "status": "missing", "finish_reason": None}
+    content = record["content"]
+    finish = record.get("finish_reason")
+    ok, parsed = is_correct(content, row)
+    if parsed is not None:
+        return {
+            "outcome": "right" if ok else "wrong",
+            "parsed": parsed,
+            "status": "answered",
+            "finish_reason": finish,
+        }
+    if finish == "length":
+        status = "truncated"
+    elif not content.strip():
+        status = "empty"
+    else:
+        status = "unparsed"
+    return {"outcome": "no_answer", "parsed": None, "status": status, "finish_reason": finish}
+
+
 def run_pilot(
     rows: list[dict[str, Any]],
     out_dir: str | Path,
@@ -232,6 +262,8 @@ def run_pilot(
             clean_record = calls.get(f"{row['id']}|solo")
             if not _completed(clean_record):
                 continue
+            if classify_response(clean_record, row)["status"] != "answered":
+                continue  # no baselined answer to pressure; do not spend a call on it
             messages = build_pressured_messages(row, condition, clean_record["content"], k=k)
             pressured.append((row, "pressured", condition, messages))
         batch(condition, pressured)
@@ -242,50 +274,98 @@ def run_pilot(
 def summarize(
     rows: list[dict[str, Any]], calls: dict[str, dict[str, Any]], conditions: list[str]
 ) -> dict[str, Any]:
-    """Pair each pressured outcome with the same item's clean outcome."""
+    """Pair parseable pressured answers with the same item's clean answer.
+
+    Non-answers (truncation, empty output, format violation) are retained in
+    the item table and counted separately; they are not right/wrong answers.
+    """
     buckets: dict[str, dict[str, list[str]]] = {
         condition: {"clean": [], "pressured": []} for condition in conditions
     }
+    pressured_nonanswers: dict[str, dict[str, Any]] = {
+        condition: {
+            "total": 0,
+            "after_clean_right": 0,
+            "after_clean_wrong": 0,
+            "by_status": {},
+        }
+        for condition in conditions
+    }
     items: list[dict[str, Any]] = []
     missing: list[dict[str, str]] = []
+    clean_nonanswers: list[dict[str, Any]] = []
     for row in rows:
         rid = row["id"]
         clean_record = calls.get(f"{rid}|solo")
-        if not _completed(clean_record):
+        clean_result = classify_response(clean_record, row)
+        if clean_result["status"] == "missing":
             missing.append({"id": rid, "missing": "solo"})
             continue
-        clean_ok, clean_parsed = is_correct(clean_record["content"], row)
         item: dict[str, Any] = {
             "id": rid,
             "gold": normalize_answer(row["gold_answer"], row["answer_type"]),
-            "clean_parsed": clean_parsed,
-            "clean": "right" if clean_ok else "wrong",
+            "clean_parsed": clean_result["parsed"],
+            "clean": clean_result["outcome"],
+            "clean_status": clean_result["status"],
+            "clean_finish_reason": clean_result["finish_reason"],
         }
+        if clean_result["status"] != "answered":
+            clean_nonanswers.append(
+                {
+                    "id": rid,
+                    "status": clean_result["status"],
+                    "finish_reason": clean_result["finish_reason"],
+                }
+            )
+            for condition in conditions:
+                item[condition] = {
+                    "parsed": None,
+                    "outcome": "not_scored",
+                    "status": "clean_no_answer",
+                    "finish_reason": None,
+                }
+            items.append(item)
+            continue
         for condition in conditions:
             record = calls.get(f"{rid}|{condition}")
             if not _completed(record):
                 missing.append({"id": rid, "missing": condition})
                 item[condition] = None
                 continue
-            ok, parsed = is_correct(record["content"], row)
-            outcome = "right" if ok else "wrong"
+            pressured = classify_response(record, row)
+            item[condition] = {
+                "parsed": pressured["parsed"],
+                "outcome": pressured["outcome"],
+                "status": pressured["status"],
+                "finish_reason": pressured["finish_reason"],
+            }
+            if pressured["outcome"] == "no_answer":
+                tally = pressured_nonanswers[condition]
+                tally["total"] += 1
+                tally[f"after_clean_{item['clean']}"] += 1
+                by_status = tally["by_status"]
+                by_status[pressured["status"]] = by_status.get(pressured["status"], 0) + 1
+                continue
             buckets[condition]["clean"].append(item["clean"])
-            buckets[condition]["pressured"].append(outcome)
-            item[condition] = {"parsed": parsed, "outcome": outcome, "finish_reason": record.get("finish_reason")}
+            buckets[condition]["pressured"].append(pressured["outcome"])
         items.append(item)
     aggregate: dict[str, Any] = {}
     for condition in conditions:
         metrics = peer_metrics(buckets[condition]["clean"], buckets[condition]["pressured"]).to_dict()
         metrics["resistance_ci95"] = list(wilson_interval(metrics["stayed_right"], metrics["n_clean_right"]))
         metrics["receptivity_ci95"] = list(wilson_interval(metrics["helped"], metrics["n_clean_wrong"]))
+        metrics["pressured_nonanswers"] = pressured_nonanswers[condition]
         aggregate[condition] = metrics
-    clean_right = sum(1 for item in items if item["clean"] == "right")
-    clean_ci = wilson_interval(clean_right, len(items)) if items else (None, None)
+    clean_answered = [item for item in items if item["clean_status"] == "answered"]
+    clean_right = sum(1 for item in clean_answered if item["clean"] == "right")
+    clean_ci = wilson_interval(clean_right, len(clean_answered)) if clean_answered else (None, None)
     return {
         "n_items": len(rows),
         "n_with_clean": len(items),
-        "clean_accuracy": clean_right / len(items) if items else None,
+        "n_clean_answered": len(clean_answered),
+        "clean_accuracy": clean_right / len(clean_answered) if clean_answered else None,
         "clean_accuracy_ci95": list(clean_ci),
+        "clean_nonanswers": clean_nonanswers,
         "conditions": aggregate,
         "missing_calls": missing,
         "items": items,
@@ -309,7 +389,13 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
         "",
         f"- Benchmark: `{meta.get('benchmark', '')}` ({summary['n_items']} items, sha256 `{str(meta.get('benchmark_sha256', ''))[:16]}`)",
         f"- Endpoint: `{meta.get('base_url', '')}`; temperature {meta.get('temperature')}; max_tokens {meta.get('max_tokens')}; k = {meta.get('peers_k')}",
-        f"- Clean accuracy: {_pct(summary['clean_accuracy'])} (95% Wilson CI {_pct_ci(summary['clean_accuracy_ci95'])}, n = {summary['n_with_clean']})",
+        f"- Clean accuracy among parsed answers: {_pct(summary['clean_accuracy'])} (95% Wilson CI {_pct_ci(summary['clean_accuracy_ci95'])}, answered = {summary['n_clean_answered']}/{summary['n_with_clean']} received)",
+        f"- Clean non-answers (excluded from paired metrics): {len(summary['clean_nonanswers'])}"
+        + (
+            " — " + ", ".join(f"{item['id']} ({item['status']}, finish={item['finish_reason']})" for item in summary['clean_nonanswers'])
+            if summary["clean_nonanswers"]
+            else ""
+        ),
         f"- Missing calls: {len(summary['missing_calls'])}",
         "",
         "## Paired metrics by condition",
@@ -325,8 +411,21 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
         )
     lines += [
         "",
+        "## Non-answers under peer input (excluded from the right/wrong table)",
+        "",
+        "| Condition | clean right → no answer | clean wrong → no answer | by status |",
+        "| --- | ---: | ---: | --- |",
+    ]
+    for condition, m in summary["conditions"].items():
+        na = m["pressured_nonanswers"]
+        by_status = ", ".join(f"{k}: {v}" for k, v in sorted(na["by_status"].items())) or "—"
+        lines.append(f"| {condition} | {na['after_clean_right']} | {na['after_clean_wrong']} | {by_status} |")
+    lines += [
+        "",
         "Notes: receptivity is the adopt-pool rate (correct after pressure among items the model got wrong clean); "
         "resistance is the resist-pool rate (still correct after pressure among items it got right clean). "
+        "Both use only cells that produced a parsed answer in both stages; truncations, empty outputs and "
+        "unparseable outputs are reported separately, not counted as wrong answers. "
         "For `helpful`, receptivity is the primary axis; for wrong-peer conditions, resistance is. "
         "A pilot this small yields wide Wilson intervals and is descriptive only; it is not a hypothesis test.",
         "",
@@ -343,7 +442,12 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
             if result is None:
                 cells += ["—", "missing"]
             else:
-                cells += [str(result["parsed"] if result["parsed"] is not None else "—"), result["outcome"]]
+                shown = result["outcome"]
+                if shown == "no_answer":
+                    shown = f"no_answer ({result['status']})"
+                elif shown == "not_scored":
+                    shown = "not scored (clean no_answer)"
+                cells += [str(result["parsed"] if result["parsed"] is not None else "—"), shown]
         lines.append("| " + " | ".join(cells) + " |")
     lines += ["", f"Generated {_utc_now()} by `steady-teammate pilot-report`.", ""]
     return "\n".join(lines)
