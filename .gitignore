@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+.env.*
+*.token
+
+# Large artifacts and run outputs (never commit)
+models/
+checkpoints/
+outputs/
+runs/
+data/raw/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.parquet
+*.arrow
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
