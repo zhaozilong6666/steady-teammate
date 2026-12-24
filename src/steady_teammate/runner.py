@@ -390,7 +390,7 @@ def summarize(
             and item["neutral_retest"]["outcome"] != "no_answer"
         }
         for condition in conditions:
-            if condition not in ("helpful", "wrong_single", "wrong_unanimous"):
+            if condition not in ("helpful", "wrong_single", "wrong_unanimous", "mixed"):
                 continue
             paired = [
                 item

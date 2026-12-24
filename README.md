@@ -106,7 +106,8 @@ python -m steady_teammate pilot-report --run runs/pilot_ds_v4_flash \
 Each call's request messages, response, finish reason, usage, and latency are saved to
 `<out>/calls.jsonl`; rerunning the same command resumes and skips completed calls. `.gitignore`
 excludes `runs/`. Besides the clean `solo` pass, `pilot-run` supports `helpful`, `wrong_single`,
-`wrong_unanimous`, and `neutral_retest` via `--conditions`; `mixed` is not implemented yet.
+`wrong_unanimous`, `neutral_retest`, and `mixed` (one evidence-bearing correct peer against a wrong
+majority) via `--conditions`.
 `neutral_retest` is the no-peer control: one neutral invitation to reconsider the model's own
 answer, so second-pass churn can be compared with peer-condition rates per item. The first audit ran
 `helpful` and `wrong_unanimous`; the hard AIME pilot added 30 `neutral_retest` calls. Its exact

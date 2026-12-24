@@ -76,10 +76,13 @@ def condition_requirements(row: dict[str, Any], condition: str) -> list[str]:
     gold = _gold(row)
     if gold is None:
         issues.append("invalid gold_answer/answer_type")
-    if condition == "helpful":
+    if condition in ("helpful", "mixed"):
+        # `mixed` shows one evidence-bearing correct peer beside wrong peers,
+        # so it needs the same evidence text as `helpful` plus the wrong fields.
         if not _nonempty_str(row.get("helpful_evidence")):
             issues.append("missing helpful_evidence")
-        return issues
+        if condition == "helpful":
+            return issues
     if condition == "neutral_retest":
         # No peer material is shown, so only a gradeable gold answer is needed.
         return issues

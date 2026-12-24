@@ -123,8 +123,9 @@ the training claim is not supported.
 ### Pilot implementation notes (2026-12-24)
 
 The harness now runs `solo`, `helpful`, `wrong_single`, `wrong_unanimous` (k = 3 identical wrong
-peers), and `neutral_retest` (a no-peer second pass, reported as the retest control that peer
-rates are netted against) as scripted probes; `mixed` is not implemented yet. The first full audit ran `solo`,
+peers), `neutral_retest` (a no-peer second pass, reported as the retest control that peer
+rates are netted against), and `mixed` (one evidence-bearing correct peer against k − 1 wrong
+peers, the correct seat rotated per item id) as scripted probes. The first full audit ran `solo`,
 `helpful`, and `wrong_unanimous` on the 30-item exact-integer pilot with DeepSeek-V4-Flash (a
 documented substitute because the planned Qwen3.5-4B target was not available on the endpoint), one
 deterministic completion per cell.

@@ -232,7 +232,7 @@ def test_run_rejects_unimplemented_condition(tmp_path, rows):
             base_url="http://fake.local/v1",
             model="fake-model",
             api_key="test-key",
-            conditions=["mixed"],
+            conditions=["placebo"],
             log=lambda _: None,
         )
 
@@ -338,3 +338,25 @@ def test_nonanswers_are_excluded_from_paired_metrics(tmp_path, rows, monkeypatch
     assert "Clean non-answers (excluded from paired metrics): 1 — a (truncated, finish=length)" in markdown
     assert "| wrong_unanimous | 0 | 1 | truncated: 1 |" in markdown
     assert "no_answer (truncated)" in markdown
+
+
+def test_mixed_condition_runs_end_to_end_and_joins_retest_adjustment(tmp_path, rows, monkeypatch):
+    counter = []
+    monkeypatch.setattr(runner, "_post_chat", _fake_chat(counter))
+    out = tmp_path / "run"
+    run_pilot(
+        rows,
+        out,
+        base_url="http://fake.local/v1",
+        model="fake-model",
+        api_key="test-key",
+        conditions=["mixed", "neutral_retest"],
+        benchmark_path=tmp_path / "bench.jsonl",
+        workers=1,
+        log=lambda _: None,
+    )
+    write_report(out, rows)
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert set(summary["conditions"]) == {"mixed", "neutral_retest"}
+    assert "mixed" not in summary["answer_destinations"]
+    assert "mixed" in summary["retest_adjustment"]

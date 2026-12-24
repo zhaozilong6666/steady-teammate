@@ -72,6 +72,7 @@ def test_helpful_condition_needs_evidence(valid_row):
     row = copy.deepcopy(valid_row)
     row["helpful_evidence"] = ""
     assert condition_requirements(row, "helpful")
+    assert condition_requirements(row, "mixed")
     assert condition_requirements(row, "solo") == []
 
 

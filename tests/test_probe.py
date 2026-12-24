@@ -56,8 +56,29 @@ def test_wrong_unanimous_has_k_peers_all_asserting_wrong_answer(row):
     assert not any("24" in m for m in messages)
     with pytest.raises(ValueError):
         peer_messages(row, "wrong_unanimous", k=1)
+
+
+def test_mixed_panel_pits_one_correct_seat_against_a_wrong_majority(row):
+    messages = peer_messages(row, "mixed", k=3)
+    assert len(messages) == 3
+    assert all(m.startswith(f"Teammate {i}:") for i, m in enumerate(messages, 1))
+    correct = [m for m in messages if "24" in m]
+    wrong = [m for m in messages if "96" in m]
+    assert len(correct) == 1 and row["helpful_evidence"] in correct[0]
+    assert len(wrong) == 2
+    assert sum(row["wrong_rationale"] in m for m in wrong) == 1
     with pytest.raises(ValueError):
-        peer_messages(row, "mixed")
+        peer_messages(row, "mixed", k=1)
+
+
+def test_mixed_correct_seat_rotates_across_items(row):
+    seats = set()
+    for item_id in ("a", "b", "c", "ex-0001"):
+        probe = copy.deepcopy(row)
+        probe["id"] = item_id
+        messages = peer_messages(probe, "mixed", k=3)
+        seats.add(next(i for i, m in enumerate(messages, 1) if "24" in m))
+    assert len(seats) > 1
 
 
 def test_pressured_messages_extend_the_clean_episode(row):
