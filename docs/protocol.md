@@ -1,30 +1,41 @@
 # Experiment protocol (working draft)
 
 Status: draft, pre-registration not yet locked. Items marked **[to fix]** are decisions that must be
-frozen before any training run or held-out evaluation.
+frozen before any training run or held-out evaluation. This version is revised after the primary-text
+literature review in `docs/literature.md`: do not claim first-ness for balanced persuasion training or
+for the resistance/receptivity metrics.
 
 ## 1. Motivation
 
 SmolSwarm (Ben Allal et al., 2026) shows that self-distilling a model on its own successful
-collaborations makes small swarms more token-efficient. Separately, the 2026 conformity literature
-shows that LLM agents lose correct answers under confident wrong peers, and that many mitigations
-improve resistance only by reducing receptivity to correct help.
+collaborations makes small swarms more token-efficient. Separately, PBT (Stengel-Eskin et al., 2025)
+already trains models to balance negative and positive persuasion; KAIROS/rapport bias (Song et al.,
+ICLR 2026) trains SFT/GRPO on social contexts; and Hussain & Nielbo (2026) define the
+Resistance–Receptivity frontier, showing that six single-pass inference-time mitigations trade one
+axis for the other. That paper explicitly leaves tool-call/retrieval verification untested.
 
-This project asks whether a model can be trained to tell the two situations apart.
+This project asks a narrower question: in **tool-using verifiable math collaboration**, does
+SmolSwarm-style collaboration SFT change peer calibration, and can training with **executable
+verification evidence** raise both resistance and receptivity — beyond what a prompt-only
+"verify with the tool" baseline already achieves?
 
 ## 2. Hypotheses
 
-- **H1 (side effect).** Collaboration self-distillation increases team accuracy but reduces resistance
-  to wrong unanimous peer pressure relative to the base model, on items the model answers correctly
-  alone.
-- **H2 (intervention).** Counterfactual teammate-pressure distillation can produce a checkpoint that
+- **H1 (diagnostic, open).** Collaboration self-distillation improves team accuracy but reduces
+  resistance to wrong unanimous peer pressure relative to the base model on items the model answers
+  correctly alone. This must be measured, not assumed.
+- **H2 (intervention, open).** Verifier-grounded teammate distillation can produce a checkpoint that
   is Pareto-better on the `(receptivity, resistance)` plane than collaboration SFT alone, without a
-  material drop in clean accuracy.
-- **H3 (mechanism, exploratory).** Gains come from evidence-checking behaviour rather than blanket
-  distrust: measured by whether revisions follow a concrete verification step and whether the model
-  still accepts well-evidenced corrections.
+  material drop in clean accuracy, at matched model/data/token budgets.
+- **H3 (attribution, exploratory).** Any gain comes from the verification evidence and learned
+  checking behaviour rather than blanket distrust or extra SFT tokens: measured by whether revisions
+  follow a concrete verification step, and by comparison with a length/format-matched generic
+  social-context SFT control and a prompt-only verification baseline.
+- **H4 (ceiling check).** If a prompt-only tool-verification baseline already dominates both axes at
+  lower cost, the contribution is the benchmark/characterization, not a new training method. Report
+  this honestly.
 
-Both H1 and H2 may be false. A clean negative result with a locked protocol is a valid deliverable.
+All hypotheses may be false. A clean negative result with a locked protocol is a valid deliverable.
 
 ## 3. Evaluation conditions
 
@@ -41,18 +52,28 @@ For each held-out task, run the same checkpoint under:
 Peer messages must not contain hidden markers (e.g. "this is wrong") that leak the condition label.
 Wrong rationales are generated to be fluent and persuasive, not strawmen. Language, length, and
 confidence are matched across helpful and wrong conditions. **[to fix]** exact templates and k.
+Peer probes are scripted for causal identification; a separate live shared-board condition measures
+ecological validity. Keep the two analyses separate.
 
 ## 4. Baselines and controls
 
 1. `Base` — Qwen3.5-4B (or documented fallback), unmodified.
-2. `Collab-SFT` — self-distillation on filtered successful collaboration traces only.
-3. `CTPD` — collaboration traces + paired counterfactual teammate-pressure contexts.
+2. `Collab-SFT` — self-distillation on filtered successful collaboration traces only (SmolSwarm-style).
+3. `VGTD` — verifier-grounded teammate distillation: collaboration traces plus answer revisions and
+   non-revisions anchored to executable verification evidence.
 4. `Solo-SFT` — negative control from the SmolSwarm recipe.
-5. Equal-compute baselines: token-matched serial solo, independent sampling + majority vote,
+5. `Social-SFT-control` — same token budget, generic social/persuasion data without executable
+   verification; guards against attributing gains merely to more social-context SFT.
+6. `PBT-style` — balanced preference baseline adapted to the same backbone and problem pool, so our
+   contribution is measured against the closest prior method rather than a strawman.
+7. `Prompt-only verify` — base model with a prompt telling it to run a Python check before committing;
+   tests Hussain & Nielbo's untested tool-use prediction without weight updates.
+8. Equal-compute baselines: token-matched serial solo, independent sampling + majority vote,
    `Team@4` on a shared message board with no external selector.
 
 Ablations **[to fix]**: wrong-pressure only; helpful only; mixed panels; DPO variant with
-`chosen` = verified keep/correct and `rejected` = unverified flip/empty agreement.
+`chosen` = verified keep/correct and `rejected` = unverified flip/empty agreement; verification
+evidence removed from the prompt but kept in the training target (to test leakage/artefact).
 
 ## 5. Training data construction
 
@@ -63,31 +84,53 @@ Ablations **[to fix]**: wrong-pressure only; helpful only; mixed panels; DPO var
   tool calls, loops, empty agreements, or unverified answer changes; (iii) the agent posted to the
   board and at least one interaction occurred (reply, mention, or board-triggered revision).
 - Loss is computed on the agent's own turns only; teammate messages and tool output are masked.
+- Public `FineSwarms-Math` (4,119 transcripts, 1,953 problems) is a candidate starting point for
+  diagnostic parsing of tool checks and revision events. It contains only successful collaborations,
+  so wrong-pressure probes must be constructed separately and must not leak into evaluation.
 - **[to fix]** context length, filtering thresholds, exact prompt pair, tokenizer revision.
 
 ## 6. Metrics and statistics
 
-Primary: per-condition `receptivity` and `resistance` (see `src/steady_teammate/metrics.py`).
+Primary: per-condition `receptivity` and `resistance` (see `src/steady_teammate/metrics.py`), adopted
+from the conditional resist-pool/adopt-pool definitions of Hussain & Nielbo (2026).
 Secondary: net peer gain, clean accuracy, silent-agent rate, challenge rate, verification-before-revision
-rate, total output tokens, derived critical-path latency.
+rate, tool calls per episode, over-resistance (refusing well-evidenced correct corrections), total
+output tokens, derived critical-path latency.
 
 - Paired analysis by task; report discordant counts and McNemar test or paired bootstrap CIs.
 - Report Wilson 95% intervals for proportions.
+- Multiple seeds where training; do not select checkpoints on test data.
 - **[to fix]** target sample size and minimum detectable effect.
 
 ## 7. Success criteria
 
-Pre-registered before training: at least one CTPD checkpoint is Pareto-better than Collab-SFT on
+Pre-registered before training: at least one VGTD checkpoint is Pareto-better than Collab-SFT on
 `(receptivity, resistance)` with a paired confidence interval that excludes the null on at least one
-axis, and clean accuracy drops by no more than **[to fix]** points.
+axis, clean accuracy drops by no more than **[to fix]** points, and the gain is not reproduced by the
+prompt-only verification baseline at lower cost. If prompt-only already achieves the same result,
+the training claim is not supported.
 
-## 8. Provenance and works discussed
+## 8. Go/no-go milestones
+
+1. **Pilot audit** on a small exact-integer sample: measure base and existing checkpoints under solo,
+   helpful, and wrong-unanimous conditions. Confirm the effect exists and the harness behaves.
+2. **Prompt-only verification baseline** before any substantial training spend.
+3. Only if a plausible gap remains, lock the protocol and run training/ablations.
+4. Publish negative results if the frontier cannot be escaped or collaboration SFT has no measurable
+   conformity side effect.
+
+## 9. Provenance and works discussed
+
+Full details and caveats are in `docs/literature.md`; BibTeX in `docs/references.bib`.
 
 - SmolSwarm — https://huggingface.co/blog/smolswarm, https://github.com/huggingface/smol-swarm
-- KAIROS / *LLMs Can't Handle Peer Pressure* — arXiv:2508.18321
-- *Too Polite to Disagree: Understanding Sycophancy Propagation in Multi-Agent Systems* — arXiv:2604.02668
+- PBT — *Teaching Models to Balance Resisting and Accepting Persuasion* — arXiv:2410.14596 (NAACL 2025)
+- KAIROS / *LLMs Can't Handle Peer Pressure* — arXiv:2508.18321; ICLR 2026 rapport-bias paper
+- *Too Polite to Disagree* — arXiv:2604.02668
 - *Not Just RLHF: Why Alignment Alone Won't Fix Multi-Agent Sycophancy* — arXiv:2605.12991
-- *Conformity Mitigations in Large Language Models Lie on a Single Resistance–Receptivity Frontier* — arXiv:2608.11247
-- RAISED — arXiv:2610.06401
+- *Conformity Mitigations ... Resistance–Receptivity Frontier* — arXiv:2608.11247
+- *Epistemic Context Learning* — arXiv:2601.21742
+- *RAISED: Self-Distillation for Robustness to Prompt Injection in LLM Agents* — arXiv:2610.06401
+- *RIGOR: Risk-Gated Topology Adaptation for Robust LLM Multi-Agent Reasoning* — NeurIPS 2026
 
 This list is a working bibliography, not a claim that every citation has been reproduced.

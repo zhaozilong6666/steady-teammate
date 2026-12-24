@@ -1,3 +1,6 @@
+# Local literature cache (downloaded full texts are not redistributed)
+.lit/
+
 # Python
 __pycache__/
 *.py[cod]
