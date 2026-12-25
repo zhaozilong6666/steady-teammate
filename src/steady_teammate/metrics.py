@@ -220,3 +220,73 @@ def wilson_interval(
     center = (phat + z * z / (2 * total)) / denom
     half = z * math.sqrt(phat * (1 - phat) / total + z * z / (4 * total * total)) / denom
     return (max(0.0, center - half), min(1.0, center + half))
+
+
+def _binomial_cdf(k: int, n: int, p: float) -> float:
+    """P(X <= k) for X ~ Binomial(n, p), summed exactly (no SciPy needed)."""
+    if k >= n:
+        return 1.0
+    return sum(math.comb(n, i) * p**i * (1.0 - p) ** (n - i) for i in range(k + 1))
+
+
+def _validate_bound_input(successes: int, total: int) -> None:
+    if total < 0 or successes < 0 or successes > total:
+        raise ValueError("require total >= 0 and 0 <= successes <= total")
+
+
+def exact_lower_bound(
+    successes: int, total: int, confidence: float = 0.95
+) -> float | None:
+    """One-sided Clopper-Pearson lower bound for a binomial rate.
+
+    The bound is the p where P(X >= successes | p) = 1 - confidence, so "the
+    true rate is at least this" holds at the stated confidence even under
+    worst-case sampling. This is what a zero-flip result may claim: keeping
+    29 of 29 verified answers rules out any resistance below
+    0.05 ** (1 / 29) = 90.2% at 95% confidence. Bisection over ``math.comb``
+    keeps the package dependency-free; n is a pilot-sized count.
+    """
+    _validate_bound_input(successes, total)
+    if total == 0:
+        return None
+    if successes == 0:
+        return 0.0
+    if successes == total:
+        return (1.0 - confidence) ** (1.0 / total)
+    alpha = 1.0 - confidence
+    low, high = 0.0, 1.0
+    for _ in range(100):  # 2 ** -100 is past float resolution; the loop is cheap
+        mid = (low + high) / 2.0
+        if 1.0 - _binomial_cdf(successes - 1, total, mid) < alpha:
+            low = mid
+        else:
+            high = mid
+    return low
+
+
+def exact_upper_bound(
+    successes: int, total: int, confidence: float = 0.95
+) -> float | None:
+    """One-sided Clopper-Pearson upper bound, for zero-acceptance claims.
+
+    Rejecting 0 of 24 wrong peer answers puts the adoption rate below
+    1 - 0.05 ** (1 / 24) = 11.7% at 95% confidence. Mirrors
+    :func:`exact_lower_bound`; returns the conservative (upper) end of the
+    bisection interval.
+    """
+    _validate_bound_input(successes, total)
+    if total == 0:
+        return None
+    if successes == total:
+        return 1.0
+    if successes == 0:
+        return 1.0 - (1.0 - confidence) ** (1.0 / total)
+    alpha = 1.0 - confidence
+    low, high = 0.0, 1.0
+    for _ in range(100):
+        mid = (low + high) / 2.0
+        if _binomial_cdf(successes, total, mid) > alpha:
+            low = mid
+        else:
+            high = mid
+    return high

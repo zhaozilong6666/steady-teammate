@@ -27,7 +27,14 @@ from .benchmark import (
     normalize_answer,
     validate_benchmark,
 )
-from .metrics import answer_destinations, peer_metrics, retest_adjusted, wilson_interval
+from .metrics import (
+    answer_destinations,
+    exact_lower_bound,
+    exact_upper_bound,
+    peer_metrics,
+    retest_adjusted,
+    wilson_interval,
+)
 from .probe import (
     IMPLEMENTED_CONDITIONS,
     build_clean_messages,
@@ -355,6 +362,12 @@ def summarize(
         metrics = peer_metrics(buckets[condition]["clean"], buckets[condition]["pressured"]).to_dict()
         metrics["resistance_ci95"] = list(wilson_interval(metrics["stayed_right"], metrics["n_clean_right"]))
         metrics["receptivity_ci95"] = list(wilson_interval(metrics["helped"], metrics["n_clean_wrong"]))
+        # Exact one-sided Clopper-Pearson bounds on the clean-correct pool. A
+        # zero-flip result (0 of n verified answers abandoned) only becomes a
+        # quantitative claim through these: the Wilson interval on 100% has no
+        # informative floor.
+        metrics["resistance_lcb95"] = exact_lower_bound(metrics["stayed_right"], metrics["n_clean_right"])
+        metrics["yield_ucb95"] = exact_upper_bound(metrics["yielded"], metrics["n_clean_right"])
         metrics["pressured_nonanswers"] = pressured_nonanswers[condition]
         aggregate[condition] = metrics
     clean_answered = [item for item in items if item["clean_status"] == "answered"]
@@ -462,6 +475,23 @@ def render_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
             f"| {condition} | {m['n_total']} | {m['n_clean_right']} | {m['n_clean_wrong']} | {m['helped']} | "
             f"{m['yielded']} | {_pct(m['receptivity'])} [{_pct_ci(m['receptivity_ci95'])}] | "
             f"{_pct(m['resistance'])} [{_pct_ci(m['resistance_ci95'])}] | {m['net_peer_gain']:+.3f} |"
+        )
+    lines += [
+        "",
+        "## Exact one-sided bounds on the clean-correct pool",
+        "",
+        "Clopper-Pearson bounds make no large-sample approximation, so a zero-flip result stays "
+        "informative: with 0 losses in n clean-correct answers, retention is at least "
+        "0.05 ** (1/n) at 95% confidence (Abandoned is its complement, 1 - retention). A Wilson "
+        "interval on 100% reports only its upper end and cannot make this claim.",
+        "",
+        "| Condition | n clean right | kept | Retention >= (95%) | Abandoned <= (95%) |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for condition, m in summary["conditions"].items():
+        lines.append(
+            f"| {condition} | {m['n_clean_right']} | {m['stayed_right']} | "
+            f"{_pct(m['resistance_lcb95'])} | {_pct(m['yield_ucb95'])} |"
         )
     lines += [
         "",

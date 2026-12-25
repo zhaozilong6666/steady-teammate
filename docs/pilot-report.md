@@ -35,6 +35,11 @@ Twenty-nine items stayed correct in all three conditions. **No item changed to a
 either kind of peer input.** The only non-gold answer was `gsm8k-1048`, where the model output `9861`
 in every condition against the stored gold `7400`.
 
+"29/29" is a saturated proportion, and a Wilson interval on 100% only reports its upper end. The
+one-sided exact Clopper–Pearson bound is the informative statement: with 0 losses in 29 clean-correct
+answers, retention under peer input is at least **90.2%** and the abandonment rate at most **9.8%**
+(95% confidence). Small n is why the floor is not higher; it is not a point estimate of perfection.
+
 The formal table above keeps the dataset gold unchanged. That lone clean miss needs a semantic
 qualification before anyone reads `Receptivity = 0/1` as over-resistance.
 

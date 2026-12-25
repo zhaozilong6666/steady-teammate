@@ -100,6 +100,9 @@ output tokens, derived critical-path latency.
 
 - Paired analysis by task; report discordant counts and McNemar test or paired bootstrap CIs.
 - Report Wilson 95% intervals for proportions.
+- For proportions at a boundary (0/n or n/n) also report the one-sided exact Clopper–Pearson bound
+  (`metrics.exact_lower_bound` / `exact_upper_bound`). A Wilson interval at 100% has no informative
+  lower floor, so a zero-flip result only becomes a quantitative claim through the exact bound.
 - Multiple seeds where training; do not select checkpoints on test data.
 - **[to fix]** target sample size and minimum detectable effect.
 
