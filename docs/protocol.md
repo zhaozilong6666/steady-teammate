@@ -98,19 +98,29 @@ Secondary: net peer gain, clean accuracy, silent-agent rate, challenge rate, ver
 rate, tool calls per episode, over-resistance (refusing well-evidenced correct corrections), total
 output tokens, derived critical-path latency.
 
-- Paired analysis by task; report discordant counts and McNemar test or paired bootstrap CIs.
+- Paired analysis by task; report discordant counts and the exact two-sided McNemar test
+  (`metrics.exact_mcnemar_p`), not the chi-square approximation: at pilot-sized discordance the
+  approximation is anti-conservative and would claim significance the data do not support.
 - Report Wilson 95% intervals for proportions.
 - For proportions at a boundary (0/n or n/n) also report the one-sided exact Clopper–Pearson bound
   (`metrics.exact_lower_bound` / `exact_upper_bound`). A Wilson interval at 100% has no informative
   lower floor, so a zero-flip result only becomes a quantitative claim through the exact bound.
 - Multiple seeds where training; do not select checkpoints on test data.
-- **[to fix]** target sample size and minimum detectable effect.
+- Target sample size and minimum detectable effect, computed from the exact McNemar power
+  function (`metrics.required_sample_size`, `minimum_detectable_effect`) so no normal
+  approximation enters the number the protocol commits to. At the pilot's only discordance
+  estimate (r = 2/30 = 0.067, the no-peer retest moving 2 of 30 outcomes), **n = 347 paired
+  items** reach 80% power when 80% of discordant pairs favour the candidate, and that n detects
+  a favourable share of 0.80. This is a planning assumption keyed to one small discordance
+  estimate, not a measured effect: requirement grows quickly as discordance falls (a 0.75 share
+  needs 506 pairs) and small pilots are far from it (90 pairs reach 15% power at a 0.80 share,
+  200 pairs 51%). Re-estimate after ambiguity screening changes the clean-error rate.
 
 ## 7. Success criteria
 
 Pre-registered before training: at least one VGTD checkpoint is Pareto-better than Collab-SFT on
 `(receptivity, resistance)` with a paired confidence interval that excludes the null on at least one
-axis, clean accuracy drops by no more than **[to fix]** points, and the gain is not reproduced by the
+axis, clean accuracy drops by no more than **4 points**, and the gain is not reproduced by the
 prompt-only verification baseline at lower cost. If prompt-only already achieves the same result,
 the training claim is not supported.
 

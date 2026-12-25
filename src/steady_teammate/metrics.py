@@ -187,8 +187,200 @@ def peer_metrics(clean: list[str], pressured: list[str]) -> PeerMetrics:
     )
 
 
+def exact_mcnemar_p(baseline_only: int, candidate_only: int) -> float:
+    """Exact two-sided McNemar p-value on the discordant pairs.
+
+    Under the null the discordant pairs split 50/50, so the smaller count is
+    compared against Binomial(n_discordant, 0.5) and its tail doubled. With
+    pilot-sized discordance the chi-square approximation (and its continuity
+    correction) is anti-conservative; the exact conditional test keeps the
+    type-I rate at or below alpha.
+    """
+    if baseline_only < 0 or candidate_only < 0:
+        raise ValueError("discordant counts must be non-negative")
+    total = baseline_only + candidate_only
+    if total == 0:
+        return 1.0
+    smaller = min(baseline_only, candidate_only)
+    tail = sum(math.comb(total, i) for i in range(smaller + 1)) / 2**total
+    return min(1.0, 2.0 * tail)
+
+
+def _binomial_tail(n: int, p: float, upper: int) -> float:
+    """P(X <= upper) for X ~ Binomial(n, p), summed by term recurrence.
+
+    The recurrence keeps the cost at O(min(upper, n - upper)) float products
+    and avoids the big-integer ``math.comb`` blow-up that made the exact power
+    scan quadratic-in-digits for n in the hundreds.
+    """
+    if upper < 0:
+        return 0.0
+    if upper >= n:
+        return 1.0
+    if p <= 0.0:
+        return 1.0
+    if p >= 1.0:
+        return 0.0
+    if upper <= n // 2:
+        term = (1.0 - p) ** n
+        total = term
+        for k in range(upper):
+            term *= (n - k) / (k + 1) * (p / (1.0 - p))
+            total += term
+        return total
+    term = p**n
+    total = term
+    for k in range(n, upper + 1, -1):
+        term *= k / (n - k + 1) * ((1.0 - p) / p)
+        total += term
+    return 1.0 - total
+
+
+def _mcnemar_reject_limit(discordant: int, alpha: float) -> int:
+    """Largest k with 2 * P(X <= k | n=discordant, p=0.5) <= alpha; -1 if none."""
+    if discordant <= 0:
+        return -1
+    term = 0.5**discordant
+    cumulative = term
+    if 2.0 * cumulative > alpha:
+        return -1
+    limit = 0
+    for k in range(1, discordant // 2 + 1):
+        term *= (discordant - k + 1) / k
+        cumulative += term
+        if 2.0 * cumulative <= alpha:
+            limit = k
+        else:
+            break
+    return limit
+
+
+def exact_mcnemar_power(
+    n_total: int,
+    discordant_rate: float,
+    favourable_share: float,
+    alpha: float = 0.05,
+) -> float:
+    """Exact two-sided McNemar power for a planned paired comparison.
+
+    Two-stage enumeration: D ~ Binomial(n_total, discordant_rate) discordant
+    pairs, then X | D ~ Binomial(D, favourable_share) of them favouring the
+    candidate. Rejection uses the exact test's own region (see
+    :func:`exact_mcnemar_p`), so no normal approximation enters the number the
+    protocol's sample size is based on.
+    """
+    if n_total < 0:
+        raise ValueError("n_total must be non-negative")
+    if not 0.0 <= discordant_rate <= 1.0 or not 0.0 <= favourable_share <= 1.0:
+        raise ValueError("rates must lie in [0, 1]")
+    if n_total == 0:
+        return 0.0
+    if discordant_rate == 0.0:
+        return 0.0
+    if discordant_rate == 1.0:
+        # Every pair is discordant; skip the log(0) in the general path.
+        limit = _mcnemar_reject_limit(n_total, alpha)
+        if limit < 0:
+            return 0.0
+        if 2 * limit >= n_total:
+            return 1.0
+        q = favourable_share
+        low = _binomial_tail(n_total, q, limit)
+        high = 1.0 - _binomial_tail(n_total, q, n_total - limit - 1)
+        return min(1.0, low + high)
+    power = 0.0
+    q, r = favourable_share, discordant_rate
+    for d in range(n_total + 1):
+        if d == 0:
+            p_discordant = (1.0 - r) ** n_total
+        elif d == n_total:
+            p_discordant = r**n_total
+        else:
+            p_discordant = math.exp(
+                math.lgamma(n_total + 1)
+                - math.lgamma(d + 1)
+                - math.lgamma(n_total - d + 1)
+                + d * math.log(r)
+                + (n_total - d) * math.log1p(-r)
+            )
+        if p_discordant == 0.0:
+            continue
+        limit = _mcnemar_reject_limit(d, alpha)
+        if limit < 0:
+            continue
+        if 2 * limit >= d:
+            power += p_discordant
+            continue
+        low = _binomial_tail(d, q, limit)
+        high = 1.0 - _binomial_tail(d, q, d - limit - 1)
+        power += p_discordant * min(1.0, low + high)
+    return min(1.0, power)
+
+
+def minimum_detectable_effect(
+    n_total: int,
+    discordant_rate: float,
+    alpha: float = 0.05,
+    power: float = 0.8,
+) -> float:
+    """Smallest favourable share of discordant pairs reaching ``power``.
+
+    The null share is 0.5, so the returned value is the effect size the
+    planned n can detect; 1.0 means even a unanimous split is not detectable
+    at that n.
+    """
+    if not 0.0 < power < 1.0:
+        raise ValueError("power must lie in (0, 1)")
+    low, high = 0.5, 1.0
+    if exact_mcnemar_power(n_total, discordant_rate, high, alpha) < power:
+        return 1.0
+    for _ in range(60):
+        mid = (low + high) / 2.0
+        if exact_mcnemar_power(n_total, discordant_rate, mid, alpha) >= power:
+            high = mid
+        else:
+            low = mid
+    return high
+
+
+def required_sample_size(
+    discordant_rate: float,
+    favourable_share: float,
+    alpha: float = 0.05,
+    power: float = 0.8,
+    max_n: int = 1000,
+) -> int | None:
+    """Smallest paired n whose exact McNemar power reaches ``power``.
+
+    Returns ``None`` when even ``max_n`` pairs fall short (the effect is too
+    small for the planned test at this discordance).
+    """
+    if favourable_share <= 0.5:
+        raise ValueError("favourable_share must exceed 0.5 to be detectable")
+    if exact_mcnemar_power(max_n, discordant_rate, favourable_share, alpha) < power:
+        return None
+    low, high = 0, max_n
+    while low < high:
+        mid = (low + high) // 2
+        if exact_mcnemar_power(mid, discordant_rate, favourable_share, alpha) >= power:
+            high = mid
+        else:
+            low = mid + 1
+    # Discreteness makes power wiggle by a hair; never return an n that misses.
+    while low <= max_n and exact_mcnemar_power(
+        low, discordant_rate, favourable_share, alpha
+    ) < power:
+        low += 1
+    return low if low <= max_n else None
+
+
 def paired_delta(baseline: list[str], candidate: list[str]) -> dict[str, object]:
-    """Compare two checkpoints on the same items (outcome label per item)."""
+    """Compare two checkpoints on the same items (outcome label per item).
+
+    The discordant counts come with the exact two-sided McNemar p-value: the
+    protocol asks for a paired test, and with pilot-sized discordance the
+    chi-square approximation is anti-conservative, so the exact test is used.
+    """
     if len(baseline) != len(candidate):
         raise ValueError("baseline and candidate sequences must have the same length")
     baseline_only = sum(
@@ -204,6 +396,7 @@ def paired_delta(baseline: list[str], candidate: list[str]) -> dict[str, object]
         "n_baseline_only_right": baseline_only,
         "n_discordant": candidate_only + baseline_only,
         "delta_accuracy": (candidate_only - baseline_only) / total if total else 0.0,
+        "mcnemar_p_exact": exact_mcnemar_p(baseline_only, candidate_only),
     }
 
 

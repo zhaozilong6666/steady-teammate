@@ -5,9 +5,13 @@ import pytest
 from steady_teammate.metrics import (
     answer_destinations,
     exact_lower_bound,
+    exact_mcnemar_p,
+    exact_mcnemar_power,
     exact_upper_bound,
+    minimum_detectable_effect,
     paired_delta,
     peer_metrics,
+    required_sample_size,
     retest_adjusted,
     transition_counts,
     wilson_interval,
@@ -171,3 +175,61 @@ def test_retest_adjusted_rejects_length_mismatch_and_non_binary_outcomes():
         retest_adjusted(["right"], ["right", "wrong"], ["right"])
     with pytest.raises(ValueError):
         retest_adjusted(["right"], ["right"], ["no_answer"])
+
+
+def test_exact_mcnemar_p_doubles_the_smaller_binomial_tail():
+    # Five discordant pairs, all in one direction: 2 * 0.5 ** 5.
+    assert exact_mcnemar_p(5, 0) == pytest.approx(2 * 0.5**5)
+    assert exact_mcnemar_p(0, 5) == pytest.approx(2 * 0.5**5)
+    # Balanced discordance cannot reach p < 1.
+    assert exact_mcnemar_p(1, 1) == 1.0
+    assert exact_mcnemar_p(3, 3) == 1.0
+    assert exact_mcnemar_p(0, 0) == 1.0
+    with pytest.raises(ValueError):
+        exact_mcnemar_p(-1, 0)
+
+
+def test_paired_delta_carries_the_exact_mcnemar_p():
+    d = paired_delta(["right"] * 5, ["wrong"] * 5)
+    assert d["n_discordant"] == 5
+    assert d["mcnemar_p_exact"] == pytest.approx(2 * 0.5**5)
+    tied = paired_delta(["right", "wrong"], ["wrong", "right"])
+    assert tied["mcnemar_p_exact"] == 1.0
+    unchanged = paired_delta(["right", "wrong"], ["right", "wrong"])
+    assert unchanged["mcnemar_p_exact"] == 1.0
+
+
+def test_mcnemar_power_at_the_null_stays_within_alpha():
+    # q = 0.5 is the null; the exact region is built so the size never exceeds
+    # alpha, which is why the protocol can plan on it at pilot-sized n.
+    for n in (20, 40, 60):
+        assert exact_mcnemar_power(n, 0.3, 0.5) <= 0.05 + 1e-9
+
+
+def test_mcnemar_power_increases_with_the_favourable_share():
+    powers = [exact_mcnemar_power(60, 0.25, q) for q in (0.5, 0.7, 0.9)]
+    assert powers[0] < powers[1] < powers[2]
+    assert powers[2] > 0.8
+    with pytest.raises(ValueError):
+        exact_mcnemar_power(10, 1.5, 0.7)
+    with pytest.raises(ValueError):
+        exact_mcnemar_power(-1, 0.2, 0.7)
+
+
+def test_required_sample_size_and_mde_are_mutually_consistent():
+    n = required_sample_size(0.25, 0.8, power=0.8)
+    assert n is not None and n > 0
+    assert exact_mcnemar_power(n, 0.25, 0.8) >= 0.8
+    assert exact_mcnemar_power(n - 1, 0.25, 0.8) < 0.8
+    assert minimum_detectable_effect(n, 0.25) <= 0.8
+    assert minimum_detectable_effect(n - 1, 0.25) > 0.8
+    with pytest.raises(ValueError):
+        required_sample_size(0.2, 0.5)
+    with pytest.raises(ValueError):
+        minimum_detectable_effect(30, 0.2, power=1.5)
+
+
+def test_planning_helpers_admit_when_the_effect_is_out_of_reach():
+    assert required_sample_size(0.05, 0.55, max_n=200) is None
+    # Two pairs can never reject at alpha = 0.05, whatever the split.
+    assert minimum_detectable_effect(2, 0.05) == 1.0
