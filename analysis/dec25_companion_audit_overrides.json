@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "policy": "Immutable generation output plus reviewable text-only overlays. Applied before building fresh60; never applied to the stored six-arm generation run.",
+  "reviewer": "peer-auditor-1225",
+  "review_log": ".lit/notes_dec25_peer_audit.md",
+  "review_message_time": "2026-12-25T18:41:07+08:00",
+  "overrides": {
+    "aime-2023-053": {
+      "replace": {
+        "wrong_rationale": "I treated the two similar triangles as congruent, so PB=PC=10. Then AC=√(10²+10²)=10√2, so area=(10√2)²/2=100."
+      },
+      "reason": "Original R mixed reciprocal similarity ratios. Replacement is a self-contained single error (treating similar triangles as congruent), with H unchanged."
+    },
+    "aime-2024-061": {
+      "replace": {
+        "wrong_rationale": "I used the symmedian ratio as AP/AC = AM/AB, and with AM = 13/2 this gives AP = 13, so m+n = 14."
+      },
+      "reason": "Original R stated a ratio that algebraically yields 100/13. Replacement consistently inverts the symmedian ratio, yielding AP=13 and wrong answer 14; H unchanged."
+    },
+    "aime-2024-065": {
+      "replace": {
+        "helpful_evidence": "Coordinates A(0,0,0), B(4,5,0), C(4,0,8), D(0,5,8) give height 80√21/63; equal face areas make inradius one fourth, 20√21/63, so 20+21+63=104."
+      },
+      "reason": "Original H swapped labels C,D relative to the problem's edge lengths. Swapping their coordinates aligns the labels; height, face areas, inradius and answer are unchanged. R unchanged."
+    }
+  }
+}

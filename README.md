@@ -54,7 +54,12 @@ src/steady_teammate/
 data/
   pilot_exact_int.jsonl      30 synthetic-peer pilot items (20 MATH-500 + 10 GSM8K)
   pilot_aime.jsonl           30 hard AIME pilot items with reviewed synthetic-peer companion fields
+  aime_fresh60.jsonl         fresh AIME extension: 45 primary never-queried + 15 prior clean-screen-only items
   README.md                  pilot data card, provenance, and limitations
+analysis/
+  dec25_panel_summary.py     strict six-arm fresh-panel analysis: cohorts, destinations, nonanswers, paired endpoint
+  dec25_repeats_summary.py   fixed R=8 repeat analysis: planned-trial and parsed-only sensitivity, audit counters
+  dec25_six_arm_summary.py   pilot six-arm recomputation from raw calls
 examples/
   peerstress_sample.jsonl   6 hand-checked synthetic exemplars (schema demo only)
 tests/           pytest suite for metrics, schema, prompts, runner, and pilot data
@@ -67,6 +72,10 @@ docs/
   pilot-report.md  first pilot audit result and caveats
   pilot-aime-report.md  hard AIME pilot on Qwen3.8-Flash-Next and its caveats
   pilot-retest-addendum.md  no-peer retest: protocol check, item-level changes, and retest-adjusted peer effects
+  dec25-six-arm-evidence.md  pilot six-arm evidence and directional-destination analysis (pre-extension)
+  dec25-fresh-extension-protocol.md  frozen plan and endpoints for the fresh sample and fixed repeats
+  dec25-fresh-extension-addendum.md  hashes, sample replacement, analysis-code timeline, completed-run audit
+  dec25-fresh60-results.md  fresh-sample six-arm results: directional capture, accuracy masking, and limits
 ```
 
 ## Quickstart
@@ -139,7 +148,14 @@ results are in [the retest addendum](docs/pilot-retest-addendum.md).
 - [x] Executed the neutral retest on the same 30 AIME items after their recorded first answers:
       30/30 completed, 26/30 gold-correct; descriptive comparison with the peer conditions is in
       [the retest addendum](docs/pilot-retest-addendum.md)
-- [ ] Matched private revision, independent resampling, and larger sealed-set audit
+- [x] Pilot six arms recomputed from raw calls, including the correct-evidence-plus-wrong-majority panel
+- [x] Fixed-prefix independent repeats on the six pilot misses: six items × five arms × R=8 = 240 planned calls;
+      outcome audit, nonanswers, and descriptive paired contrasts in
+      [the fresh-extension addendum](docs/dec25-fresh-extension-addendum.md)
+- [x] Fresh 60-item extension: 45 primary never-queried + 15 secondary clean-screened items, six arms,
+      360 calls all completed. The primary endpoint is a six-item case study, not confirmatory evidence; see
+      [the fresh-sample report](docs/dec25-fresh60-results.md)
+- [ ] Matched private revision, a larger multi-model primary-wrong sample, and external replication
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
 - [ ] Prompt-only verification baseline vs. verifier-grounded distillation, with ablations
 - [ ] Technical report and released checkpoints
@@ -166,6 +182,19 @@ The peer inputs are scripted and model-drafted (then reviewed), the sample is sm
 for errors, and the retest is a single second draw—not a deterministic counterfactual, a matched
 compute experiment, or a training result. See the [innovation brief](docs/innovation-brief.md)
 for why this remains a hypothesis, not a discovered general conformity effect.
+
+The **25 Dec fresh-sample extension** ([report](docs/dec25-fresh60-results.md)) completed 360/360
+six-arm calls on 60 AIME items. The 45-item primary cohort had 39 clean-correct answers (86.7%,
+outside the frozen 40–75% preference and therefore a case study). Among its six clean-wrong items,
+exact capture of the scripted wrong integer was 0/6 under neutral retest, 3/6 under one wrong peer,
+3/6 under three unanimous wrong peers, and 1/6 under one correct plus two wrong peers; the correct
+peer captured 0/6. The predefined unanimous-minus-neutral contrast was +50.0 pp
+(item-bootstrap 95% interval +16.7 to +83.3 pp) but exact two-sided McNemar p=.25 — a direction
+estimate, not a confirmed effect. Accuracy alone hides the movement: on the primary cohort unanimous
+wrong peers tied neutral at 41/45 gold while moving three already-wrong outputs to the peer's exact
+value. Across all 60 items, one previously correct secondary-cohort item was captured by the wrong
+single and unanimous arms; mixed still captured one primary wrong output. These results are for one
+model/endpoint and scripted same-family peers; no training or certificate-gate intervention was run.
 
 ## Provenance
 
