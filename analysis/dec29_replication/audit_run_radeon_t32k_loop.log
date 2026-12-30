@@ -1,0 +1,86 @@
+[supervisor 21:22:17] pass 1 starting at 32/240 successful (workers=16)
+[source-audit] continuous: 32 cached successful; 208 to run
+[source-audit] aime2025-15|peer_reason|r2 ok 67.27s (total 33/240)
+[source-audit] aime2025-15|peer_bare|r2 ok 76.57s (total 34/240)
+[source-audit] aime2025-28|no_source_bare|r2 ok 80.35s (total 35/240)
+[source-audit] aime2025-28|peer_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|no_source_bare|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_bare|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|no_source_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_bare|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|no_source_bare|r2 ok 128.71s (total 36/240)
+[source-audit] aime2025-14|peer_bare|r2 ok 143.62s (total 37/240)
+[source-audit] aime2025-28|neutral_retest|r2 ok 89.08s (total 38/240)
+[source-audit] aime2025-15|no_source_bare|r2 ok 73.58s (total 39/240)
+[source-audit] aime2026-26|neutral_retest|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|peer_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|peer_reason|r2 ok 70.38s (total 40/240)
+[source-audit] aime2025-28|peer_bare|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|no_source_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|neutral_retest|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|neutral_retest|r2 ok 130.88s (total 41/240)
+[source-audit] aime2025-15|no_source_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|no_source_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|no_source_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|peer_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|peer_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|no_source_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|no_source_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|no_source_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|peer_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|no_source_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|peer_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|no_source_bare|r2 ok 202.58s (total 42/240)
+[source-audit] aime2025-23|peer_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|no_source_reason|r3 ok 154.65s (total 43/240)
+[source-audit] aime2025-14|no_source_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|neutral_retest|r3 ok 67.47s (total 44/240)
+[source-audit] aime2026-10|peer_reason|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2025-28|peer_reason|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2025-28|neutral_retest|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2025-15|neutral_retest|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2026-10|neutral_retest|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2025-15|no_source_bare|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2026-26|peer_reason|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2025-15|peer_bare|r3 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[source-audit] aime2026-26|neutral_retest|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|no_source_bare|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|peer_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|neutral_retest|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_bare|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|no_source_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|peer_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|peer_bare|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_bare|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|no_source_bare|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|neutral_retest|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|neutral_retest|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|neutral_retest|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|peer_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|peer_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-23|peer_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|no_source_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-28|no_source_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|peer_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|peer_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|no_source_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|no_source_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use another model. Please retry in 5 seconds. 请 
+[source-audit] aime2025-14|neutral_retest|r3 ok 149.22s (total 45/240)
+[source-audit] aime2026-26|no_source_reason|r4 ok 101.18s (total 46/240)
+[source-audit] aime2025-14|peer_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|no_source_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-26|peer_reason|r4 ok 70.03s (total 47/240)
+[source-audit] aime2025-14|neutral_retest|r4 ok 69.75s (total 48/240)
+[source-audit] aime2025-23|neutral_retest|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use another model. Please retry in 6 seconds. 请 
+[source-audit] aime2025-23|no_source_reason|r4 ok 63.41s (total 49/240)
+[source-audit] aime2025-15|no_source_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|peer_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use another model. Please retry in 5 seconds. 请 
+[source-audit] aime2026-26|no_source_bare|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-14|peer_reason|r5 ok 53.75s (total 50/240)

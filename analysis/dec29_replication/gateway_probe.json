@@ -1,0 +1,1 @@
+{"id":"chatcmpl-d7f046661ccb7d6f","object":"chat.completion","created":1798551905,"model":"deepseek-v4.1-flash-free","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4057,"completion_tokens":3,"total_tokens":4060,"prompt_tokens_details":{"cached_tokens":256},"completion_tokens_details":{"reasoning_tokens":1}}}

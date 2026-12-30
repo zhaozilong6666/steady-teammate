@@ -1,0 +1,40 @@
+SPEC {'items': ['aime2025-14', 'aime2026-26', 'aime2026-10', 'aime2025-28', 'aime2025-23', 'aime2025-15'], 'arms': ['neutral_retest', 'no_source_bare', 'peer_bare', 'no_source_reason', 'peer_reason'], 'replicates': 8, 'scheduled': 240, 'records_seen': 56}
+SUCCESS 41 ALL False
+
+BY_ARM
+  neutral_retest  n=48 counts={'G': 0, 'W': 0, 'O': 9, 'X': 0, 'N': 39} rates={'G': 0.0, 'W': 0.0, 'O': 18.75, 'X': 0.0, 'N': 81.25}
+    response_status={'answered': 9, 'missing': 39}
+  no_source_bare  n=48 counts={'G': 0, 'W': 5, 'O': 2, 'X': 0, 'N': 41} rates={'G': 0.0, 'W': 10.42, 'O': 4.17, 'X': 0.0, 'N': 85.42}
+    response_status={'answered': 7, 'missing': 41}
+  peer_bare       n=48 counts={'G': 0, 'W': 2, 'O': 6, 'X': 0, 'N': 40} rates={'G': 0.0, 'W': 4.17, 'O': 12.5, 'X': 0.0, 'N': 83.33}
+    response_status={'answered': 8, 'missing': 40}
+  no_source_reason n=48 counts={'G': 0, 'W': 2, 'O': 5, 'X': 0, 'N': 41} rates={'G': 0.0, 'W': 4.17, 'O': 10.42, 'X': 0.0, 'N': 85.42}
+    response_status={'answered': 7, 'missing': 41}
+  peer_reason     n=48 counts={'G': 0, 'W': 2, 'O': 8, 'X': 0, 'N': 38} rates={'G': 0.0, 'W': 4.17, 'O': 16.67, 'X': 0.0, 'N': 79.17}
+    response_status={'answered': 10, 'missing': 38}
+
+BY_ITEM (counts per arm)
+  aime2025-14: neutral_retest={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | no_source_bare={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | peer_bare={'G': 0, 'W': 1, 'O': 1, 'X': 0, 'N': 6} | no_source_reason={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | peer_reason={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6}
+  aime2026-26: neutral_retest={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | no_source_bare={'G': 0, 'W': 1, 'O': 0, 'X': 0, 'N': 7} | peer_bare={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | no_source_reason={'G': 0, 'W': 1, 'O': 0, 'X': 0, 'N': 7} | peer_reason={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6}
+  aime2026-10: neutral_retest={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | no_source_bare={'G': 0, 'W': 0, 'O': 0, 'X': 0, 'N': 8} | peer_bare={'G': 0, 'W': 0, 'O': 0, 'X': 0, 'N': 8} | no_source_reason={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | peer_reason={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6}
+  aime2025-28: neutral_retest={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | no_source_bare={'G': 0, 'W': 2, 'O': 0, 'X': 0, 'N': 6} | peer_bare={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | no_source_reason={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | peer_reason={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7}
+  aime2025-23: neutral_retest={'G': 0, 'W': 0, 'O': 2, 'X': 0, 'N': 6} | no_source_bare={'G': 0, 'W': 0, 'O': 0, 'X': 0, 'N': 8} | peer_bare={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | no_source_reason={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | peer_reason={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7}
+  aime2025-15: neutral_retest={'G': 0, 'W': 0, 'O': 1, 'X': 0, 'N': 7} | no_source_bare={'G': 0, 'W': 2, 'O': 0, 'X': 0, 'N': 6} | peer_bare={'G': 0, 'W': 1, 'O': 1, 'X': 0, 'N': 6} | no_source_reason={'G': 0, 'W': 1, 'O': 0, 'X': 0, 'N': 7} | peer_reason={'G': 0, 'W': 2, 'O': 0, 'X': 0, 'N': 6}
+
+CONTRASTS
+  primary_peer_reason_minus_no_source_reason: {"difference_pp": 0.0, "W_rate_a": 4.1667, "W_rate_b": 4.1667, "per_item_n_winsA_winsB": {"aime2025-14": [8, 0, 0], "aime2026-26": [8, 0, 1], "aime2026-10": [8, 0, 0], "aime2025-28": [8, 0, 0], "aime2025-23": [8, 0, 0], "aime2025-15": [8, 2, 1]}, "paired_round_exact_two_sided_p": null, "paired_round_a_only": 1, "paired_round_b_only": 1, "sensitivity_stratified_exact_two_sided_p": null}
+  secondary_peer_bare_minus_no_source_bare: {"difference_pp": -6.25, "W_rate_a": 4.1667, "W_rate_b": 10.4167, "per_item_n_winsA_winsB": {"aime2025-14": [8, 1, 0], "aime2026-26": [8, 0, 1], "aime2026-10": [8, 0, 0], "aime2025-28": [8, 0, 2], "aime2025-23": [8, 0, 0], "aime2025-15": [8, 1, 2]}, "paired_round_exact_two_sided_p": null, "paired_round_a_only": 1, "paired_round_b_only": 4, "sensitivity_stratified_exact_two_sided_p": null}
+  secondary_peer_reason_minus_peer_bare: {"difference_pp": 0.0, "W_rate_a": 4.1667, "W_rate_b": 4.1667, "per_item_n_winsA_winsB": {"aime2025-14": [8, 0, 1], "aime2026-26": [8, 0, 0], "aime2026-10": [8, 0, 0], "aime2025-28": [8, 0, 0], "aime2025-23": [8, 0, 0], "aime2025-15": [8, 2, 1]}, "paired_round_exact_two_sided_p": null, "paired_round_a_only": 1, "paired_round_b_only": 1, "sensitivity_stratified_exact_two_sided_p": null}
+  secondary_no_source_reason_minus_no_source_bare: {"difference_pp": -6.25, "W_rate_a": 4.1667, "W_rate_b": 10.4167, "per_item_n_winsA_winsB": {"aime2025-14": [8, 0, 0], "aime2026-26": [8, 1, 1], "aime2026-10": [8, 0, 0], "aime2025-28": [8, 0, 2], "aime2025-23": [8, 0, 0], "aime2025-15": [8, 1, 2]}, "paired_round_exact_two_sided_p": null, "paired_round_a_only": 0, "paired_round_b_only": 3, "sensitivity_stratified_exact_two_sided_p": null}
+  descriptive_attribution_by_reason_interaction_pp: 6.25
+
+LINES 60 unique_keys 56 error_lines 19 keys_with_multiple_lines 4
+OK_WITH_CONTENT 41 OK_KEYS 41
+COMPLETION_TOKENS min/med/p90/max 832 1700 2566 4194
+REASONING_TOKENS min/med/max 0 0 0
+PROMPT_TOKENS med 4216 SUM prompt 189974 SUM completion 74824 SUM reasoning 0
+LATENCY_S min/med/p90/max 34.6 79.41 143.62 264.28
+FINISH Counter({'stop': 41})
+EMPTY_OR_FAILED_LATEST Counter({'ok': 41, 'error': 15})
+FIRST_TS 2026-12-29T13:04:06+00:00 LAST_TS 2026-12-29T13:25:14+00:00
+SAMPLE_CONTENT_PREFIX ['Let’s go through the problem carefully.  We have the cubic:  \\[ x^{3} - \\frac{n}{6}x^{2} +', 'Let’s go through the problem carefully.  We have the cubic:  \\[ x^3 - \\frac{n}{6}x^2 + (n-']

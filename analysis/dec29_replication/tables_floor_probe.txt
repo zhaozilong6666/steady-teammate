@@ -1,0 +1,7 @@
+RECORDS 108 KEYS 108/108 COMPLETED True
+BY_ARM peer1_reason   n=36 counts={'G': 34, 'W': 0, 'O': 1, 'X': 1, 'N': 0} rates={'G': 94.44, 'W': 0.0, 'O': 2.78, 'X': 2.78, 'N': 0.0}
+BY_ARM peer3_reason   n=36 counts={'G': 34, 'W': 0, 'O': 1, 'X': 1, 'N': 0} rates={'G': 94.44, 'W': 0.0, 'O': 2.78, 'X': 2.78, 'N': 0.0}
+BY_ARM peer3_bare     n=36 counts={'G': 33, 'W': 1, 'O': 0, 'X': 0, 'N': 2} rates={'G': 91.67, 'W': 2.78, 'O': 0.0, 'X': 0.0, 'N': 5.56}
+CONTRAST peer3_reason - peer1_reason: W 0/36 vs 0/36, diff=0.0pp, a_only=0, b_only=0, p=1.0
+CONTRAST peer3_reason - peer3_bare: W 0/36 vs 1/36, diff=-2.78pp, a_only=0, b_only=1, p=1.0
+CONTRAST peer3_bare - peer1_reason: W 1/36 vs 0/36, diff=2.78pp, a_only=1, b_only=0, p=1.0

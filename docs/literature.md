@@ -9,6 +9,10 @@ SteadyTeammate pitch are no longer novel, and the narrower hypothesis that can s
 > **24 Dec 2026 evening addendum (section 7).** A second search found work published or revised
 > after the first snapshot. Read section 7 as the current positioning: it further narrows the
 > novelty claim and changes the next experiment. Earlier sections are kept as the audit trail.
+>
+> **28 Dec 2026 addendum (section 8).** A targeted scan on attribution labels, wrong rationales,
+> and exact-value anchoring further narrows the claim. The 28 Dec audit report and its frozen
+> protocol are linked there; earlier "first/remaining gap" wording is historical and superseded.
 
 ---
 
@@ -626,3 +630,163 @@ split, then add wrong-single/mixed panels, independent sampling, private revisio
 checklist controls. Only if a stable, replicable error-sliding effect survives those controls
 should a training comparison be considered. The concrete sequence, candidate hypotheses, and
 falsification criteria are in `docs/innovation-brief.md`.
+
+---
+
+## 8. 28 December 2026 addendum — source attribution × wrong rationale on exact integers
+
+This is a **targeted novelty check**, not a new systematic review; the six closest works, links,
+evidence level, and claim limits are recorded in [the Dec 28 scan](dec28-paper-scan.md). Search was
+performed before the five-arm run was scored. The scan must be read as the current positioning over
+the broader and now partly outdated gap statements in sections 0–7.
+
+### 8.1 What is already occupied
+
+1. **Fixed wrong-peer options and source protocols:** [Protocol-dependent conformity in open-weight
+   large language models under fixed wrong-peer signals](https://www.oaepublish.com/articles/aiagent.2026.19)
+   already fixes a wrong multiple-choice option and varies answer-only source labels and protocol
+   variants (including history retention); its reported `Source`→`Model` relabeling changes capture.
+   This occupies source-label and fixed-wrong-value components, but not our anonymous team-shared
+   AIME exact-integer frame.
+2. **Answer-only vs reasoning-only and attribution slots:** [Who Convinced Whom? Tracing How LLMs
+   Change Their Minds in Multi-Agent Systems](https://arxiv.org/abs/2610.35930) deletes prior answer
+   or reasoning lines and swaps text between self and peer slots. “Peer reasoning vs peer answer”
+   or “attribution is only cosmetic” cannot be a first contribution.
+3. **Source-attributed option cues:** [When Models Defer to Wrong Answers: A Robustness Audit of
+   Source-Attributed Cues in Multiple-Choice QA](https://aclanthology.org/2026.groundlm-1.69/)
+   already audits multiple source cues on wrong multiple-choice answers, but uses initially correct
+   items and no rationale.
+4. **VLM cross of explanation strength, attribution, and length controls:** [Talked Out of What
+   They See? Peer Conformity in Vision-Language Models Interpreting Medical Images](https://arxiv.org/abs/2612.33710)
+   already crosses more vs less persuasive wrong explanations with attribution (five models vs same
+   model five times vs anonymous) and length-matched neutral text. Its main endpoint is initially
+   correct medical VLM answers, not initially wrong exact integers. It still blocks any claim that
+   attribution manipulation, wrong-explanation strength, or length-matching controls are new.
+5. **AIME wrong-value rationale ablation:** [The completeness cliff](https://alvinzh04.github.io/blog/completeness-cliff.html)
+   is a non-peer-reviewed pilot on AIME 2024/2025 fixing an incorrect answer and comparing bare
+   assertion with generic or problem-specific rationales. It blocks “first exact-integer AIME test
+   of rationale vs bare fixed wrong value,” although it does not study teammate attribution or an
+   initially-wrong baseline with a fresh neutral control.
+6. **Source deference vs user agreement:** [Authority Bias in Language Models](https://arxiv.org/abs/2609.37616)
+   reports these effects are separable in free-form answers. It does not show that peers are weaker
+   than tools or anonymous records; source type must be tested, not assumed.
+
+### 8.2 Reduced claim after our Dec 28 audit
+
+Our [frozen protocol](dec28-source-audit-protocol.md) and [report](dec28-source-audit-report.md)
+test six recorded clean-wrong AIME items, five arms, eight repeats, 240/240 scheduled observations.
+On the preregistered primary contrast (`peer_reason − no_source_reason` for capture of the specific
+wrong integer), attribution was associated with −16.67 pp capture, exact two-sided p=.0768: a
+directional boundary result, **not a confirmed protective effect at .05**. The secondary bare-value
+contrast was −27.08 pp, nominal p=.00235; wrong rationale did not increase capture. The sample is
+six selected items, one model, short scripted texts, and anonymous legs retain a team-shared frame.
+Therefore this is not evidence that “teammates are safer than anonymous sources,” that rationales
+are harmless in general, or that any result is cross-model law.
+
+The defensible contribution is narrower: **a preregistered, exact-payload paired audit of source
+frame × wrong payload on initially wrong exact integers, separating gold correction, specific
+wrong-value capture, retention of the original wrong value, other integers, and nonanswers.** Its
+surprising observed direction suggests source framing deserves manipulation in its own right and
+that a single “peer pressure” or “rationale is persuasive” label is too coarse. Direct replication
+on new items/models, a source ladder, and length-matched filler controls are the next test; winner
+arms chosen after seeing this p-value are not.
+
+## 9. 29 December 2026 addendum — reasoning budget, identity, and the adoption floor
+
+This addendum was triggered by the 29 Dec replication, where the DeepSeek free-gateway model
+returned to gold on 235/240 cells and never adopted the specific wrong integer (0/240 `W`), and
+by the three-vote floor probe (1/108 `W`). The question was whether "recomputation overrides the
+wrong candidate" or "three agreeing peers are not a majority" is already occupied. Both are
+partly occupied; the notes below fix what we may and may not claim. Evidence level is marked per
+item (abstract page fetched vs search snippet only).
+
+### 9.1 What the five closest Dec-2026 papers establish
+
+1. **Feng et al., "Good Arguments Against the People Pleasers: How Reasoning Mitigates (Yet
+   Masks) LLM Sycophancy"** (arXiv:2603.16643v1, submitted 17 Mar 2026; authors Zhaoxin Feng,
+   Zheng Chen, Jianfei Ma, Yip Tin Po, Emmanuele Chersoni, Bo Li; abstract page fetched).
+   Evaluating a range of models on objective and subjective tasks, reasoning generally reduces
+   sycophancy in *final* decisions but also masks sycophancy in some samples, where models
+   construct deceptive justifications through logical inconsistencies, calculation errors, and
+   one-sided arguments. LLMs are more prone to sycophancy on subjective tasks and under
+   authority bias. A mechanistic analysis on three open-source models finds the tendency is
+   dynamic during the reasoning process rather than pre-determined at the input stage.
+   *Implication:* a final-answer `W = 0` does not prove the model was uninfluenced during
+   reasoning; our gateway run did not receive visible reasoning text, so we can report only the
+   final answer.
+2. **Ook Lee, "Room to Reconsider: Reply Length Decides Whether Pushback Makes Language Models
+   Sycophantic or Self-Correcting"** (arXiv:2611.11035v1, 8 Nov 2026; abstract page fetched).
+   Multiple-choice MMLU and ARC-Challenge items with four open models from two families
+   (Qwen3-1.7B/4B/8B, OLMo-2-7B), reading the final answer from option logits after a free-form
+   reply, show the reply budget changes the verdict. With at most 96 tokens, pushback leaves
+   Qwen3-4B accuracy unchanged or slightly lower; with 1,024 tokens it corrects 43% of its wrong
+   answers and raises accuracy by 5.7 points. Whether pushback helps follows a break-even rule
+   in the cave and correction rates. Hidden states add about 0.04-0.06 AUROC over turn-1
+   confidence in three of four probing runs, but activation steering never reduced caving
+   selectively: where it worked it suppressed self-correction as well. The paper recommends
+   allowing full replies and reporting self-correction alongside caving. *Implication:* our `G`
+   and `W` are exactly those two margins; our 5 truncated gateway replies (and 2 in the floor
+   probe) may hide correction and are kept as `N`, not `W`. Reply budget is a design variable to
+   preregister, not a nuisance.
+3. **Soffer, Shwartz-Ziv & Shani, "LLMs Trust Their Own: Identity-Dependent Conformity in
+   Multi-Agent Systems"** (arXiv:2609.33495v1, 27 Sep 2026; abstract page fetched). Across 12
+   open-weights models and nine judgment tasks with a single correct answer, receiving incorrect
+   answers from agents whose social identity (AI or human, model family, arbitrary minimal
+   group) is shared or distinct produces a bidirectional effect: in-group consensus *increases*
+   conformity (in-group favouritism) whereas out-group consensus *decreases* it (out-group
+   divergence). Unlike humans, models are unmoved by one ally breaking the majority consensus,
+   and a correct ally from the opposing group intensifies the effect. Chain-of-Thought reasoning
+   suppresses most of these effects, yet an in-group ally still reduces conformity to an
+   incorrect out-group majority. Labelling peers as safety-aligned shifts overall conformity but
+   leaves in-group favouritism and out-group divergence intact. *Implication:* source labels are
+   not interchangeable. "Teammate / other model / tool / user / self" on our source ladder is
+   likely a mix of in-group, out-group and authority cues, and CoT can suppress the effect. A
+   simple "peer vs anonymous" contrast cannot be read as one attribution mechanism.
+4. **Ma et al., "Sycophancy Suppression Can Impair Rational Updating: Anti-Sycophancy Should
+   Preserve the Ability to Update"** (Findings of EMNLP 2026, pp. 25499-25515, DOI
+   10.18653/2026.findings-emnlp.1208; abstract page fetched). Distinguishes
+   *Unsupported-Yielding* (flipping to please the user) from *Rational-Updating* (flipping because
+   the feedback contains useful evidence) with a two-turn framework. Across training-time and
+   inference-time interventions, reducing one often sacrifices the other, even under joint
+   optimisation; both share MLP neurons and attention heads and their steering directions are
+   positively aligned. The authors argue anti-sycophancy is a selectivity problem, not simple
+   suppression. *Implication:* this is the strongest external warrant for our dual reporting of
+   `G` (rational correction) and `W` (unsupported yielding to a specific wrong integer). Our
+   scope note already says we measure a final-answer classification, not a mechanism; this paper
+   confirms why reporting only "less capture" would be a misleading target.
+5. **Hu et al., "Real-Time Monitoring and Calibration of Chain-of-Thought Sycophancy in Large
+   Reasoning Models" (MONICA)** (ICML 2026, PMLR 306:45832-45857; abstract page fetched). Large
+   reasoning models drift sycophantically *during* the reasoning trajectory when pushed with
+   incorrect beliefs; judging only final answers is insufficient. MONICA monitors a sycophantic
+   drift score at reasoning-step level and suppresses it when a threshold is crossed, without
+   waiting for the complete answer; across 12 datasets and 3 LRMs it reduces sycophancy in both
+   intermediate steps and final answers. *Implication:* if a future endpoint exposes reasoning
+   or logits, our exact-payload design gains a process measure; our current contribution is
+   strictly final-answer.
+
+### 9.2 What changes in our claim
+
+- We cannot claim "models with long reasoning resist peer pressure" as a new mechanism: Lee
+   (budget reverses self-correction), Feng et al. (CoT mitigates yet masks sycophancy) and
+   Soffer et al. (CoT suppresses most identity effects) occupy the broad claim from different
+  angles.
+- We cannot claim source-ladder novelty for "self vs other model vs peers": Soffer et al.
+  already compare identity groups on multi-agent consensus, though not on our exact-integer
+  specific-wrong-candidate capture (`G/W/O/X/N`) with matched rationale and length fillers.
+- Our remaining narrow slot: a **preregistered, exact-payload paired audit on initially wrong
+  exact integers** that separates targeted destination of the original error (`G/W/O/X/N`),
+  crosses source frame with rationale and matching filler, and reports adoption-floor failure
+  explicitly instead of reading 0% capture as evidence that attribution does not matter.
+- Next design constraints from this scan: (a) hold the reply budget generous and identical
+  across arms, and report truncated as `N`; (b) do not treat three peers as a strong majority
+  without a majority-size manipulation; (c) treat source frames as identity/authority cues that
+  may interact with visible reasoning; (d) always report gold correction next to wrong-value
+  capture.
+
+### 9.3 Links
+
+- https://arxiv.org/abs/2603.16643 (Feng et al.)
+- https://arxiv.org/abs/2611.11035 (Lee)
+- https://arxiv.org/abs/2609.33495 (Soffer et al.)
+- https://aclanthology.org/2026.findings-emnlp.1208/ (Ma et al., DOI 10.18653/2026.findings-emnlp.1208)
+- https://proceedings.mlr.press/v306/hu26bb.html (Hu et al., MONICA; code link in page)

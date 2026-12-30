@@ -1,0 +1,40 @@
+D:\python\python.exe: No module named steady_teammate
+[source-audit] round 1: 0 cached successful; 30 to run
+[source-audit] aime2026-26|no_source_bare|r1 ok 129.61s (total 1/240)
+[source-audit] aime2026-26|peer_reason|r1 ok 136.09s (total 2/240)
+[source-audit] aime2025-23|no_source_bare|r1 ERROR RuntimeError: RemoteDisconnected: Remote end closed connection without response
+[source-audit] aime2025-15|neutral_retest|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2026-10|peer_reason|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[source-audit] aime2025-15|peer_bare|r1 ok 49.75s (total 3/240)
+[source-audit] aime2025-15|peer_reason|r1 ok 73.27s (total 4/240)
+[source-audit] aime2025-15|no_source_bare|r1 ok 203.93s (total 5/240)
+[source-audit] aime2025-28|peer_bare|r1 ok 68.53s (total 6/240)
+[source-audit] aime2026-10|no_source_reason|r1 ok 217.36s (total 7/240)
+[source-audit] aime2026-26|neutral_retest|r1 ok 250.63s (total 8/240)
+[source-audit] aime2026-26|peer_bare|r1 ok 53.79s (total 9/240)
+[source-audit] aime2025-23|peer_bare|r1 ok 264.28s (total 10/240)
+[source-audit] aime2025-14|peer_reason|r1 ok 63.11s (total 11/240)
+[source-audit] aime2025-15|no_source_reason|r1 ok 53.72s (total 12/240)
+[source-audit] aime2026-10|neutral_retest|r1 ok 57.18s (total 13/240)
+[source-audit] aime2025-28|no_source_bare|r1 ok 83.18s (total 14/240)
+[source-audit] aime2025-28|neutral_retest|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use another model. Please retry in 5 seconds. 请 
+[source-audit] round 1: 14 cached successful; 16 to run
+[source-audit] aime2025-14|no_source_reason|r1 ok 69.21s (total 15/240)
+[source-audit] aime2025-14|no_source_bare|r1 ok 79.41s (total 16/240)
+[source-audit] aime2025-23|no_source_reason|r1 ok 93.69s (total 17/240)
+[source-audit] aime2025-15|neutral_retest|r1 ok 134.92s (total 18/240)
+[source-audit] aime2025-14|neutral_retest|r1 ok 100.07s (total 19/240)
+[source-audit] aime2025-23|neutral_retest|r1 ok 79.23s (total 20/240)
+[source-audit] aime2025-28|neutral_retest|r1 ok 136.95s (total 21/240)
+[source-audit] aime2025-28|peer_reason|r1 ok 76.38s (total 22/240)
+[source-audit] aime2025-23|peer_reason|r1 ok 34.6s (total 23/240)
+[source-audit] continuous: 23 cached successful; 217 to run
+[source-audit] aime2026-26|no_source_reason|r1 ok 35.93s (total 24/240)
+[source-audit] aime2025-28|no_source_reason|r1 ok 55.72s (total 25/240)
+[source-audit] aime2025-28|no_source_reason|r2 ok 62.17s (total 26/240)
+[source-audit] aime2025-14|peer_bare|r1 ok 62.49s (total 27/240)
+[source-audit] aime2026-10|peer_reason|r1 ok 81.04s (total 28/240)
+[source-audit] aime2026-10|peer_reason|r2 ok 46.58s (total 29/240)
+[source-audit] aime2025-14|peer_reason|r2 ok 113.9s (total 30/240)
+[source-audit] aime2025-23|neutral_retest|r2 ok 82.67s (total 31/240)
+[source-audit] aime2026-26|peer_bare|r2 ok 105.47s (total 32/240)

@@ -34,3 +34,6 @@ data/raw/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local scratch exports (not for redistribution)
+tmp/

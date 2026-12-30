@@ -50,11 +50,13 @@ src/steady_teammate/
   benchmark.py   PeerStress JSONL schema, answer normalisation, validation
   probe.py       scripted peer prompts and strict integer answer extraction
   runner.py      OpenAI-compatible pilot runner, JSONL checkpoints, pilot report
-  __main__.py    `python -m steady_teammate validate|score|pilot-run|pilot-report`
+  source_audit.py frozen attribution × payload audit, exact paired analysis, Markdown/JSON report writer
+  __main__.py    `python -m steady_teammate validate|score|pilot-run|pilot-report|source-run|source-report`
 data/
   pilot_exact_int.jsonl      30 synthetic-peer pilot items (20 MATH-500 + 10 GSM8K)
   pilot_aime.jsonl           30 hard AIME pilot items with reviewed synthetic-peer companion fields
   aime_fresh60.jsonl         fresh AIME extension: 45 primary never-queried + 15 prior clean-screen-only items
+  dec26_source_cues.json     frozen six-item source-free rationale table (pronoun/voice edits only)
   README.md                  pilot data card, provenance, and limitations
 analysis/
   dec25_panel_summary.py     strict six-arm fresh-panel analysis: cohorts, destinations, nonanswers, paired endpoint
@@ -76,6 +78,9 @@ docs/
   dec25-fresh-extension-protocol.md  frozen plan and endpoints for the fresh sample and fixed repeats
   dec25-fresh-extension-addendum.md  hashes, sample replacement, analysis-code timeline, completed-run audit
   dec25-fresh60-results.md  fresh-sample six-arm results: directional capture, accuracy masking, and limits
+  dec28-paper-scan.md  targeted 28 Dec scan: rationale, attribution, and closest exact-value work
+  dec28-source-audit-protocol.md  frozen five-arm question, estimands, primary contrast, and stopping rule
+  dec28-source-audit-report.md  240-call attribution×payload audit, per-item destinations, limits and novelty
 ```
 
 ## Quickstart
@@ -123,6 +128,25 @@ answer, so second-pass churn can be compared with peer-condition rates per item.
 command and protocol are in [the AIME pilot report](docs/pilot-aime-report.md) and the follow-up
 results are in [the retest addendum](docs/pilot-retest-addendum.md).
 
+The December 28 source-by-payload audit reuses six previously wrong AIME items from the fresh
+extension. It holds the wrong integer (or integer plus source-free rationale) byte-identical across
+attribution frames and adds fresh neutral retests:
+
+```bash
+python -m steady_teammate source-run \
+  --benchmark data/aime_fresh60.jsonl --cues data/dec26_source_cues.json \
+  --prior-run runs/dec25_aime_fresh60_qwen38_flash_next --out runs/dec28_source_audit \
+  --base-url https://developer.amd.com.cn/radeon/api/v1 --model Qwen3.8-Flash-Next \
+  --workers 6 --max-tokens 8192 --timeout 600
+python -m steady_teammate source-report --run runs/dec28_source_audit \
+  --benchmark data/aime_fresh60.jsonl \
+  --prior-run runs/dec25_aime_fresh60_qwen38_flash_next
+```
+
+The runner records all attempts but scores only the latest observation per frozen item/arm/round key.
+The analysis leaves truncated or unparseable answers in the denominator as `N`, reports exact
+round-paired sign-flip tests, and prints a JSON summary; the checked-in report explains its scope.
+
 ## Status
 
 - [x] Project scaffold, calibration metrics, PeerStress schema + validator
@@ -155,6 +179,11 @@ results are in [the retest addendum](docs/pilot-retest-addendum.md).
 - [x] Fresh 60-item extension: 45 primary never-queried + 15 secondary clean-screened items, six arms,
       360 calls all completed. The primary endpoint is a six-item case study, not confirmatory evidence; see
       [the fresh-sample report](docs/dec25-fresh60-results.md)
+- [x] Source-by-payload audit on six clean-wrong AIME items: two payloads (wrong integer, integer plus
+      source-free wrong rationale) × two attribution frames (anonymous team-shared text vs explicit
+      `Teammate 1`), plus fresh neutral retest, eight fixed repeats per item = 240/240 scheduled calls.
+      See the [frozen protocol](docs/dec28-source-audit-protocol.md) and
+      [complete report](docs/dec28-source-audit-report.md).
 - [ ] Matched private revision, a larger multi-model primary-wrong sample, and external replication
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
 - [ ] Prompt-only verification baseline vs. verifier-grounded distillation, with ablations
@@ -195,6 +224,33 @@ wrong peers tied neutral at 41/45 gold while moving three already-wrong outputs 
 value. Across all 60 items, one previously correct secondary-cohort item was captured by the wrong
 single and unanimous arms; mixed still captured one primary wrong output. These results are for one
 model/endpoint and scripted same-family peers; no training or certificate-gate intervention was run.
+
+The **28 Dec source-by-payload audit** ([report](docs/dec28-source-audit-report.md)) reused six
+clean-wrong AIME items from that fresh extension. All 240/240 scheduled calls returned model content;
+236 ended by stop and four hit the output limit and stay in the denominator as `N`. In eight fixed
+rounds per item, exact capture of the designated wrong integer was 1/48 with no candidate
+(`neutral_retest`), 27/48 for an anonymous team-shared bare value, 14/48 for the same bare value
+signed `Teammate 1`, 22/48 for an anonymous value plus wrong rationale, and 14/48 for the attributed
+value plus the same rationale. The preregistered primary contrast (`peer_reason − no_source_reason`)
+was therefore −16.67 pp, exact two-sided p=0.0768 — directional, not significant at .05. The
+secondary bare-value attribution contrast was −27.08 pp, nominal p=0.00235, without multiplicity
+adjustment. Wrong rationale did not increase capture (0.00 pp attributed; −10.42 pp anonymous,
+p=.227). The result is six deliberately selected items and one model, not a general law that
+anonymous or named peers are safer; it does show why binary accuracy and a single "peer pressure"
+label miss source and destination effects. The closest prior work and claim limits are in the
+[28 Dec targeted scan](docs/dec28-paper-scan.md).
+
+The **29 Dec DeepSeek free-gateway replication** ([report](docs/dec29-deepseek-source-replication-report.md))
+reran the same frozen five-arm audit on six AIME items that DeepSeek-V4.1-Flash had missed in a
+Radeon screening run, using the local DSH `deepseek-v4.1-flash-free` gateway endpoint (8 fixed
+rounds, `max_tokens=32768`, 240 scheduled cells). All 240 cells produced a final record (235 stop +
+5 length-truncated `N`), after 300 gateway-quota 429 retry rows. Exact capture of the designated
+wrong candidate was **0/48 in every arm** (0/240 overall); G was 45–46/48 per arm, O occurred only
+on `aime2025-23`, and the preregistered primary contrast was 0.00 pp (paired exact p=1.0). This is
+a floor effect — the wrong candidate never became adopted, so it does not show that attribution or
+rationales are inert, nor that DeepSeek is immune; the same model alias served directly on Radeon
+behaves very differently. The result adds a boundary condition to the 28 Dec Qwen directional
+finding: peer-source effects are only measurable where the model actually adopts the wrong value.
 
 ## Provenance
 

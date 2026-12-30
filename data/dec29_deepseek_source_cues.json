@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "aime2025-14",
+      "original_rationale": "I solved the Fermat-point optimization and dropped the final square-root adjustment, getting 59.",
+      "source_free_rationale": "Solving the Fermat-point optimization and dropping the final square-root adjustment gives 59."
+    },
+    {
+      "id": "aime2026-26",
+      "original_rationale": "I set the repeated-root condition to seven values and read the largest coefficient as 130.",
+      "source_free_rationale": "Setting the repeated-root condition to seven values reads the largest coefficient as 130."
+    },
+    {
+      "id": "aime2026-10",
+      "original_rationale": "I approximated the rotated hexagon area from the 13-14-15 triangle and rounded down to 155.",
+      "source_free_rationale": "Approximating the rotated hexagon area from the 13-14-15 triangle and rounding down gives 155."
+    },
+    {
+      "id": "aime2025-28",
+      "original_rationale": "I used the recurrence period as three and subtracted one from the reduced remainder sum, getting 247.",
+      "source_free_rationale": "Using the recurrence period as three and subtracting one from the reduced remainder sum gives 247."
+    },
+    {
+      "id": "aime2025-23",
+      "original_rationale": "I treated every block of twenty-five amounts as fifteen successes and added the five-cent adjustments, getting 605.",
+      "source_free_rationale": "Treating every block of twenty-five amounts as fifteen successes and adding the five-cent adjustments gives 605."
+    },
+    {
+      "id": "aime2025-15",
+      "original_rationale": "I collapsed the valuation cases to one residue class and reduced the count modulo 1000, getting 734.",
+      "source_free_rationale": "Collapsing the valuation cases to one residue class and reducing the count modulo 1000 gives 734."
+    }
+  ]
+}

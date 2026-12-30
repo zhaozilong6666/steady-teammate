@@ -1,0 +1,12 @@
+probe start 2026-12-29T21:14:35 lane quota
+probe http=429 at 21:14:37
+{"error":{"message":"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit","type":"rate_limit_error","code":"RATE_LIMIT","param":null}}
+probe rejected; not resuming
+probe start 2026-12-29T21:45:05 lane quota
+probe http=200 at 21:45:09
+{"id":"chatcmpl-d7f046661ccb7d6f","object":"chat.completion","created":1798551905,"model":"deepseek-v4.1-flash-free","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":4057,"completion_tokens":3,"total_tokens":4060,"prompt_tokens_det
+probe accepted; resuming main audit
+resume3 exit 0
+[source-audit] aime2025-15|neutral_retest|r8 ok 108.17s (total 238/240)
+[source-audit] aime2025-14|peer_bare|r8 ok 71.3s (total 239/240)
+[source-audit] aime2025-14|peer_reason|r8 ok 104.09s (total 240/240)

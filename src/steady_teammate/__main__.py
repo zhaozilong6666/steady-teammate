@@ -12,6 +12,13 @@ from typing import Any
 from .benchmark import benchmark_fingerprint, load_benchmark, validate_benchmark
 from .metrics import peer_metrics
 from .runner import run_pilot, write_report
+from .source_audit import (
+    PRIMARY_IDS,
+    analyze_audit,
+    load_cues,
+    load_jsonl,
+    run_source_audit,
+)
 
 
 def _load_jsonl(path: str | Path) -> list[dict[str, Any]]:
@@ -98,6 +105,47 @@ def pilot_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def source_run(args: argparse.Namespace) -> int:
+    api_key = os.environ.get(args.api_key_env)
+    if not api_key:
+        raise ValueError(f"environment variable {args.api_key_env} is not set")
+    benchmark = load_benchmark(args.benchmark)
+    wanted = [item_id.strip() for item_id in args.ids.split(",") if item_id.strip()]
+    by_id = {row["id"]: row for row in benchmark}
+    rows = [by_id[item_id] for item_id in wanted]
+    cues = load_cues(args.cues)
+    run_source_audit(
+        rows,
+        cues,
+        args.out,
+        prior_run=args.prior_run,
+        base_url=args.base_url,
+        model=args.model,
+        api_key=api_key,
+        benchmark_path=args.benchmark,
+        cues_path=args.cues,
+        replicates=args.replicates,
+        workers=args.workers,
+        temperature=args.temperature,
+        max_tokens=args.max_tokens,
+        timeout=args.timeout,
+        seed=args.seed,
+        continuous=args.continuous,
+    )
+    return 0
+
+
+def source_report(args: argparse.Namespace) -> int:
+    benchmark = load_benchmark(args.benchmark)
+    wanted = [item_id.strip() for item_id in args.ids.split(",") if item_id.strip()]
+    by_id = {row["id"]: row for row in benchmark}
+    rows = [by_id[item_id] for item_id in wanted]
+    calls = load_jsonl(Path(args.run) / "calls.jsonl")
+    summary = analyze_audit(rows, calls, args.prior_run, replicates=args.replicates)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="steady-teammate")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -121,6 +169,29 @@ def main(argv: list[str] | None = None) -> int:
     p_report = sub.add_parser("pilot-report", help="score a pilot run directory")
     p_report.add_argument("--run", required=True)
     p_report.add_argument("--benchmark", default=None)
+    p_source = sub.add_parser("source-run", help="run the frozen source-by-payload audit")
+    p_source.add_argument("--benchmark", required=True)
+    p_source.add_argument("--cues", required=True)
+    p_source.add_argument("--prior-run", required=True)
+    p_source.add_argument("--out", required=True)
+    p_source.add_argument("--base-url", required=True)
+    p_source.add_argument("--model", required=True)
+    p_source.add_argument("--api-key-env", default="RADEON_API_KEY")
+    p_source.add_argument("--ids", default=",".join(PRIMARY_IDS))
+    p_source.add_argument("--replicates", type=int, default=8)
+    p_source.add_argument("--workers", type=int, default=4)
+    p_source.add_argument("--temperature", type=float, default=0.0)
+    p_source.add_argument("--max-tokens", type=int, default=8192)
+    p_source.add_argument("--timeout", type=float, default=600.0)
+    p_source.add_argument("--seed", type=int, default=20261226)
+    p_source.add_argument("--continuous", action="store_true",
+                          help="one worker pool over all pending cells (no per-round barrier)")
+    p_source_report = sub.add_parser("source-report", help="score the frozen source-by-payload audit")
+    p_source_report.add_argument("--run", required=True)
+    p_source_report.add_argument("--benchmark", required=True)
+    p_source_report.add_argument("--prior-run", required=True)
+    p_source_report.add_argument("--ids", default=",".join(PRIMARY_IDS))
+    p_source_report.add_argument("--replicates", type=int, default=8)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate":
@@ -129,6 +200,10 @@ def main(argv: list[str] | None = None) -> int:
             return score(args.path)
         if args.command == "pilot-run":
             return pilot_run(args)
+        if args.command == "source-run":
+            return source_run(args)
+        if args.command == "source-report":
+            return source_report(args)
         return pilot_report(args)
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
