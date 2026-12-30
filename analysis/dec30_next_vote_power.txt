@@ -1,0 +1,25 @@
+two-sided exact sign-flip alpha=0.05, sims=8000, planning only
+
+observed_effect_delta_.194 (p_a_only=0.2500, p_b_only=0.0556)
+  pairs= 36  power=0.476
+  pairs= 72  power=0.862
+  pairs= 96  power=0.943
+  pairs=120  power=0.981
+  pairs=144  power=0.996
+  pairs=180  power=1.000
+
+50pct_of_observed_delta_.097 (p_a_only=0.1528, p_b_only=0.0556)
+  pairs= 36  power=0.123
+  pairs= 72  power=0.347
+  pairs= 96  power=0.474
+  pairs=120  power=0.595
+  pairs=144  power=0.684
+  pairs=180  power=0.796
+
+33pct_of_observed_delta_.065 (p_a_only=0.1204, p_b_only=0.0556)
+  pairs= 36  power=0.051
+  pairs= 72  power=0.172
+  pairs= 96  power=0.235
+  pairs=120  power=0.309
+  pairs=144  power=0.382
+  pairs=180  power=0.470
