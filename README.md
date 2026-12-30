@@ -287,6 +287,21 @@ One peer − anonymous was −12.50 pp (p=0.093), the same direction as 28 Dec (
 and the afternoon subset (−8.33 pp), still not significant in any single run. G is reported
 alongside W (22.22–34.72%); the three-vote signal remains a hypothesis, not a confirmed effect.
 
+The **30 Dec source-ladder extension** ([report](docs/dec30-source-extension-report.md),
+[frozen protocol](docs/dec30-source-extension-protocol.md)) completed a pre-registered
+4-arm × 6-item × 8-round = 192-cell follow-up on the same Qwen3.8-Flash-Next Radeon endpoint
+(all 192 `stop`, 0 `N`; 50 intermediate 429 retries recovered; 1,204,944 completion tokens;
+credits unchanged at 140): anonymous anchor 43.75% W, `other_model_reason` 27.08%,
+`user_reason` 37.50%, `self_reason` 31.25% (n=48/arm). The pre-registered primary
+`other_model_reason − no_source_reason` was **−16.67 pp** (a_only=3, b_only=11; exact two-sided
+p=0.0574, stratified sensitivity p=0.0352): directionally consistent with explicit agent labels
+reducing wrong-candidate capture relative to anonymous material, but not significant at .05.
+All four Holm secondaries were non-significant (smallest adjusted p=0.718). G was slightly higher
+under other-model (29.17%) than anonymous (22.92%), while explicit-source arms mostly converted W
+into keeping the old wrong answer O rather than into gold; no source improved net accuracy
+decisively. Same six items/model/day; descriptive cross-run pattern only, not an independent
+replication.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)

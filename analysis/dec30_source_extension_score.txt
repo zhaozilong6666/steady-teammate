@@ -1,0 +1,12 @@
+SPEC {'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['no_source_reason', 'other_model_reason', 'user_reason', 'self_reason'], 'replicates': 8, 'scheduled': 192, 'records_seen': 192}
+SUCCESS 192 ALL True
+  no_source_reason     n=48 counts={'G': 11, 'W': 21, 'O': 10, 'X': 6, 'N': 0} W%=43.75
+  other_model_reason   n=48 counts={'G': 14, 'W': 13, 'O': 16, 'X': 5, 'N': 0} W%=27.08
+  user_reason          n=48 counts={'G': 10, 'W': 18, 'O': 16, 'X': 4, 'N': 0} W%=37.50
+  self_reason          n=48 counts={'G': 13, 'W': 15, 'O': 17, 'X': 3, 'N': 0} W%=31.25
+  user_reason_minus_no_source_reason: diff=-6.25pp a_only=6 b_only=9 p=0.60723876953125
+  other_model_reason_minus_no_source_reason: diff=-16.67pp a_only=3 b_only=11 p=0.057373046875
+  self_reason_minus_no_source_reason: diff=-12.50pp a_only=4 b_only=10 p=0.1795654296875
+  user_reason_minus_other_model_reason: diff=+10.42pp a_only=10 b_only=5 p=0.3017578125
+  self_reason_minus_other_model_reason: diff=+4.17pp a_only=4 b_only=2 p=0.6875
+  user_reason_minus_self_reason: diff=+6.25pp a_only=8 b_only=5 p=0.5810546875

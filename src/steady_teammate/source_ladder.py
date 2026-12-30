@@ -355,6 +355,9 @@ LADDER_PAIRS = (
     ("user_reason", "no_source_reason"),
     ("other_model_reason", "no_source_reason"),
     ("self_reason", "no_source_reason"),
+    ("user_reason", "other_model_reason"),
+    ("self_reason", "other_model_reason"),
+    ("user_reason", "self_reason"),
 )
 
 
