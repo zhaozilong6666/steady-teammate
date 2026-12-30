@@ -35,6 +35,7 @@ def main() -> None:
     ap.add_argument("--timeout", type=float, default=600.0)
     ap.add_argument("--seed", type=int, default=20261230)
     ap.add_argument("--design", default="dec29_source_ladder_draft")
+    ap.add_argument("--continuous", action="store_true")
     ap.add_argument("--benchmark", default=str(ROOT / "data/aime_fresh60.jsonl"))
     ap.add_argument("--cues", default=str(ROOT / "data/dec26_source_cues.json"))
     ap.add_argument("--fillers", default=str(ROOT / "data/dec29_source_fillers.json"))
@@ -67,6 +68,7 @@ def main() -> None:
             max_tokens=args.max_tokens, timeout=args.timeout, seed=args.seed,
             item_ids=ids, arms=arms,
             design=args.design,
+            continuous=args.continuous,
             log=lambda text: print(text, file=sys.stderr, flush=True),
         )
 

@@ -167,6 +167,7 @@ def run_source_ladder(
     item_ids: list[str] | None = None,
     arms: tuple[str, ...] = LADDER_ARMS,
     design: str = "dec29_source_ladder_draft",
+    continuous: bool = False,
     log: Callable[[str], None] | None = None,
 ) -> Path:
     """Run or resume the draft ladder audit; successful cells are never repeated."""
@@ -273,6 +274,47 @@ def run_source_ladder(
         except Exception as exc:  # recorded so a later resume retries this cell
             record.update(error=f"{type(exc).__name__}: {exc}", latency_s=round(time.time() - started, 2))
         return record
+
+    if continuous:
+        for pass_no in range(1, 4):
+            todo = [
+                cell
+                for cell in cells
+                if not successful(records.get(f"{cell['id']}|{cell['arm']}|r{cell['replicate']}"))
+            ]
+            total_ok = sum(
+                1 for cell in cells if successful(records.get(f"{cell['id']}|{cell['arm']}|r{cell['replicate']}"))
+            )
+            say(f"[source-ladder] continuous pass {pass_no}: {total_ok} cached successful; {len(todo)} to run")
+            if not todo:
+                break
+            with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = {pool.submit(call, cell): cell for cell in todo}
+                for future in cf.as_completed(futures):
+                    record = future.result()
+                    with lock:
+                        with calls_path.open("a", encoding="utf-8") as handle:
+                            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                            handle.flush()
+                        records[str(record["key"])] = record
+                    if "error" in record:
+                        say(f"[source-ladder] {record['key']} ERROR {record['error'][:160]}")
+                    else:
+                        finished = sum(
+                            1 for cell in cells if successful(records.get(f"{cell['id']}|{cell['arm']}|r{cell['replicate']}"))
+                        )
+                        say(f"[source-ladder] {record['key']} ok {record.get('latency_s')}s (total {finished}/{scheduled})")
+            meta["updated_at"] = utc_now()
+            (out / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            after_ok = sum(
+                1 for cell in cells if successful(records.get(f"{cell['id']}|{cell['arm']}|r{cell['replicate']}"))
+            )
+            if after_ok == scheduled:
+                break
+            if after_ok == total_ok:
+                say(f"[source-ladder] continuous pass {pass_no} made no progress; stopping retry loop")
+                break
+        return calls_path
 
     for round_no in range(1, replicates + 1):
         todo = [
