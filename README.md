@@ -270,6 +270,23 @@ hypothesis to replicate, not a confirmed consensus effect. G was reported alongs
 (22.22–33.33% G); no source improved net accuracy. This is a same-item, same-model follow-up,
 not an independent replication.
 
+The **30 Dec evening consensus/dissent audit** ([report](docs/dec30-consensus-dissent-report.md),
+[frozen protocol](docs/dec30-consensus-dissent-protocol.md)) ran a pre-registered 5-arm × 6-item ×
+12-round = 360-cell follow-up on the same Qwen3.8-Flash-Next Radeon endpoint: `neutral_retest`,
+`no_source_reason`, `peer_reason`, `peer3_reason`, and `peer3_dissent` (two wrong peers plus one
+“I got a different answer.” without a number). All 360 cells completed (356 stop + 4 truncated N;
+89 intermediate 429 retries recovered; 2,260,820 completion tokens; credits unchanged at 140).
+W rates: neutral 0.00%, anonymous 43.06%, one named peer 30.56%, unanimous three peers 43.06%,
+two-wrong-plus-dissent 34.72% (n=72/arm). The pre-registered primary contrast
+`peer3_reason − peer_reason` was **+12.50 pp** (a_only=16, b_only=7; exact two-sided p=0.0931,
+stratified sensitivity p=0.0595), same direction as the afternoon subset (+19.44 pp) but not
+significant; the only Holm-significant secondary was the manipulation check
+`no_source_reason − neutral_retest` (+43.06 pp, p=9.3e-10). Dissent lowered W by 8.33 pp vs
+unanimous three peers (p=0.263, ns) and raised G from 22.22% to 27.78% (point estimate only).
+One peer − anonymous was −12.50 pp (p=0.093), the same direction as 28 Dec (−16.67 pp, p=0.077)
+and the afternoon subset (−8.33 pp), still not significant in any single run. G is reported
+alongside W (22.22–34.72%); the three-vote signal remains a hypothesis, not a confirmed effect.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)
