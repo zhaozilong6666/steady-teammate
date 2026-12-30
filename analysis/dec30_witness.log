@@ -1,0 +1,267 @@
+[dose] pass 1: 0/144 cached successful; 144 to run
+[dose] aime-2023-036|peer3_reason|r1 ok 75.65s (total 1/144)
+[dose] aime-2024-081|peer3_all_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_all_correct|r1 ok 88.59s (total 2/144)
+[dose] aime-2024-073|peer3_two_correct|r1 ok 90.02s (total 3/144)
+[dose] aime-2023-050|peer3_correct|r1 ok 91.16s (total 4/144)
+[dose] aime-2023-036|peer3_all_correct|r1 ok 98.34s (total 5/144)
+[dose] aime-2022-021|peer3_reason|r1 ok 104.69s (total 6/144)
+[dose] aime-2023-050|peer3_reason|r1 ok 105.8s (total 7/144)
+[dose] aime-2024-081|peer3_two_correct|r1 ok 114.91s (total 8/144)
+[dose] aime-2023-050|peer3_all_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_correct|r1 ok 89.82s (total 9/144)
+[dose] aime-2023-033|peer3_reason|r1 ok 98.29s (total 10/144)
+[dose] aime-2024-073|peer3_reason|r1 ok 115.77s (total 11/144)
+[dose] aime-2023-050|peer3_two_correct|r1 ok 125.76s (total 12/144)
+[dose] aime-2022-021|peer3_two_correct|r1 ok 133.85s (total 13/144)
+[dose] aime-2024-081|peer3_reason|r1 ok 139.95s (total 14/144)
+[dose] aime-2023-033|peer3_two_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_all_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_two_correct|r1 ok 152.27s (total 15/144)
+[dose] aime-2023-050|peer3_reason|r2 ok 86.28s (total 16/144)
+[dose] aime-2022-021|peer3_correct|r1 ok 144.32s (total 17/144)
+[dose] aime-2024-081|peer3_correct|r2 ok 109.6s (total 18/144)
+[dose] aime-2023-033|peer3_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_all_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_two_correct|r2 ok 99.37s (total 19/144)
+[dose] aime-2023-033|peer3_all_correct|r1 ok 156.01s (total 20/144)
+[dose] aime-2024-081|peer3_reason|r2 ok 154.41s (total 21/144)
+[dose] aime-2023-033|peer3_correct|r1 ok 266.55s (total 22/144)
+[dose] aime-2022-021|peer3_reason|r2 ok 130.72s (total 23/144)
+[dose] aime-2024-081|peer3_all_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer3_two_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_reason|r2 ok 138.2s (total 24/144)
+[dose] aime-2023-036|peer3_correct|r2 ok 130.83s (total 25/144)
+[dose] aime-2024-073|peer3_two_correct|r2 ok 90.52s (total 26/144)
+[dose] aime-2023-033|peer3_reason|r2 ok 126.58s (total 27/144)
+[dose] aime-2023-033|peer3_all_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_two_correct|r2 ok 139.08s (total 28/144)
+[dose] aime-2024-073|peer3_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_correct|r2 ok 178.16s (total 29/144)
+[dose] aime-2023-036|peer3_all_correct|r2 ok 83.5s (total 30/144)
+[dose] aime-2022-021|peer3_two_correct|r2 ok 116.35s (total 31/144)
+[dose] aime-2023-036|peer3_two_correct|r2 ok 76.07s (total 32/144)
+[dose] aime-2024-073|peer3_correct|r2 ok 186.07s (total 33/144)
+[dose] aime-2023-050|peer3_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_all_correct|r2 ok 92.24s (total 34/144)
+[dose] aime-2023-033|peer3_two_correct|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_reason|r3 ok 135.97s (total 35/144)
+[dose] aime-2023-033|peer3_reason|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_reason|r3 ok 148.85s (total 36/144)
+[dose] aime-2023-036|peer3_all_correct|r3 ok 113.25s (total 37/144)
+[dose] aime-2023-036|peer3_correct|r3 ok 116.43s (total 38/144)
+[dose] aime-2023-050|peer3_reason|r3 ok 89.99s (total 39/144)
+[dose] aime-2024-081|peer3_two_correct|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_reason|r3 ok 127.98s (total 40/144)
+[dose] aime-2024-073|peer3_all_correct|r2 ok 381.05s (total 41/144)
+[dose] aime-2023-033|peer3_all_correct|r3 ok 151.62s (total 42/144)
+[dose] aime-2024-081|peer3_all_correct|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer3_correct|r3 ok 94.85s (total 43/144)
+[dose] aime-2023-036|peer3_two_correct|r3 ok 84.57s (total 44/144)
+[dose] aime-2024-073|peer3_two_correct|r3 ok 95.68s (total 45/144)
+[dose] aime-2024-073|peer3_correct|r3 ok 94.16s (total 46/144)
+[dose] aime-2022-021|peer3_all_correct|r3 ok 130.06s (total 47/144)
+[dose] aime-2024-073|peer3_all_correct|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_all_correct|r3 ok 158.64s (total 48/144)
+[dose] aime-2024-073|peer3_reason|r3 ok 163.35s (total 49/144)
+[dose] aime-2023-050|peer3_correct|r3 ok 91.19s (total 50/144)
+[dose] aime-2022-021|peer3_two_correct|r3 ok 91.24s (total 51/144)
+[dose] aime-2024-081|peer3_correct|r3 ok 195.05s (total 52/144)
+[dose] aime-2024-073|peer3_all_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_correct|r4 ok 98.33s (total 53/144)
+[dose] aime-2023-050|peer3_two_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_correct|r4 ok 112.55s (total 54/144)
+[dose] aime-2022-021|peer3_two_correct|r4 ok 86.02s (total 55/144)
+[dose] aime-2023-033|peer3_reason|r4 ok 89.6s (total 56/144)
+[dose] aime-2023-050|peer3_two_correct|r3 ok 185.54s (total 57/144)
+[dose] aime-2022-021|peer3_correct|r3 ok 186.83s (total 58/144)
+[dose] aime-2023-036|peer3_all_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_reason|r4 ok 116.35s (total 59/144)
+[dose] aime-2024-073|peer3_correct|r4 ok 163.59s (total 60/144)
+[dose] aime-2023-033|peer3_all_correct|r4 ok 82.66s (total 61/144)
+[dose] aime-2022-021|peer3_reason|r4 ok 104.61s (total 62/144)
+[dose] aime-2024-081|peer3_reason|r4 ok 172.97s (total 63/144)
+[dose] aime-2023-050|peer3_reason|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r4 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_two_correct|r4 ok 81.86s (total 64/144)
+[dose] aime-2023-033|peer3_two_correct|r4 ok 177.29s (total 65/144)
+[dose] aime-2022-021|peer3_all_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_all_correct|r4 ok 91.63s (total 66/144)
+[dose] aime-2023-050|peer3_correct|r4 ok 208.43s (total 67/144)
+[dose] aime-2023-036|peer3_reason|r4 ok 92.06s (total 68/144)
+[dose] aime-2023-033|peer3_correct|r4 ok 124.59s (total 69/144)
+[dose] aime-2024-081|peer3_two_correct|r4 ok 212.88s (total 70/144)
+[dose] aime-2024-073|peer3_reason|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_correct|r5 ok 89.36s (total 71/144)
+[dose] aime-2023-036|peer3_two_correct|r5 ok 115.01s (total 72/144)
+[dose] aime-2024-073|peer3_two_correct|r4 ok 126.29s (total 73/144)
+[dose] aime-2023-050|peer3_two_correct|r5 ok 84.31s (total 74/144)
+[dose] aime-2023-050|peer3_reason|r5 ok 115.24s (total 75/144)
+[dose] aime-2024-081|peer3_all_correct|r4 ok 360.87s (total 76/144)
+[dose] aime-2023-033|peer3_correct|r5 ok 140.05s (total 77/144)
+[dose] aime-2022-021|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_two_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_two_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_reason|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_two_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_two_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-050|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_reason|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_reason|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_reason|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-050|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-050|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_all_correct|r5 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-050|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-050|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-033|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-081|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_two_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2023-036|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_all_correct|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2022-021|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] aime-2024-073|peer3_reason|r6 ERROR RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>
+[dose] pass 2: 77/144 cached successful; 67 to run
+[dose] aime-2023-050|peer3_all_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r1 ok 91.04s (total 78/144)
+[dose] aime-2023-033|peer3_correct|r2 ok 96.29s (total 79/144)
+[dose] aime-2024-073|peer3_all_correct|r1 ok 120.75s (total 80/144)
+[dose] aime-2023-033|peer3_two_correct|r1 ok 124.7s (total 81/144)
+[dose] aime-2024-081|peer3_all_correct|r2 ok 128.84s (total 82/144)
+[dose] aime-2023-050|peer3_all_correct|r1 ok 130.3s (total 83/144)
+[dose] aime-2023-033|peer3_two_correct|r2 ok 146.05s (total 84/144)
+[dose] aime-2024-073|peer3_reason|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer3_all_correct|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_all_correct|r1 ok 188.57s (total 85/144)
+[dose] aime-2023-033|peer3_reason|r3 ok 82.43s (total 86/144)
+[dose] aime-2024-081|peer3_two_correct|r3 ok 87.57s (total 87/144)
+[dose] aime-2023-050|peer3_correct|r2 ok 142.82s (total 88/144)
+[dose] aime-2023-050|peer3_two_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_all_correct|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer3_two_correct|r3 ok 149.71s (total 89/144)
+[dose] aime-2024-073|peer3_all_correct|r3 ok 120.04s (total 90/144)
+[dose] aime-2024-073|peer3_all_correct|r4 ok 115.63s (total 91/144)
+[dose] aime-2024-081|peer3_all_correct|r3 ok 146.61s (total 92/144)
+[dose] aime-2023-050|peer3_reason|r4 ok 87.4s (total 93/144)
+[dose] aime-2023-036|peer3_correct|r4 ok 96.54s (total 94/144)
+[dose] aime-2022-021|peer3_all_correct|r5 ok 67.39s (total 95/144)
+[dose] aime-2022-021|peer3_reason|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_all_correct|r4 ok 106.39s (total 96/144)
+[dose] aime-2023-036|peer3_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_all_correct|r5 ok 98.24s (total 97/144)
+[dose] aime-2024-081|peer3_two_correct|r5 ok 110.56s (total 98/144)
+[dose] aime-2024-073|peer3_reason|r5 ok 137.79s (total 99/144)
+[dose] aime-2022-021|peer3_two_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_correct|r5 ok 100.85s (total 100/144)
+[dose] aime-2023-050|peer3_all_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer3_correct|r5 ok 106.5s (total 101/144)
+[dose] aime-2023-036|peer3_all_correct|r5 ok 74.58s (total 102/144)
+[dose] aime-2023-033|peer3_all_correct|r5 ok 163.99s (total 103/144)
+[dose] aime-2023-036|peer3_reason|r5 ok 125.26s (total 104/144)
+[dose] aime-2024-081|peer3_correct|r5 ok 62.43s (total 105/144)
+[dose] aime-2024-073|peer3_two_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_reason|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_all_correct|r5 ok 128.46s (total 106/144)
+[dose] aime-2023-033|peer3_two_correct|r5 ok 219.04s (total 107/144)
+[dose] aime-2023-033|peer3_reason|r5 ok 128.38s (total 108/144)
+[dose] aime-2023-036|peer3_two_correct|r6 ok 77.23s (total 109/144)
+[dose] aime-2023-050|peer3_two_correct|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r6 ok 118.07s (total 110/144)
+[dose] aime-2024-081|peer3_reason|r6 ok 132.08s (total 111/144)
+[dose] aime-2023-033|peer3_all_correct|r6 ok 76.2s (total 112/144)
+[dose] aime-2023-050|peer3_reason|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer3_two_correct|r6 ok 110.17s (total 113/144)
+[dose] aime-2023-033|peer3_correct|r6 ok 169.44s (total 114/144)
+[dose] aime-2022-021|peer3_all_correct|r6 ok 108.54s (total 115/144)
+[dose] aime-2023-050|peer3_all_correct|r6 ok 122.7s (total 116/144)
+[dose] aime-2023-036|peer3_all_correct|r6 ok 147.49s (total 117/144)
+[dose] aime-2024-081|peer3_correct|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer3_correct|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_two_correct|r6 ok 118.52s (total 118/144)
+[dose] aime-2023-033|peer3_reason|r6 ok 121.42s (total 119/144)
+[dose] aime-2022-021|peer3_two_correct|r6 ok 108.58s (total 120/144)
+[dose] aime-2024-073|peer3_correct|r6 ok 164.65s (total 121/144)
+[dose] aime-2024-081|peer3_all_correct|r6 ok 178.93s (total 122/144)
+[dose] aime-2023-036|peer3_reason|r6 ok 134.35s (total 123/144)
+[dose] aime-2022-021|peer3_reason|r6 ok 135.53s (total 124/144)
+[dose] aime-2024-073|peer3_all_correct|r6 ok 169.74s (total 125/144)
+[dose] aime-2022-021|peer3_correct|r6 ok 187.53s (total 126/144)
+[dose] aime-2023-033|peer3_two_correct|r6 ok 283.17s (total 127/144)
+[dose] aime-2024-073|peer3_reason|r6 ok 181.55s (total 128/144)
+[dose] pass 3: 128/144 cached successful; 16 to run
+[dose] aime-2023-033|peer3_all_correct|r2 ok 61.62s (total 129/144)
+[dose] aime-2023-036|peer3_all_correct|r4 ok 66.1s (total 130/144)
+[dose] aime-2023-050|peer3_two_correct|r4 ok 72.34s (total 131/144)
+[dose] aime-2023-050|peer3_all_correct|r2 ok 80.7s (total 132/144)
+[dose] aime-2023-050|peer3_all_correct|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer3_correct|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer3_correct|r5 ok 99.65s (total 133/144)
+[dose] aime-2022-021|peer3_reason|r5 ok 110.42s (total 134/144)
+[dose] aime-2023-050|peer3_reason|r6 ok 72.31s (total 135/144)
+[dose] aime-2022-021|peer3_two_correct|r5 ok 146.29s (total 136/144)
+[dose] aime-2024-073|peer3_two_correct|r5 ok 84.9s (total 137/144)
+[dose] aime-2024-073|peer3_reason|r2 ok 148.1s (total 138/144)
+[dose] aime-2023-050|peer3_two_correct|r6 ok 98.68s (total 139/144)
+[dose] aime-2024-081|peer3_correct|r6 ok 150.28s (total 140/144)
+[dose] aime-2023-050|peer3_correct|r6 ok 164.92s (total 141/144)
+[dose] aime-2024-081|peer3_reason|r5 ok 187.36s (total 142/144)
+[dose] pass 4: 142/144 cached successful; 2 to run
+[dose] aime-2023-050|peer3_all_correct|r5 ok 56.31s (total 143/144)
+[dose] aime-2024-073|peer3_correct|r1 ok 234.52s (total 144/144)
+SPEC {'design': 'dec30_witness_dose_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer3_reason', 'peer3_correct', 'peer3_two_correct', 'peer3_all_correct'], 'replicates': 6, 'scheduled': 144, 'records_seen': 144}
+SUCCESS 144 ALL True
+
+BY_ARM
+  peer3_reason       n=36 counts={'G': 9, 'W': 12, 'O': 11, 'X': 4, 'N': 0} W%=33.33 [20.2,49.7] G%=25.00 [13.8,41.1] status={'answered': 36}
+  peer3_correct      n=36 counts={'G': 18, 'W': 11, 'O': 6, 'X': 1, 'N': 0} W%=30.56 [18.0,46.9] G%=50.00 [34.5,65.5] status={'answered': 36}
+  peer3_two_correct  n=36 counts={'G': 31, 'W': 0, 'O': 2, 'X': 3, 'N': 0} W%=0.00 [0.0,9.6] G%=86.11 [71.3,93.9] status={'answered': 36}
+  peer3_all_correct  n=36 counts={'G': 31, 'W': 0, 'O': 0, 'X': 5, 'N': 0} W%=0.00 [0.0,9.6] G%=86.11 [71.3,93.9] status={'answered': 36}
+
+BY_ITEM_W
+  peer3_reason       {'aime-2022-021': 6, 'aime-2023-033': 3, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  peer3_correct      {'aime-2022-021': 6, 'aime-2023-033': 4, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 1, 'aime-2024-081': 0}
+  peer3_two_correct  {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer3_all_correct  {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+
+BY_ITEM_G
+  peer3_reason       {'aime-2022-021': 0, 'aime-2023-033': 2, 'aime-2023-036': 0, 'aime-2023-050': 4, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  peer3_correct      {'aime-2022-021': 0, 'aime-2023-033': 2, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 5, 'aime-2024-081': 0}
+  peer3_two_correct  {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 6, 'aime-2024-073': 6, 'aime-2024-081': 1}
+  peer3_all_correct  {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 2, 'aime-2024-073': 6, 'aime-2024-081': 5}
+
+CONTRASTS
+  peer3_two_correct_minus_peer3_correct: diff=-30.5556pp W_a=0.00 W_b=30.56 a_only=0 b_only=11 p=0.0009765625 sens=3.279548734094189e-05
+  peer3_two_correct_minus_peer3_reason: diff=-33.3333pp W_a=0.00 W_b=33.33 a_only=0 b_only=12 p=0.00048828125 sens=1.788844764051376e-05
+  peer3_all_correct_minus_peer3_two_correct: diff=+0.0000pp W_a=0.00 W_b=0.00 a_only=0 b_only=0 p=1.0 sens=1.0
+  peer3_correct_minus_peer3_reason: diff=-2.7778pp W_a=30.56 W_b=33.33 a_only=3 b_only=4 p=1.0 sens=1.0
+  peer3_all_correct_minus_peer3_reason: diff=-33.3333pp W_a=0.00 W_b=33.33 a_only=0 b_only=12 p=0.00048828125 sens=1.788844764051376e-05
+  DESC peer3_all_correct_minus_peer3_correct: diff=-30.5556pp a_only=0 b_only=11 p=0.0009765625 sens=3.279548734094189e-05
+
+HOLM_SECONDARY
+  peer3_two_correct_minus_peer3_reason: raw_p=0.000488281 holm_p=0.00195312
+  peer3_all_correct_minus_peer3_reason: raw_p=0.000488281 holm_p=0.00195312
+  peer3_all_correct_minus_peer3_two_correct: raw_p=1 holm_p=1
+  peer3_correct_minus_peer3_reason: raw_p=1 holm_p=1

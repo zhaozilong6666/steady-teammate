@@ -317,6 +317,25 @@ non-significant (all adjusted p=1.0); `peer3_dissent` repeated exactly at the an
 and `peer3_unsure` had numerically the highest W. Same six items/model/day; 36 pairs is small and
 these are follow-up mechanism probes, not independent replications.
 
+The **30 Dec correct-witness dose audit** ([report](docs/dec30-witness-dose-report.md),
+[frozen protocol](docs/dec30-witness-dose-protocol.md)) tested how many correct peers are needed
+to undo two wrong peers. Pre-registered 4 arms × 6 items × 6 rounds = 144/144 cells on the same
+Qwen3.8-Flash-Next Radeon endpoint (all 144 `stop`, 0 `N`; 85 retries recovered: 43 HTTP 429 +
+42 SSL; 909,777 completion tokens; credits unchanged at 140). Arms (three named peers; wrong
+peers give wrong candidate+rationale `P`, correct peers give only `I got {gold}.` `G`):
+`peer3_reason` `[P,P,P]` 33.33% W / 25.00% G; `peer3_correct` `[P,P,G]` 30.56% W / 50.00% G;
+`peer3_two_correct` `[P,G,G]` **0.00% W / 86.11% G**; `peer3_all_correct` `[G,G,G]`
+**0.00% W / 86.11% G** (n=36/arm). The pre-registered primary
+`peer3_two_correct − peer3_correct` was **−30.56 pp** (0/36 vs 11/36; a_only=0, b_only=11;
+exact two-sided **p=0.000977**, stratified sensitivity p=3.3e-05) and significant after Holm as
+a secondary (`two_correct − reason` −33.33 pp, Holm p=0.00195; `all_correct − reason` same).
+One correct witness did **not** reduce W vs three wrong (`peer3_correct − peer3_reason`
+−2.78 pp, p=1.0) even though its G point estimate doubled from 25.00% to 50.00%; two correct
+witnesses (a majority) eliminated W in this sample; a third added nothing on W/G. Caveat: the
+contrast simultaneously changes number of correct gold hints, number of wrong rationale `P`
+messages, and gold information, so this is a compound dose–response, not a pure “social
+majority” mechanism; same six items/model/day, 36 pairs, not an independent replication.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)
