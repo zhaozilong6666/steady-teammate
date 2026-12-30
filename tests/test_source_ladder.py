@@ -50,8 +50,24 @@ def test_messages_share_history_and_differ_only_in_prefix_payload_suffix():
         tail = messages[-1]["content"]
         assert tail.endswith("\n\n" + NEUTRAL_RETEST_NOTE)
         assert tail.startswith(_PREFIX[arm])
-        suffixes.add(tail[len(_PREFIX[arm]):])
+        if arm != "peer3_reason":
+            suffixes.add(tail[len(_PREFIX[arm]):])
     assert len(suffixes) == 2  # rationale payload vs filler payload
+
+
+def test_peer3_reason_repeats_the_same_payload_three_times():
+    prior = "Old attempt. Final answer: 0"
+    rationale = "Dropping a term gives 59."
+    payload = ladder_payload(ROW, "peer_reason", rationale)
+    tail = build_ladder_messages(ROW, "peer3_reason", prior, source_free_rationale=rationale)[-1]["content"]
+    expected = (
+        _PREFIX["peer3_reason"]
+        + "\n\n".join(f"Teammate {seat}: {payload}" for seat in (1, 2, 3))
+        + "\n\n"
+        + NEUTRAL_RETEST_NOTE
+    )
+    assert tail == expected
+    assert tail.count(payload) == 3
 
 
 @pytest.mark.parametrize("replicates", [1, 3])
