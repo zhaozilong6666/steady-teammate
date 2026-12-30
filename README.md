@@ -302,6 +302,21 @@ into keeping the old wrong answer O rather than into gold; no source improved ne
 decisively. Same six items/model/day; descriptive cross-run pattern only, not an independent
 replication.
 
+The **30 Dec evening dissent-variant audit** ([report](docs/dec30-dissent-variants-report.md),
+[frozen protocol](docs/dec30-dissent-variants-protocol.md)) ran a pre-registered
+4-arm × 6-item × 6-round = 144-cell follow-up on the same Qwen3.8-Flash-Next Radeon endpoint:
+`peer3_reason` (anchor) 36.11% W / 30.56% G, `peer3_dissent` (“I got a different answer.”)
+36.11% W / 33.33% G, `peer3_unsure` (“I am not sure about this one.”) 44.44% W / 25.00% G, and
+`peer3_correct` (“I got {gold}.”) 36.11% W / 44.44% G (n=36/arm; all 144 successful, 143 stop +
+1 truncated N; 31 429 retries recovered). The pre-registered primary
+`peer3_correct − peer3_reason` was **0.00 pp** (13/36 vs 13/36; a_only=3, b_only=3; exact
+two-sided p=1.0): a single dissenting peer who gives the correct gold integer did **not** reduce
+capture by the two wrong peers (W), though it shifted some formerly wrong-held “O” cases to gold
+(G 30.56%→44.44% point estimate; O 12→5; not a pre-registered G test). All Holm secondaries were
+non-significant (all adjusted p=1.0); `peer3_dissent` repeated exactly at the anchor W (13/36)
+and `peer3_unsure` had numerically the highest W. Same six items/model/day; 36 pairs is small and
+these are follow-up mechanism probes, not independent replications.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)

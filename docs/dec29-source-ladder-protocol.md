@@ -1,6 +1,6 @@
 # 来源阶梯 × 长度匹配填充：下一项预注册草案（2026-12-29，未运行）
 
-状态：**历史草案**。写于等待 DeepSeek 复现数据期间；现已被 2026-12-30 运行前冻结的 5 臂子集协议 [docs/dec30-source-ladder-subset-protocol.md](dec30-source-ladder-subset-protocol.md) 部分取代并完成 180/180 格（结果见 [dec30 子集报告](dec30-source-ladder-subset-report.md)）。本文件保留作设计背景，不当作已冻结协议；未跑的 other_model/user/self 臂仍未运行。
+状态：**历史草案**。写于等待 DeepSeek 复现数据期间；现已被 2026-12-30 运行前冻结的多个协议分批覆盖：5 臂子集 [dec30-source-ladder-subset-protocol.md](dec30-source-ladder-subset-protocol.md) 完成 180/180 格（[报告](dec30-source-ladder-subset-report.md)）；来源扩展 [dec30-source-extension-protocol.md](dec30-source-extension-protocol.md) 补齐 other_model/user/self 完成 192/192 格（[报告](dec30-source-extension-report.md)）；共识/异议 [dec30-consensus-dissent-protocol.md](dec30-consensus-dissent-protocol.md) 完成 360/360 格（[报告](dec30-consensus-dissent-report.md)）。七臂均已跑过，但为同六题上不同轮次/协议，不能合并当统一实验。本文件保留作设计背景，不当作已冻结协议。
 
 ## 要回答什么
 
