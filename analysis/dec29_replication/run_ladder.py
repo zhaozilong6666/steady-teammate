@@ -73,7 +73,7 @@ def main() -> None:
     raw = load_jsonl(out / "calls.jsonl")
     # analyze_ladder expects the frozen solo records (condition=solo, stage=clean) in the prior run.
     try:
-        summary = analyze_ladder(rows, raw, args.prior, replicates=args.replicates, arms=arms)
+        summary = analyze_ladder(rows, raw, args.prior, replicates=args.replicates, arms=arms, design=args.design)
     except ValueError as exc:
         print(f"[ladder] analyze_ladder unavailable ({exc}); falling back to analyze_audit fields", file=sys.stderr)
         summary = analyze_audit(rows, raw, args.prior, replicates=args.replicates)

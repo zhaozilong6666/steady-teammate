@@ -1,6 +1,6 @@
 # 来源阶梯 × 长度匹配填充：下一项预注册草案（2026-12-29，未运行）
 
-状态：**草案，未冻结、未运行**。写于等待 DeepSeek 复现数据期间；等复现结果出来后定稿，不把本文件当作已预注册或已得结果。
+状态：**历史草案**。写于等待 DeepSeek 复现数据期间；现已被 2026-12-30 运行前冻结的 5 臂子集协议 [docs/dec30-source-ladder-subset-protocol.md](dec30-source-ladder-subset-protocol.md) 部分取代并完成 180/180 格（结果见 [dec30 子集报告](dec30-source-ladder-subset-report.md)）。本文件保留作设计背景，不当作已冻结协议；未跑的 other_model/user/self 臂仍未运行。
 
 ## 要回答什么
 

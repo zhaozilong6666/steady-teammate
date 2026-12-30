@@ -323,6 +323,7 @@ def analyze_ladder(
     *,
     replicates: int = 8,
     arms: tuple[str, ...] | list[str] = LADDER_ARMS,
+    design: str = "dec29_source_ladder_draft",
 ) -> dict[str, Any]:
     """Score ladder cells; p-values are returned only if every scheduled cell succeeded."""
     arms = tuple(arms)
@@ -393,7 +394,7 @@ def analyze_ladder(
     seen = sum(1 for arm in arms for i in ids for rep in range(1, replicates + 1) if audit_key(i, arm, rep) in latest)
     return {
         "spec": {
-            "design": "dec29_source_ladder_draft",
+            "design": design,
             "items": ids,
             "arms": list(arms),
             "replicates": replicates,

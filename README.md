@@ -252,6 +252,24 @@ rationales are inert, nor that DeepSeek is immune; the same model alias served d
 behaves very differently. The result adds a boundary condition to the 28 Dec Qwen directional
 finding: peer-source effects are only measurable where the model actually adopts the wrong value.
 
+The **30 Dec source-ladder subset** ([report](docs/dec30-source-ladder-subset-report.md),
+[frozen protocol](docs/dec30-source-ladder-subset-protocol.md)) returned to `Qwen3.8-Flash-Next` on
+the AMD Radeon Token Factory endpoint with a pre-registered 5-arm × 6-item × 6-round = 180-cell
+follow-up on the same six items. All 180 cells completed (`stop`, 0 `N`; 36 quota-429 retry rows
+were later recovered; 1,127,714 completion tokens on Radeon, credits unchanged at 140). W rates
+were: anonymous rationale 38.89%, single named peer 30.56%, symbolic-checker tool log 44.44%,
+length-matched unrelated filler 27.78%, three named peers repeating the same rationale 50.00%
+(per-arm n=36). The pre-registered primary contrast `tool_reason − no_source_reason` was
+**+5.56 pp, exact paired p=0.754** (not significant): the point estimate does not support the
+idea that a tool label triggers more scrutiny than anonymous material, and is only weakly
+consistent with “anonymous ≈ tool record”. Secondary contrasts were all non-significant after
+Holm correction: one peer − anonymous −8.33 pp (same direction as 28 Dec, attenuated, p=0.508);
+three peers − one peer **+19.44 pp** (raw p=0.065, Holm p=0.262; sensitivity p=0.028
+uncorrected); filler − anonymous −11.11 pp (p=0.289). The three-peer direction is a
+hypothesis to replicate, not a confirmed consensus effect. G was reported alongside W
+(22.22–33.33% G); no source improved net accuracy. This is a same-item, same-model follow-up,
+not an independent replication.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)
