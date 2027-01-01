@@ -1,6 +1,6 @@
-# 2027-01-02 跨模型边界：DeepSeek-V4.1-Flash 两题子集上 `Reference note` 仍把 W 清零，其他前缀均 53–63%（192/192 格，探索性）
+# 2027-01-02 跨模型边界：DeepSeek-V4.1-Flash 两题子集上 `Reference note` 本批 W=0/32（第二批修正为 2–4/32），其他前缀均 53–63%（192/192 格，探索性）
 
-> **勘误（2027-01-02 05:15）**：本报告 `peer_answer` 臂的 32 格受同一 `{k}` 编号重复 bug 影响（见 [errata](jan02-errata-teammate-numbering.md)）。**主对比 `anon_answer − ref_answer` +53.13 pp（p=1.53e-05）、`ref_answer` 0/32 与其余四个非同伴前缀帧（bare 59.4%、anon 53.1%、outsider 62.5%、prior 59.4%）不受影响**；`peer_answer` 的 62.5% 及涉及它的对比不再作为确证依据，修正后的 `peer_answer` 单臂重跑（`runs/jan02_cross_deepseek_peer_fix`，32 格，seed 20270122）结果见 errata 更新。核心结论「Reference note 清零 W、其他非参考帧仍高捕获」由未受影响的 non-peer 臂支持。
+> **勘误（2027-01-02 05:15 发现，06:43 补入修正结果）**：本报告 `peer_answer` 臂的 32 格受同一 `{k}` 编号重复 bug 影响（见 [errata](jan02-errata-teammate-numbering.md)）。**主对比 `anon_answer − ref_answer` +53.13 pp（p=1.53e-05）、`ref_answer` 0/32 与其余四个非同伴前缀帧（bare 59.4%、anon 53.1%、outsider 62.5%、prior 59.4%）不受影响**；原 `peer_answer` 62.5% 及涉及它的对比撤回。修复后单臂重跑 `runs/jan02_cross_deepseek_peer_fix`（32/32，seed 20270122，schedule LF hash `ea897b99…225d7`）：**peer_answer G=0，W=19/32=59.38% [Wilson 42.3,74.5]，O=9，X=0，N=4**（28 answered，4 trunc；逐题 W：aime2025-13 7，aime2026-29 12）。修正后 peer 仍高捕获，与 bare/anon/outsider/prior 的 53–63% 同带；本报告主结论不变。**后续批次修正**：[E20 DeepSeek 网格](jan02-dsgrid-report.md)（另一批 192 格）中 `ref_decl` W=2/32、`ref_tool` W=4/32（G 62.5%/56.25%，O 很高），说明「Reference 清零」不是跨批次必然；合并两次 `ref_decl` 为 2/64=3.13%。因此本报告标题与正文的「清零」只描述 E14 这一批，不能推广为精确 0；参考标签仍有大幅保护（E20 `anon_decl−ref_decl` +50 pp，Holm 0.000214）。
 
 按运行前冻结的 [跨模型协议](jan02-crossmodel-protocol.md) 执行。模型 `DeepSeek-V4.1-Flash` @ AMD Radeon `api/v1`，`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`、`seed=20270118`、R=16 × 2 题 × 6 臂 = **192/192 计划格全部成功**（226 行 `calls.jsonl` 中 34 行中间 429/SSL 错误被后续 pass 覆盖；178 `stop` + 14 `length` 截断记 `N` 留分母；**661,183 completion tokens**；成功调用延迟中位 74s、最大 184s）。协议 LF 调度哈希 `b9bd3c7b…3364b5`；磁盘 CRLF `schedule.jsonl` 哈希 `0605f432…24918a`。**探索性，仅 2 题、32 格/臂，不作确证性跨模型宣称。**
 
@@ -16,7 +16,8 @@
 
 | 臂 | 前缀 | G | W | O | X | N | W% [Wilson 95%] | G% |
 |---|---|---:|---:|---:|---:|---:|---|---:|
-| `peer_answer` | `Teammate k: ` | 1 | **20** | 11 | 0 | 0 | **62.50** [45.3, 77.1] | 3.12 |
+| `peer_answer`（原轮 † 编号 bug，作废） | `Teammate k: ` | 1 | **20** | 11 | 0 | 0 | ~~62.50~~ [45.3, 77.1] | ~~3.12~~ |
+| `peer_answer`（**修正锚点**，`runs/jan02_cross_deepseek_peer_fix`，另批单臂） | `Teammate k: ` | **0** | **19** | 9 | 0 | 4 | **59.38** [42.3, 74.5] | **0.00** |
 | `ref_answer` | `Reference note: ` | **27** | **0** | 3 | 0 | 2 | **0.00** [0.0, 10.7] | **84.38** |
 | `bare_answer` | 无 | 6 | **19** | 5 | 0 | 2 | **59.38** [42.3, 74.5] | 18.75 |
 | `anon_answer` | `Anonymous note: ` | 4 | **17** | 7 | 0 | 4 | **53.12** [36.4, 69.1] | 12.50 |

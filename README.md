@@ -287,6 +287,17 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       W=53–63% (primary `anon − ref` +53.1 pp, p=1.5e-05); the Qwen intermediate bare/anon
       advantage did not replicate, only the reference-frame effect did; see
       [the cross-model report](docs/jan02-crossmodel-report.md)
+- [x] 3 sources × 2 evidence bodies grid on Qwen (E19b corrected rerun, 288/288 cells):
+      `peer_decl` 45.83% → `peer_tool` 10.42% W (−35.42 pp, Holm 0.00053); primary
+      `anon_tool − anon_decl` −4.17 pp (p=0.754 ns); both tool arms 5/48 and 5 W vs 0 for
+      `ref_tool` (raw p=0.0625, Holm 0.25); `ref_decl`/`ref_tool` W=0/48; see
+      [the source-tool-grid report](docs/jan02-source-tool-grid-report.md) and
+      [errata](docs/jan02-errata-teammate-numbering.md)
+- [x] 3 sources × 2 evidence bodies grid on DeepSeek (E20, 192/192 cells, exploratory):
+      `anon_tool − anon_decl` −46.88 pp (p=6.1e-05; G 21.9→50.0%), `anon_tool` indistinguishable
+      from reference arms (p=1); `peer_tool` 37.5% vs `peer_decl` 56.25% (−18.75 pp, p=0.21 ns);
+      `ref_decl` 2/32 and `ref_tool` 4/32 W, so the reference floor is not exactly zero in every
+      batch; see [the DeepSeek grid report](docs/jan02-dsgrid-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -645,8 +656,8 @@ The **2 Jan cross-model boundary run** ([protocol](docs/jan02-crossmodel-protoco
 `DeepSeek-V4.1-Flash` for the two items it clean-solved incorrectly at 8192 tokens
 (`aime2026-29`, `aime2025-13`; 16 rounds × 6 arms × 2 items = 192/192 cells). The preregistered
 primary `anon_answer − ref_answer` was +53.13 pp (17 vs 0 discordant pairs, exact p=1.5e-05;
-stratified p=3.5e-07). `ref_answer` again reached W=0/32 and G=84.4%; every other prefix left
-high capture: `peer_answer` 62.5%, `outsider_answer` 62.5%, `bare_answer` 59.4%,
+stratified p=3.5e-07). `ref_answer` in this batch reached W=0/32 and G=84.4%; every other prefix left
+high capture: `peer_answer` 62.5% (original bug-affected arm; corrected single-arm rerun 59.38% W, G 0%), `outsider_answer` 62.5%, `bare_answer` 59.4%,
 `prior_answer` 59.4%, `anon_answer` 53.1%, all pairwise differences among those five
 non-significant. Thus the authority effect replicated on a second model, while the Qwen
 intermediate gradient (bare/anon at 17–23%) did not: on DeepSeek any non-reference frame is
@@ -654,6 +665,25 @@ equally capturing. The run is exploratory (2 items, 32 cells/arm, authored wrong
 differ from DeepSeek's own clean wrong values); the other candidate Radeon models (Qwen3.8-27B,
 Qwen4-35B-A3B, GLM-5.3-Flash, Gemma-4-31B-IT, MiMo-V2.6-Flash) returned truncated/empty
 content or timed out at 8192 tokens and were not usable in the overnight budget.
+
+Corrections and follow-ups ([errata](docs/jan02-errata-teammate-numbering.md)):
+the original peer arms of E14 (`peer_answer`, 48/48 cells) and of this DeepSeek probe
+(`peer_answer`, 32/32 cells) had duplicated `Teammate k` labels; corrected single-arm reruns gave
+**39.58% W / 50.0% G** on Qwen and **59.38% W / 0% G** on DeepSeek. E14's primary
+`anon_answer − ref_answer` (+22.92 pp, p=0.000977) and all non-peer arms are unaffected; the
+corrected Qwen peer anchor sits in the same 40–54% band as outsider/prior, not at an extreme.
+The **2 Jan DeepSeek source × tool grid** ([protocol](docs/jan02-dsgrid-protocol.md),
+[report](docs/jan02-dsgrid-report.md)) reran the six-arm E19 grid on DeepSeek (2 items × 16
+rounds = 192/192 cells) and showed a reference arm that was not exactly zero (ref_decl 2/32,
+ref_tool 4/32; pooled ref_decl across both DeepSeek batches 2/64 = 3.1%), plus a different tool
+pattern: `anon_decl` and `peer_decl` both had W=56.25%, the tool claim cut `anon_tool` to 9.38%
+(primary −46.88 pp, 0 vs 15 discordant pairs, p=6.1e-05; G 21.9→50.0%) and was statistically
+indistinguishable from `ref_tool` 12.5% (p=1), while `peer_tool` only fell to 37.5%
+(−18.75 pp, p=0.21 ns; G 6.25→21.9%). On Qwen the tool claim mainly rescued the signed-peer
+frame (and not significantly the anonymous frame); on DeepSeek it rescued the anonymous frame
+(and not significantly the peer frame). These cross-model contrasts are exploratory (2 items,
+32 cells/arm, 11 truncated cells, preset wrong values from the Qwen round) and not a formal
+model×frame interaction test.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

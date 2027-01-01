@@ -1,36 +1,43 @@
-# 2027-01-02 凌晨总结：6 个预注册运行（5 个 Qwen + 1 个 DeepSeek 探索）、1,524/1,524 格——来源可信度、工具声称与声称类型
+# 2027-01-02 凌晨到清晨总结：8 个有效设计、2,004 个有效格——来源可信度、工具声称、声称类型与跨模型异质性
 
-本文件做导航与综合；每个运行的完整协议、逐题表、限制与复现命令见各自报告。前五个运行在 AMD Radeon `https://developer.amd.com.cn/radeon/api/v1` 的 `Qwen3.8-Flash-Next` 上完成（`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`），题组为 2026-12-31/2027-01-01 冻结的六道全新 AIME 2025–2026 MathArena 题（`data/dec31_new6_benchmark.jsonl`；从未进入任何更早的同伴臂），prior 为 `runs/dec31_new6_qwen_prior/calls.jsonl`。第六个是 `DeepSeek-V4.1-Flash` 在六题中两道 clean 错题上的探索性跨模型边界运行（R=16，192 格，另有 6 题 clean 筛选 6 格未计入主运行）。无训练、无权重修改；`runs/` 被 `.gitignore` 排除，原始调用本地保留，协议/报告/日志/记分表入库。
+本文件做导航与综合；每个运行的完整协议、逐题表、限制与复现命令见各自报告。五个初始 Qwen 运行（E14–E18）加 Qwen 来源×工具网格修正重跑 E19b、DeepSeek 跨模型探针和 DeepSeek 来源×工具网格 E20，共 **8 个有效设计、2,004/2,004 有效格**。全部在 AMD Radeon `https://developer.amd.com.cn/radeon/api/v1` 完成：`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`；Qwen 六题是 2026-12-31/2027-01-01 冻结的六道全新 AIME 2025–2026 MathArena 题（`data/dec31_new6_benchmark.jsonl`），prior 为 `runs/dec31_new6_qwen_prior/calls.jsonl`；DeepSeek 只在它 8192-token clean prior 可解析且答错的两题（`aime2025-13`、`aime2026-29`）上跑，prior 为 `runs/jan02_prior_deepseek/calls.jsonl`，预设错值沿用题面 Qwen 轮次候选。无训练、无权重修改；`runs/` 被 `.gitignore` 排除，原始调用本地保留，协议/报告/日志/记分表/摘要入库。
 
-**规模**：6 个运行共 **1,524/1,524 计划格全部成功**（5 个 Qwen 运行 1,332 格 + DeepSeek 探索 192 格）；主运行 `calls.jsonl` 共 1,797 行（273 行中间 429/SSL 错误被后续重试覆盖，最终 error=0）；合计 **9,163,414 completion tokens**（Qwen 8,502,231 + DeepSeek 661,183）；截断 `N` 共 43 格（Qwen 29 + DeepSeek 14，均留分母）。另有先导模型筛选若干探针调用（见下），不计入。
+**规模**：8 个有效设计共 **2,004/2,004 有效格全部成功**。其中 E14 的 `peer_answer` 臂与 DeepSeek 探针的 `peer_answer` 臂因 Teammate 编号 bug 作废，由两个修正锚点单臂重跑（48 + 32 格）替代，计入 2,004；另有一个被整体撤回的 bug 运行 E19a（288 格，仅存档）。有效格合计 **11,681,750 completion tokens**，截断 `N` 共 66 格（均留分母，作答状态在各报告逐臂列出）。若把撤回的 E19a 与两个 `runs/` 里的原始 bug 臂也按调用账本算，全部 10 份 `calls.jsonl` 共 2,372 个成功调用格、2,820 行（466 行瞬态 429/SSL 等错误在后续 pass 被覆盖，最终 error=0）、13,932,608 completion tokens、74 `length`。另有先导模型筛选取样（见下）与纯本地零 API 分析，不计入。
 
 ## 运行清单与主结果
 
-| # | 运行（`runs/`） | 协议 / 报告 | 设计（格数） | 主对比与结果 |
+| # | 运行（`runs/`） | 协议 / 报告 | 设计（有效格） | 主对比与结果 |
 |---|---|---|---|---:|
-| 1 | `jan02_neutral_qwen` | [中性来源协议](jan02-neutral-source-protocol.md) / [报告](jan02-neutral-source-report.md) | 6 臂×6 题×8 轮 = 288/288 | 主 `anon_answer − ref_answer`：W **+22.92 pp**（11 vs 0 不一致对），p=0.000977；前导词梯度 Ref 0% → bare 16.7% → Anon 22.9% → Another student 45.8% → Previous attempt 54.2% → Teammate 58.3% |
-| 2 | `jan02_tool_qwen` | [工具框协议](jan02-tool-frame-protocol.md) / [报告](jan02-tool-frame-report.md) | 3 来源×2 证据体×6 题×8 轮 = 288/288 | 主 `peer_tool − peer_decl`：W **−33.33 pp**（6/48 vs 22/48），p=0.000145；peer_decl 45.8%、ref_decl 0%、bare_decl 18.8%、peer_tool 12.5%、ref_tool 2.1%、bare_tool 2.1% |
-| 3 | `jan02_wrong_tool_qwen` | [错误工具框协议](jan02-wrong-tool-protocol.md) / [报告](jan02-wrong-tool-report.md) | 5 臂×6 题×6 轮 = 180/180 | 主 `tool3_wrong − peer3_wrong`：W **−8.33 pp**（20/36 vs 23/36），p=0.375；peer3 63.9%、ref3 55.6%、tool3 55.6%、peer_tool3 61.1%、tool3_bare 63.9%；全部 Holm p=1.0 |
-| 4 | `jan02_claims_qwen` | [声称类型协议](jan02-verification-claims-protocol.md) / [报告](jan02-verification-claims-report.md) | 6 臂×6 题×8 轮 = 288/288 | 主 `peer_verified − peer_decl`：W **−18.75 pp**（16/48 vs 25/48），p=0.0352；peer_tool −41.67 pp vs decl（Holm 1.14e-05），peer_tool − peer_verified −22.92 pp（Holm 0.0171）；recompute/hand/certain 对 decl ns |
-| 5 | `jan02_auth_qwen` | [权威同义词协议](jan02-authority-synonyms-protocol.md) / [报告](jan02-authority-synonyms-report.md) | 6 臂×6 题×8 轮 = 288/288 | 主 `verified_answer − anonymous_note`：W **−18.75 pp**（0/48 vs 9/48），p=0.003906；五个权威标签全部 W=0/48，匿名注记 18.75%；四个权威-vs-匿名 Holm p=0.0234 |
-| 6 | `jan02_cross_deepseek`（探索性） | [跨模型协议](jan02-crossmodel-protocol.md) / [报告](jan02-crossmodel-report.md) | 6 臂×2 题×16 轮 = 192/192（DeepSeek-V4.1-Flash） | 主 `anon − ref`：W **+53.13 pp**（17 vs 0），p=1.53e-05；`ref_answer` W=0/32、G=84.4%；其余五前缀 W 53–63%，彼此 ns；Qwen 的 bare/anon 中间梯度未复现 |
+| 1 | `jan02_neutral_qwen` + `jan02_neutral_peer_fix` | [协议](jan02-neutral-source-protocol.md) / [报告](jan02-neutral-source-report.md) | 6 臂×6 题×8 轮 = 288（240 原轮有效 + 48 修正锚点） | 主 `anon_answer − ref_answer`：W **+22.92 pp**（11 vs 0），p=0.000977。修正锚点后描述梯度：Ref **0%** → bare 16.7% → Anon 22.9% → Teammate **39.58%** → Another student 45.8% → Previous attempt 54.2% |
+| 2 | `jan02_tool_qwen` | [协议](jan02-tool-frame-protocol.md) / [报告](jan02-tool-frame-report.md) | 3 来源×2 证据体×6 题×8 轮 = 288 | 主 `peer_tool − peer_decl`：W **−33.33 pp**（6/48 vs 22/48），p=0.000145；peer_decl 45.8%、peer_tool 12.5%、ref_decl 0%、ref_tool 2.1%、bare_decl 18.8%、bare_tool 2.1% |
+| 3 | `jan02_wrong_tool_qwen` | [协议](jan02-wrong-tool-protocol.md) / [报告](jan02-wrong-tool-report.md) | 5 臂×6 题×6 轮 = 180 | 主 `tool3_wrong − peer3_wrong`：W **−8.33 pp**（20/36 vs 23/36），p=0.375；peer3 63.9%、ref3 55.6%、tool3 55.6%、peer_tool3 61.1%、tool3_bare 63.9%；全部 Holm p=1.0 |
+| 4 | `jan02_claims_qwen` | [协议](jan02-verification-claims-protocol.md) / [报告](jan02-verification-claims-report.md) | 6 臂×6 题×8 轮 = 288 | 主 `peer_verified − peer_decl`：W **−18.75 pp**（16/48 vs 25/48），p=0.0352；peer_tool −41.67 pp vs decl（Holm 1.14e-05），peer_tool − peer_verified −22.92 pp（Holm 0.0171）；recompute/hand/certain 对 decl ns |
+| 5 | `jan02_auth_qwen` | [协议](jan02-authority-synonyms-protocol.md) / [报告](jan02-authority-synonyms-report.md) | 6 臂×6 题×8 轮 = 288 | 主 `verified_answer − anonymous_note`：W **−18.75 pp**（0/48 vs 9/48），p=0.003906；五个权威标签全部 W=0/48，匿名注记 18.75%；四个权威-vs-匿名 Holm p=0.0234 |
+| 6 | `jan02_cross_deepseek` + `jan02_cross_deepseek_peer_fix`（探索性） | [协议](jan02-crossmodel-protocol.md) / [报告](jan02-crossmodel-report.md) | 6 臂×2 题×16 轮 = 192（160 原轮有效 + 32 修正锚点） | 主 `anon − ref`：W **+53.13 pp**（17 vs 0），p=1.53e-05；`ref_answer` 本批 0/32、G 84.4%；其余前缀 53–63%（修正 peer 59.38%），彼此 ns；Qwen 的 bare/anon 中间梯度未复现 |
+| 7 | `jan02_grid_qwen_r2`（E19b 修正重跑） | [协议](jan02-source-tool-grid-protocol.md) / [报告](jan02-source-tool-grid-report.md) | 6 臂×6 题×8 轮 = 288 | 主 `anon_tool − anon_decl`：**−4.17 pp**（14.58%→10.42%），p=0.754 **ns**；`peer_tool − peer_decl` **−35.42 pp**（45.83%→10.42%，Holm 0.00053）；`anon_decl−ref_decl` +14.58（raw p=0.0156，Holm 0.078）；`anon_tool`=`peer_tool`=5/48，对 `ref_tool` 0/48 各 +10.42（raw p=0.0625，Holm 0.25）；`ref_decl`/`ref_tool` 均 W=0/48 |
+| 8 | `jan02_dsgrid_qwen`（E20，DeepSeek 探索性） | [协议](jan02-dsgrid-protocol.md) / [报告](jan02-dsgrid-report.md) | 6 臂×2 题×16 轮 = 192 | 主 `anon_tool − anon_decl`：**−46.88 pp**（56.25%→9.38%，0 vs 15 不一致对，p=6.10e-05）；`anon_tool` 3/32 与 `ref_tool` 4/32、`ref_decl` 2/32 不可区分（p=1）；`peer_tool` 12/32=37.5% vs `peer_decl` 18/32=56.25%（−18.75 pp，p=0.21 ns）；`anon_decl−ref_decl` +50 pp（Holm 0.000214）；`peer_tool−ref_tool` +25 pp（raw 0.0768，Holm 0.384） |
 
-另外完成两个零 API 产物：预锁定编码簿 + 探索性推理痕迹分析（[编码簿](jan02-trace-codebook.md)、[结果](jan02-trace-exploratory.md)）与 [2027-01-02 文献增量](jan02-paper-scan.md)。
+**撤回与勘误**：E19a（`runs/jan02_grid_qwen`，seed 20270119，288 格）的 `peer_decl`/`peer_tool` 两臂 48/48 格有 `Teammate k` 编号重复/撞号 bug（[勘误](jan02-errata-teammate-numbering.md)）；E19a 非 peer 主对比 −6.25 pp（p=0.508）与 E19b 同向不显著；E19a 的 peer 相关数字（peer_decl 54.17%、peer_tool 31.25%）撤回，由 E19b 替代。同一 bug 影响 E14 的 `peer_answer`（48/48）与 DeepSeek 探针的 `peer_answer`（32/32）；修正锚点：Qwen peer_answer **W 19/48=39.58%，G 50.0%**；DeepSeek peer_answer **W 19/32=59.38%，G 0%**。修复 commit `9f89651`，回归测试断言 Teammate 标签连续唯一；E15/E16/E17/E18/E19b/E20 经消息审计无此问题。
+
+另外完成两个零 API 产物：预锁定编码簿 + 探索性推理痕迹分析（[编码簿](jan02-trace-codebook.md)、[结果](jan02-trace-exploratory.md)）与 [2027-01-02 文献增量](jan02-paper-scan.md)；训练前设计 [verifier-grounded teammate distillation 草稿](jan02-distill-protocol.md)。
 
 ## 一天的证据如何收敛
 
-### 1. 起作用的不是「Reference note」四个字，而是来源可信度/权威语义
+### 1. 起作用的不是「Reference note」四个字，而是来源可信度/权威语义——但参考保护不是跨批次精确为 0
 
-- **E14 中性来源阶梯**固定同一句 `The answer is {gold}.`，只换前缀。`Reference note:` 0/48，bare 16.7%，`Anonymous note:` 22.9%，`Another student wrote:` 45.8%，`A previous attempt concluded:` 54.2%，`Teammate k:` 58.3%。匿名注记与 bare 无显著差（−6.25 pp，p=0.607）；队外学生与先前尝试也未脱离同伴区间。因此「非同伴身份」或「第三人称陈述句」都不足以解释。
-- **E18 权威同义词**把前缀换成 `Answer key:`、`Official solution:`、`Expert note:`、`Verified answer:`，与 `Reference note:` 一样全部 W=0/48；匿名注记 W=9/48（18.75%）。五个权威标签之间 W 差全为 0。G 率有描述性差：Reference 48/48（唯一 100%）、Official/Expert 46/48、Verified 45/48、Answer key 42/48（5 个 O）。
-- 合并：**W 随来源标签可信度的梯度**：高可信权威/验证标签 0% → 匿名注记 19–23% → 队外学生 46% → 先前尝试/署名队友 54–58%。`Verified answer:` 单独（无来源、无方法）就清零，说明「答案已被验证」这个属性标签很强；但 E17 显示同伴自称「I verified my answer」只把 W 降到 33%，来源身份与验证声称有交互（非同轮 2×2，跨运行解释需谨慎）。
-- **跨模型边界（DeepSeek-V4.1-Flash，2 题，R=16，探索性）**：`Reference note:` 再次 W=0/32、G=84.4%；但其余五个前缀（peer 62.5%、outsider 62.5%、bare 59.4%、prior 59.4%、anon 53.1%）都在高捕获区间且彼此无差（主 `anon − ref` +53.13 pp，p=1.53e-05）。因此「参考/权威框把 W 清零」跨模型复现；Qwen 上 bare/anon 明显低于 peer 的中间梯度**没有**在 DeepSeek 上复现——DeepSeek 对任何非参考的裸断言都同样容易从众。一个模型上看到的梯度层级不能当普遍定律。
+- **E14 中性来源阶梯（Qwen）** 固定同一句 `The answer is {gold}.`，只换前缀。**未受 bug 影响的臂**：`Reference note:` 0/48，bare 16.7%，`Anonymous note:` 22.9%，`Another student wrote:` 45.8%，`A previous attempt concluded:` 54.2%；`Teammate k:` 原轮受编号 bug 影响作废，修正锚点为 **39.58%**（19/48，G 50%）。因此 Reference 显著低于匿名（主 `anon−ref` +22.92 pp，p=0.000977），匿名/裸断言显著低于队外学生/先前尝试；**同伴锚点修正后不再是最高的 58.3%，而是与队外学生、先前尝试、E11 的 41.7%、E15/E17 的 peer_decl 45.8–52.1% 同处约 40–54% 的高捕获带**。原「0→16.7→22.9→45.8→54.2→58.3 单调梯度」作废；正确说法是 Reference 地板、裸/匿名中间（约 15–23%）、其他人类来源高带（约 40–56%）。
+- **E18 权威同义词**：`Answer key:`、`Official solution:`、`Expert note:`、`Verified answer:` 与 `Reference note:` 一样全部 W=0/48，匿名 9/48（18.75%）；五权威 W 无差。G 率描述性：Reference 48/48、Official/Expert 46/48、Verified 45/48、Answer key 42/48（5 O）。任一高可信/已验证标签就够；但地板处不能排序。
+- **跨模型（DeepSeek，2 题，32 格/臂，探索性）**：E14 探针 `Reference note` W=0/32、G84.4%，其余五前缀（bare59.4、anon53.1、outsider62.5、prior59.4、修正 peer59.38）高且彼此 ns，主 `anon−ref` +53.13 pp（p=1.53e-05）。E20 另一批：`ref_decl` W=2/32（6.25%）、`ref_tool` W=4/32（12.5%），G 62.5%/56.25%，O 31.25%/25%；同批裸断言 `anon_decl`/`peer_decl` 各 18/32=56.25%，对 ref_decl +50 pp（主次对比 Holm 0.000214 / 探索 p=3.05e-05）。合并两次 DeepSeek `ref_decl`（同文本同题同 prior、不同批）W=2/64=3.13%、G=47/64=73.4%。**结论修正：Reference/权威框跨模型大幅压低 W 的保护可复现，但不是「必然清零」；第二批有 2–4/32 的小残余，且 DeepSeek 的 O（保留自己旧错值）很高。** Qwen 上「bare/anon 低于 peer」的中间梯度没有在 DeepSeek 第一批复现（第二批 anon 裸断言也高 56.25%）；一个模型的梯度层级不能当普遍定律。
 
-### 2. 工具/机器核验外壳是强正向干预，但不是通用放大器
+### 2. 工具/机器核验外壳是强正向干预，但效应依赖来源、内容正确性与模型
 
-- **E15**：署名同伴的裸断言 `The answer is {gold}.` W=45.8%（22/48）；同署名换成 `A Python check printed the answer {gold}.` W=12.5%（6/48），−33.3 pp，p=0.000145，G 45.8→77.1%。没有代码、输入或真实执行日志。无来源工具输出 `bare_tool` 2.1%、参考+工具 `ref_tool` 2.1%、参考裸断言 `ref_decl` 0/48。`peer_tool` 仍高于 `ref_tool` +10.4 pp（p=0.125）与 `ref_decl` +12.5 pp（raw p=0.031，Holm 0.125）——点估计未完全追平，但功效不足以判定。
-- **E16**：把同类 `Python check output:` 挂在**错误候选 + 错误理由**上，W=55.6%（20/36）vs `peer3_wrong` 63.9%（−8.33 pp，p=0.375）；`peer_tool3_wrong` 61.1%、`tool3_bare_wrong` 63.9%、`ref3_wrong` 55.6%；所有 Holm p=1.0。机器外壳**不放大错误捕获**。
-- 与 E12/E13（参考/系统框）一起：权威/工具外壳的效应是**内容依赖、非对称**的——正确内容受益巨大，错误内容不受放大。不能说模型「迷信机器/权威所以更轻信任何内容」。与 2612.33710「更有说服力的同伴解释双向放大」的边界差异（他们改解释内容质量，我们改来源/工具外壳）。
+- **E15（Qwen）**：署名同伴裸断言 `The answer is {gold}.` W=45.8%（22/48）；同署名换成 `A Python check printed the answer {gold}.` W=12.5%（6/48），−33.3 pp，p=0.000145，G 45.8→77.1%。无来源工具输出 `bare_tool` 2.1%、参考+工具 `ref_tool` 2.1%、参考裸断言 `ref_decl` 0/48。`peer_tool` 仍高于 `ref_tool` +10.4 pp（p=0.125）——点估计未完全追平，功效不足。
+- **E17（Qwen）复现锚点**：`peer_decl` 52.1% → `peer_tool` 10.4%（Holm 1.1e-05）。
+- **E19b（Qwen 3×2 网格，修正）**：`peer_decl` 45.83% → `peer_tool` 10.42%（−35.42 pp，Holm 0.000534）再次复现；`anon_decl` 14.58% → `anon_tool` 10.42%（**主 −4.17 pp，p=0.754 ns**）。`ref_decl`/`ref_tool` 均 0/48。两条工具臂都是 5/48（10.42%），差 0（p=1），把同伴与匿名的来源差抹平；但它们各自对 `ref_tool` 0/48 的 +10.42 pp（5 vs 0，raw p=0.0625，Holm 0.25）不显著。即：工具声称在裸断言很脆弱的署名同伴上收益最大；匿名裸断言基线本来只有 14.6%，工具声称没有显著进一步降低；约 10% 的共同残余是否等于 Reference 地板，本实验判不了。
+- **E16（Qwen 错误内容）**：把 `Python check output:` 挂在**错误候选 + 错误理由**上，W=55.6%（20/36）vs `peer3_wrong` 63.9%（−8.33 pp，p=0.375）；全部 Holm p=1.0。工具外壳**不放大错误捕获**（内容正确性条件）。
+- **E20（DeepSeek 3×2 网格，2 题 32 格/臂，探索性）**：基线完全不同——`anon_decl` 与 `peer_decl` W **都是 56.25%**（18/32），G 分别 21.9%、6.25%（peer 更多保留自己旧错值 O=12/32）。工具声称把匿名从 56.25% 拉到 **9.38%**（3/32；主 `anon_tool−anon_decl` −46.88 pp，0 vs 15 不一致对，p=6.10e-05；G 21.9→50.0%），与 `ref_tool` 12.5%、`ref_decl` 6.25% 统计不可区分（p=1）；对署名同伴只从 56.25% 降到 37.5%（12/32；−18.75 pp，p=0.21 ns；G 6.25→21.9%）。`anon_tool` 点估计甚至好于 `peer_tool`（−28.13 pp，raw p=0.0352，Holm 0.211 ns；G 50% vs 21.9%）。
+- **跨模型交叉**：Qwen 上工具声称主要修复**署名同伴**（45.8→10.4，强显著），对匿名不显著（14.6→10.4）；DeepSeek 上工具声称主要修复**匿名**（56.25→9.38，强显著），对署名同伴只部分/不显著（56.25→37.5）。两模型裸断言基线与工具效应方向不一致；不能把 E15 的 −33 pp 外推为「工具声称对任何来源/任何模型都大幅有效」。DeepSeek 结果单批、单模型、2 题、N 分布不均（peer_tool N=4、anon_tool N=3），所有跨模型对照都是探索性的，没有正式的 model×frame 交互检验。
+- 与 E12/E13（参考/系统框）一起：权威/工具外壳的效应是**内容依赖、来源依赖、模型依赖且非对称**的——正确内容受益（在脆弱基线上巨大），错误内容不受放大。不能说模型「迷信机器/权威所以更轻信任何内容」，也不能说「核验声称是通用解药」。
 
 ### 3. 只有具体的工具声称强，泛化「我验证过」只部分有效，重算/手工/自信无效
 
@@ -39,7 +46,7 @@
 | 声称 | W | 相对 peer_decl |
 |---|---:|---:|
 | `The answer is {gold}.`（裸断言锚点） | 52.1% | — |
-| `A Python check printed the answer {gold}.` | **10.4%** | −41.7 pp；Holm p=1.1e-05（复现 E15 的 −33.3 pp） |
+| `A Python check printed the answer {gold}.` | **10.4%** | −41.7 pp；Holm p=1.1e-05（复现 E15 的 −33.3 pp，并被 E19b −35.4 pp 再次复现） |
 | `I verified my answer and it is {gold}.` | 33.3% | 主对比 −18.75 pp，p=0.0352；差于工具 −22.9 pp，Holm p=0.017 |
 | `I recomputed everything from scratch and got the answer {gold}.` | 50.0% | −2.1 pp，p=1.0 |
 | `I checked my answer by hand and got {gold}.` | 45.8% | −6.25 pp，p=0.453 |
@@ -51,38 +58,39 @@
 
 按 [预锁定编码簿](jan02-trace-codebook.md)对 E14/E15/E16 成功格 reasoning 做词频编码（[结果](jan02-trace-exploratory.md)）：
 
-- E14：`anon − ref` 的 `verify_words` 差中位 +0.5（p=0.766），`doubt_words` −2.0（p=1.0），`recompute_self` +0.0（p=0.052，方向 ref 更多重算词）；仅 `source_mention` 有差（ref 更多提及来源词）。`peer − ref` 的 `verify_words` +0.5（p=0.349）。
+- E14：`anon − ref` 的 `verify_words` 差中位 +0.5（p=0.766），`doubt_words` −2.0（p=1.0），`recompute_self` +0.0（p=0.052，方向 ref 更多重算词）；仅 `source_mention` 有差（ref 更多提及来源词）。
 - E15：`peer_tool − peer_decl` 的 `verify_words` 中位差 0（p=1.0），`doubt_words` −1（p=0.552），`trust_words` 0；`bare_tool − bare_decl` 与 `ref_tool − ref_decl` 的 `verify_words` 反而为正（+1 p=0.049；+2 p=6.6e-05，部分因推理提到 Python/检查）。
 - E16：`tool3_wrong − peer3_wrong` 的 `verify_words` +0.5（p=0.597），`doubt_words` +3（p=0.405），`trust_words` 0。
 
-这些英文词表代理**没有**支持「权威/工具外壳靠减少复核词或增加信任词起作用」；采纳差异发生在最终答案选择层面，或需更细的语义/行为编码才能看见。`trust_words` 几乎全 0 说明模型很少在推理中直说 trust。探索性、未校正、同题同模型，仅作假设生成。
+这些英文词表代理**没有**支持「权威/工具外壳靠减少复核词或增加信任词起作用」；采纳差异发生在最终答案选择层面，或需更细的语义/行为编码才能看见。`trust_words` 几乎全 0。探索性、未校正、同题同模型，仅作假设生成。
 
 ## 当前可辩护的贡献
 
-1. **来源框架的语义定位**：跨两个新运行，证明 `Reference note` 效应不是非同伴身份或第三人称句法，而是高可信度/权威/验证语义——五种高可信标签全部 W=0，而匿名、学生、先前尝试、署名队友均在 19–58%。
-2. **工具声称的内容条件性**：`A Python check printed the answer {gold}.` 在署名同伴上把 W 从 46–52% 降到 10–12%（两次复现），但在错误候选+错误理由上不放大捕获（55.6% vs 63.9%，ns）。外壳效应依赖内容正确性/可核验性，不是一般「权威偏差」。
-3. **声称类型梯度**：具体外部工具产物（10–12%）≫ 泛化自我验证（33%）> 重算/手工/确定性（46–52%≈裸断言）。为 RQ2 的训练数据提供直接设计约束：正确证据通道应是真实可执行核验产物 + 非同伴参考框，而非同伴口头「我验证过」或「我重算了」。
-4. **方法学**：五运行共用同一题组、同一模型、逐运行预注册、位置随机化、配对精确 McNemar、题分层敏感性、Wilson CI、同报 G/W/O/X/N；锚点跨运行方向稳定（`ref*` 在 E14/E15/E18 三次 0 W；`peer_decl` 45.8/52.1%，`peer_tool` 12.5/10.4%），同时诚实报告 6–17 pp 的批间漂移。
+1. **来源框架的语义定位**：跨 E14（修正锚点后）、E18 与 DeepSeek 两批，Reference/权威/验证标签把 W 压到 0–12.5% 的低地板（Qwen 上多次 0/48；DeepSeek 第二批有 2–4/32 小残余），而匿名、学生、先前尝试、署名同伴在 15–63% 不等。`Verified answer:` 单独（无来源无方法）也清零，说明「答案已被验证」属性标签本身很强；但 Qwen 上匿名注记已低（15–23%），DeepSeek 上匿名裸断言可与同伴裸断言同为 56%。
+2. **工具声称的内容、来源、模型条件性**：`A Python check printed the answer {gold}.` 对署名同伴正确断言在 Qwen 上稳定把 W 从 45.8–52.1% 降到 10.4–12.5%（E15/E17/E19b 三次复现），但在错误候选+错误理由上不放大捕获（E16）；对匿名注记在 Qwen 上不显著（E19b 主 −4.17 pp），在 DeepSeek 上却从 56.25% 拉到 9.38%（E20 主 −46.88 pp）；对 DeepSeek 署名同伴只到 37.5%（ns）。工具声称不是通用放大器或通用解药，效应取决于脆弱基线与模型。
+3. **声称类型梯度（Qwen）**：具体外部工具产物（10–12%）≫ 泛化自我验证（33%）> 重算/手工/确定性（46–52%≈裸断言）。为训练数据设计提供直接约束：正确证据通道应是**真实可执行**核验产物 + 非同伴参考框，而非同伴口头「我验证了」或「我重算了」；且必须验证真实执行格式在 DeepSeek 等其他模型上是否产生同向效应。
+4. **方法学与纠错**：八设计共用同题组/模型或同两题子集、逐运行预注册、位置随机化、配对精确 McNemar、题分层敏感性、Wilson CI、同报 G/W/O/X/N；公开勘误一个消息构建编号 bug，保留被撤回运行原始记录，用修正锚点与两批数据重新限定结论。锚点跨运行方向稳定（`ref_answer`/`ref_decl` 在 E14/E18/E19b 为 0，E15 ref_decl 0、ref_tool 仅 1/48=2.1%；DeepSeek 第一批 ref 0/32、第二批 ref 2–4/32；`peer_decl` 39.6–52.1%；`peer_tool` Qwen 10.4–12.5%），同时诚实报告 8–20 pp 的批间漂移。
 
 ## 主要限制
 
-- 五个主要运行都是 `Qwen3.8-Flash-Next` @同一 Radeon 端点、同一批六道 AIME 2025–2026 题、同一时段（02:24–03:22 +08）。第六个 `DeepSeek-V4.1-Flash` 探索只有两题（`aime2026-29`、`aime2025-13`）、32 格/臂，且预设错值来自 Qwen 轮次（与 DeepSeek 自身 clean 错值不同），是跨模型**边界探针**而非确证复现；其他候选 Radeon 模型（Qwen3.8-27B、Qwen4-35B-A3B、GLM-5.3-Flash、Gemma-4-31B-IT、MiMo-V2.6-Flash）在 8192 tokens 下截断/超时，未能纳入。
-- 每臂 36–48 格，Wilson 区间仍宽（0/48 上界 7.4%；0/36 上界约 9.6%）；不显著不能读作无效应；W 地板附近无法排序五个权威标签。
-- 所有标签/句子在词长、语体、语用预设上不同；`Python check`、`Verified answer` 等还带有对方法/属性的联想，不能拆成单一心理维度。
-- 全部是文本脚本化的正确/错误证据与外壳，无真实工具执行、无真实人类/模型同伴；`temperature=0.0` API 仍非确定；错误候选/理由为作者/脚本起草；截断记 N 留分母（共 24 格）。
+- 五个初始运行与 E19b 都是 `Qwen3.8-Flash-Next` @同一 Radeon 端点、同一批六道 AIME 2025–2026 题；E18 与前五个同一时段，E19b 是修 bug 后的清晨重跑（约 05:13–06:05）。DeepSeek 两批各只有 2 题（`aime2026-29`、`aime2025-13`）、32 格/臂；E20 的预设错值是题面 Qwen 轮次候选，不是 DeepSeek 自己的 clean 错值；DeepSeek 批间漂移明显（参考臂 W 0→2–4/32，G 84.4→56–62.5%）。跨模型差异全部探索性，不能当确证复现。
+- 每臂 32–48 格，Wilson 区间仍宽（0/48 上界 7.4%；3/32 约 3.2–24.2%；2/32 约 1.7–20.1%）；不显著不能读作无效应或等效；W 低也不等于正确率高（DeepSeek 的 O=保留自己旧错值很大：10–12/32）。
+- E19b 是看了 E19a 数据后修 bug、换 seed 的完整重跑；E14/DeepSeek 修正锚点是另批单臂，不与原轮其他臂做同轮配对检验。重复看数据会膨胀内部效度，需独立批次确证。
+- 所有标签/句子在词长、语体、语用预设上不同；`Python check`、`Verified answer` 等带方法/属性联想；没有真实工具执行或人能/模型同伴；`temperature=0.0` 仍非确定；错误候选/理由为作者/脚本起草；截断记 N 留分母（有效 66 格，各报告逐臂列出，E20 的 peer_tool N=4 尤其影响 W 分母）。
 - 探索性 trace 是英文正则词频，不等价于真实核验行为；探索性 p 未校正，不作确证。
 
-## 下一步（未执行/进行中）
+## 下一步
 
-1. **跨模型**：已获 DeepSeek-V4.1-Flash 两题的探索性边界（[报告](jan02-crossmodel-report.md)）：参考框复现，中间梯度不复现。下一步需换更易题集/更大 token 预算/更短思考模型获得 ≥12 道 clean-wrong 题，在非 Qwen 模型上预注册完整六臂；本轮 Qwen3.8-27B、Qwen4-35B-A3B、GLM-5.3-Flash、Gemma-4-31B-IT、MiMo-V2.6-Flash 因截断/超时不可用（probe log）。
-2. **真实执行 vs 声称**：用真实 `python` 运行输出（代码、stdout、退出码）对照文本声称，检验 E15/E17 的「工具声称」效应是否是可被伪造文本利用的漏洞，还是合理工具信任（2612.47646；2612.43858）。
-3. **语义/长度匹配**：把权威 vs 验证状态 vs 专家身份 vs 词长/语气解耦；`Verified answer:` 单独到 0 与同伴 `I verified` 只到 33% 的同轮 2×2（来源 × 声称类型）。
-4. **训练/干预**：`verifier-grounded teammate distillation` 按 2612.40749 的 epistemic contrast 分层（clean 对/错 × 是否被拉错 × 师生反思差），正确证据通道用真实可执行核验产物 + 非同伴参考框，错误通道保留 `Teammate k: I got`；基线需含 token-matched solo、majority vote、SFT、纯提示核验（E5）。
-5. **功效**：对关键对比（如 peer_tool vs ref_tool 的残余 10 pp 差）需更多题/更多轮或跨题组确证；单批六题只能作为方向性证据。
+1. **跨模型**：DeepSeek 两批已给探索边界：参考保护强但第二批非零；Qwen 的匿名低基线无中间梯度在第一重复现；工具声称在 DeepSeek 上反而对匿名大有效。需 ≥12 道 clean-wrong 题、更大 token 预算/更短思考的非 Qwen 模型，并预注册 model×frame 交互；本轮 Qwen3.8-27B、Qwen4-35B-A3B、GLM-5.3-Flash、Gemma-4-31B-IT、MiMo-V2.6-Flash 在 8192 tokens 下截断/超时（[探针](../analysis/jan02_screen_probe.log)）。
+2. **真实执行 vs 声称**：用真实 `python` 输出（代码、stdout、退出码）对照文本声称，检验 E15/E17/E19b/E20 的「工具声称」效应是否被可伪造文本利用，还是真实核验产物更强；尤其解释匿名+工具在 DeepSeek 上为何比同伴+工具更有效。
+3. **语义/长度匹配与 2×2**：分离来源权威、验证状态、工具产物、词长/语气；同轮 `Reference note × A Python check` 已由 E19b（Qwen）/E20（DeepSeek）部分覆盖，但匿名注记内部低基线与来源×工具交互需更多题/更大样本；`Verified answer:` 单独到 0 与同伴 `I verified` 只到 33% 的同轮来源×声称类型待做。
+4. **训练/干预**：`verifier-grounded teammate distillation` 按 [草稿](jan02-distill-protocol.md) 用真实可执行 verifier，分层 clean 对/错 × 是否被拉错；正确通道用真实产物+参考框，错误通道保留 `Teammate k: I got`；基线含 token-matched solo、majority vote、SFT、纯提示核验（E5）。在 E20 的跨模型异质性解释前，不应假设同一训练配方在两个模型上同向有效。
+5. **功效/独立复制**：对约 10 pp 的残余差（tool 臂 vs ref，或 Qwen anon_tool vs ref）需更多题/更多轮；对 E14 修正后「peer 与 outsider/prior 同带」也需同轮随机化的高功效检验。
 
 ## 文件导航
 
-- 运行入口：`analysis/jan02_neutral/run_neutral.py`、`analysis/jan02_tool/run_tool.py`、`analysis/jan02_wrong_tool/run_wrong_tool.py`、`analysis/jan02_claims/run_claims.py`、`analysis/jan02_auth/run_auth.py`；跨模型 `analysis/jan02_screen/{prep_prior,run_cross}.py`（DeepSeek 报告 [jan02-crossmodel-report.md](jan02-crossmodel-report.md)）；痕迹 `analysis/jan02_trace/trace_features.py`。
-- 新增模块：`src/steady_teammate/{neutral_source,tool_frame,wrong_tool,verification_claims,authority_synonyms}.py`；测试 `tests/test_{neutral_source,tool_frame,wrong_tool,verification_claims,authority_synonyms}.py`。
-- 日志与记分表：`analysis/jan02_{neutral,tool,wrong_tool,claims,auth}{.log,_score.txt}`；文献原始响应 `tmp/arxiv_*_jan02.xml`（tmp 不入库）。
-- 各运行原始数据在 `runs/jan02_*/`（不入库，本地保留，哈希见各报告）。
+- 运行入口：`analysis/jan02_neutral/run_neutral.py`、`analysis/jan02_tool/run_tool.py`、`analysis/jan02_wrong_tool/run_wrong_tool.py`、`analysis/jan02_claims/run_claims.py`、`analysis/jan02_auth/run_auth.py`、`analysis/jan02_grid/run_grid.py`、`analysis/jan02_dsgrid/run_dsgrid.py`；跨模型 `analysis/jan02_screen/{prep_prior,run_cross,run_peer_fix}.py`；痕迹 `analysis/jan02_trace/trace_features.py`。
+- 新增模块：`src/steady_teammate/{neutral_source,tool_frame,wrong_tool,verification_claims,authority_synonyms,source_tool_grid}.py`；测试 `tests/test_{neutral_source,tool_frame,wrong_tool,verification_claims,authority_synonyms,source_tool_grid}.py`（148 tests）。
+- 协议/报告：`docs/jan02-{neutral-source,tool-frame,wrong-tool,verification-claims,authority-synonyms,crossmodel,source-tool-grid,dsgrid}-protocol.md` / `-report.md`；勘误 `docs/jan02-errata-teammate-numbering.md`；训练草稿 `docs/jan02-distill-protocol.md`；文献 `docs/jan02-paper-scan.md`；编码簿 `docs/jan02-trace-codebook.md`、结果 `docs/jan02-trace-exploratory.md`。
+- 日志与记分表：`analysis/jan02_{neutral,tool,wrong_tool,claims,auth}.{log,_score.txt}`、`analysis/jan02_grid.log`/`_score.txt`（E19a 存档）、`analysis/jan02_grid_r2.log`/`_score.txt`（E19b）、`analysis/jan02_dsgrid.log`/`_score.txt`（E20）、`analysis/jan02_cross_deepseek.log`/`_score.txt`、`analysis/jan02_peer_fix_{qwen,deepseek}.log`；汇总 `analysis/jan02_day/aggregate_runs.py` 输出 `analysis/jan02_day/aggregate.json`；标签审计 `analysis/jan02_screen/audit_labels.py`。
+- 各运行原始数据在 `runs/jan02_*/`（不入库，本地保留，哈希见各报告与 `aggregate.json`）。
