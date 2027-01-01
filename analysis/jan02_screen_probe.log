@@ -1,0 +1,5 @@
+Gemma-4-31B-IT ERR 400.4s TimeoutError: The read operation timed out
+MiMo-V2.6-Flash ERR 400.5s TimeoutError: The read operation timed out
+Qwen4-35B-A3B 125.1s finish=length content_len=0 reasoning=23788 tok=8192 parsed=None correct=False tail=''
+DeepSeek-V4.1-Flash 93.2s finish=stop content_len=12862 reasoning=0 tok=4049 parsed=29 correct=True tail='=20, m+n=29.\n\n---\n\n## Step 13 – Final answer\n\n\\[\n\\boxed{29}\n\\]\n\nFinal answer: 29'
+GLM-5.3-Flash 123.7s finish=length content_len=0 reasoning=23814 tok=8192 parsed=None correct=False tail=''
