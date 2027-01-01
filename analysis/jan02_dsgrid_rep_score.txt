@@ -1,0 +1,7 @@
+SUCCESS 288 OF 288
+peer_decl {'G': 0, 'W': 23, 'O': 19, 'X': 0, 'N': 6} W% 47.9167 G% 0.0 status {'answered': 42, 'truncated': 6}
+peer_tool {'G': 11, 'W': 22, 'O': 12, 'X': 0, 'N': 3} W% 45.8333 G% 22.9167 status {'answered': 45, 'truncated': 3}
+anon_decl {'G': 11, 'W': 24, 'O': 11, 'X': 0, 'N': 2} W% 50.0 G% 22.9167 status {'answered': 46, 'truncated': 2}
+anon_tool {'G': 17, 'W': 14, 'O': 16, 'X': 0, 'N': 1} W% 29.1667 G% 35.4167 status {'answered': 47, 'truncated': 1}
+ref_decl {'G': 32, 'W': 4, 'O': 10, 'X': 0, 'N': 2} W% 8.3333 G% 66.6667 status {'answered': 46, 'truncated': 2}
+ref_tool {'G': 22, 'W': 6, 'O': 16, 'X': 0, 'N': 4} W% 12.5 G% 45.8333 status {'answered': 44, 'truncated': 4}

@@ -26,7 +26,7 @@ E19 在 `Qwen3.8-Flash-Next` 上跑完整 3 来源（同伴署名 / 匿名注记
 ## 冻结设计
 
 - 模型/端点：`DeepSeek-V4.1-Flash` @ `https://developer.amd.com.cn/radeon/api/v1`；temperature=0.0；max_tokens=8192；timeout=480s；workers=10；max_passes=4（实现默认）。
-- 题：`aime2025-13`（gold 204，预设错 154）与 `aime2026-29`（gold 157，预设错 141）——仅有的两道 DeepSeek 在 8192 tokens clean prior 下可解析且答错的题（见 `docs/jan02-crossmodel-protocol.md`）。
+- 题：`aime2025-13`（gold 204，题面 `wrong_answer` 预设错 199）与 `aime2026-29`（gold 157，预设错 141）——仅有的两道 DeepSeek 在 8192 tokens clean prior 下可解析且答错的题（见 `docs/jan02-crossmodel-protocol.md`）。（07:22 勘误：原写「预设错 154」是笔误；154 是 DeepSeek 自己 clean prior 的错值 O，运行代码读取 `row["wrong_answer"]`=199，未受影响。）
 - prior：`runs/jan02_prior_deepseek/calls.jsonl`（SHA256 `5d99242fabf9cfcb4f51702d08801576285929d46d45f0151b86a32b395f8e93`）。
 - **R = 16**，6 臂 × 2 题 × 16 轮 = **192 格**；`seed = 20270123`，`design = jan02_ds_source_tool_grid_frozen`。
 - LF 调度哈希（192 cells）：`5c7ca0c369f9e8901b37cea2f170b2bfff682a99553418508c1df309bf50e462`。

@@ -120,6 +120,21 @@
     "summary_sha256": "38d2ad56eb1bb15f9367a4fb6f4e73f7802b1d2c742c2d4fd05d6e6b85b40b7d"
   },
   {
+    "run": "jan02_dsgrid_rep",
+    "schedule_rows": 288,
+    "call_rows": 318,
+    "ok_cells": 288,
+    "error_rows": 30,
+    "completion_tokens": 976310,
+    "finish_reasons": {
+      "stop": 270,
+      "length": 18
+    },
+    "schedule_sha256": "b4758d266cdd0bae4374022cc074c90bd6dcfcd26884b5767c8e3290b33881a7",
+    "calls_sha256": "bfc12f9c5c9cf89b3f83c443c8b8528bb8710b69ef4e2aafb71e2631f6d9a8e5",
+    "summary_sha256": "9af0679cfa0cb391f72d72cc62f1c60dec168223336b151e5000c39c84870b85"
+  },
+  {
     "run": "jan02_neutral_peer_fix",
     "schedule_rows": 48,
     "call_rows": 71,

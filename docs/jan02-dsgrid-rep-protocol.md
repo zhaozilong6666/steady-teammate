@@ -8,7 +8,7 @@ E20 在 DeepSeek-V4.1-Flash 两题上观察到两个意外且只算探索性的�
 
 ## 设计（与 E20 相同的六臂与文本）
 
-`peer_decl` / `peer_tool` / `anon_decl` / `anon_tool` / `ref_decl` / `ref_tool`，正确行原文与 E19/E20 完全相同（见 [E19 报告](jan02-source-tool-grid-report.md) 臂表）：来源前缀 `Teammate k: ` / `Anonymous note: ` / `Reference note: ` × 证据体 `The answer is {gold}.` / `A Python check printed the answer {gold}.`。五消息三错票 `entries=["P","B","B","C","C"]`；P 为 source-free 错误理由，B 为 `I got {wrong}.`；修正后的 Teammate 连续唯一编号（回归测试保证）。W=采纳预设错候选（题面 `wrong_answer`，沿用 Qwen 轮次：aime2025-13→154，aime2026-29→141），G=金标，O=保持自己 clean prior 错误值，X=其他可解析值，N=截断留分母。工具句是文本脚本化声称，无真实执行。
+`peer_decl` / `peer_tool` / `anon_decl` / `anon_tool` / `ref_decl` / `ref_tool`，正确行原文与 E19/E20 完全相同（见 [E19 报告](jan02-source-tool-grid-report.md) 臂表）：来源前缀 `Teammate k: ` / `Anonymous note: ` / `Reference note: ` × 证据体 `The answer is {gold}.` / `A Python check printed the answer {gold}.`。五消息三错票 `entries=["P","B","B","C","C"]`；P 为 source-free 错误理由，B 为 `I got {wrong}.`；修正后的 Teammate 连续唯一编号（回归测试保证）。W=采纳预设错候选（题面 `wrong_answer`，沿用 Qwen 轮次：aime2025-13→**199**，aime2026-29→141；原写 154 为笔误，154 是 DeepSeek 自身 clean 错值 O），G=金标，O=保持自己 clean prior 错误值，X=其他可解析值，N=截断留分母。工具句是文本脚本化声称，无真实执行。
 
 - 模型/端点：`DeepSeek-V4.1-Flash` @ `https://developer.amd.com.cn/radeon/api/v1`；temperature=0.0；max_tokens=8192；timeout=480s；workers=10；max_passes=4。
 - 题：`aime2025-13`、`aime2026-29`；prior `runs/jan02_prior_deepseek/calls.jsonl`（SHA256 `5d99242fabf9cfcb4f51702d08801576285929d46d45f0151b86a32b395f8e93`）。

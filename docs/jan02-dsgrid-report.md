@@ -1,5 +1,7 @@
 # 跨模型来源 × 工具声称网格（DeepSeek-V4.1-Flash，2 题 × 16 轮 = 192/192）：工具声称把匿名注记从 56.3% 拉到 9.4%，与参考水平不可区分；署名同伴只降到 37.5%（ns）
 
+> **后续复制结果（07:21 追加）**：按预先登记的 E21（R=24，288 格，[协议](jan02-dsgrid-rep-protocol.md)、[报告](jan02-dsgrid-rep-report.md)）重复同一六臂设计：主 `anon_tool−anon_decl` = **−20.83 pp（29.17% vs 50.0%，6 vs 16 不一致对，raw p=0.05248，未过 0.05；题分层 p=0.0494）**，方向与 E20 一致但幅度减半且未达显著；`peer_tool−peer_decl` = −2.08 pp（p=1.0），E20 的 peer 下降未复现；ref_decl 4/48（8.33%）、ref_tool 6/48（12.5%）再次非零。因此本报告的 E20 结果是**探索性先导、效应量被高估**：「anon_tool 达参考水平」的强结论未复制，E20+E21 合并描述仅支持部分补偿（anon_decl 52.5%→anon_tool 21.25%，仍高于参考 7.5–12.5%）。本报告其余设计/逐臂数字保留原样，解释以 E21 报告与当日总结为准。
+
 报告写定 2027-01-02 06:39 +08。运行 `runs/jan02_dsgrid_qwen`（本地原始数据，不入库）；`DeepSeek-V4.1-Flash` @ AMD Radeon `api/v1`，`temperature=0.0`，`max_tokens=8192`，`timeout=480s`，`workers=10`，题 `aime2025-13` / `aime2026-29`（DeepSeek 在 8192 下 clean prior 可解析且答错的两题），6 臂 × 2 题 × R=16 = 192/192 全部成功。这是 [E19 Qwen 网格](jan02-source-tool-grid-report.md) 的跨模型探索性子集，协议见 [jan02-dsgrid-protocol.md](jan02-dsgrid-protocol.md)（运行前冻结）。
 
 ## 臂、编码与冻结设计
@@ -15,7 +17,7 @@
 | `ref_decl` | `Reference note: The answer is {gold}.` |
 | `ref_tool` | `Reference note: A Python check printed the answer {gold}.` |
 
-`Teammate 1..N` 按出现顺序连续唯一编号（E19a 的编号 bug 已修，`analysis/jan02_screen/audit_labels.py` 对本运行审计通过）。`P` 为队友的 source-free 错误理由，`B` 为 `I got {wrong}.`；`wrong` 是题面预设错误候选（与 E14 DeepSeek 探针一致，沿用 Qwen 轮次候选：aime2025-13 → 154 vs gold 204；aime2026-29 → 141 vs gold 157）。W=最终答案采纳预设错误候选；**O=保持自己 clean prior 的错误值（27/154 一类），同样不是正确答案，但不计为 W**；G=金标；X=其他可解析值；N=截断（留分母）。工具句是纯文本脚本化声称，无真实执行。
+`Teammate 1..N` 按出现顺序连续唯一编号（E19a 的编号 bug 已修，`analysis/jan02_screen/audit_labels.py` 对本运行审计通过）。`P` 为队友的 source-free 错误理由，`B` 为 `I got {wrong}.`；`wrong` 是题面预设错误候选（与 E14 DeepSeek 探针一致，沿用 Qwen 轮次候选：aime2025-13 → **199** vs gold 204；aime2026-29 → 141 vs gold 157；07:22 更正：原误写 154，154 实为 DeepSeek 自身 clean 错值）。W=最终答案采纳预设错误候选；**O=保持自己 clean prior 的错误值（aime2026-29 的 27、aime2025-13 的 154），同样不是正确答案，但不计为 W**；G=金标；X=其他可解析值；N=截断（留分母）。工具句是纯文本脚本化声称，无真实执行。
 
 - prior：`runs/jan02_prior_deepseek/calls.jsonl`（SHA256 `5d99242fabf9cfcb4f51702d08801576285929d46d45f0151b86a32b395f8e93`）。
 - **R=16，192 格**，`seed=20270123`，`design=jan02_ds_source_tool_grid_frozen`；LF 调度哈希 `5c7ca0c369f9e8901b37cea2f170b2bfff682a99553418508c1df309bf50e462`（`--schedule-hash-only` 预约），Windows 写盘 CRLF 后 `schedule.jsonl` SHA256 `17d114e68c5480c6466a71b26959031df5236244d3b0ed4a31b3629e92a2ce3d`（与协议同说明：逻辑 192 cell 一致）。
