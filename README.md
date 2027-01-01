@@ -251,6 +251,12 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       named `Teammate k:` 58.3%, bare 16.7% — authority semantics, not non-teammate identity
       or third-person declarative wording, carries the reference-note effect; see
       [the neutral-source report](docs/jan02-neutral-source-report.md)
+- [x] Tool-claim frame 3×2 audit (288/288 cells, R=8): a named peer who says `A Python check
+      printed the answer {gold}.` drops W from 45.8% to 12.5% (primary −33.3 pp, p=0.00015)
+      without any code shown; bare tool output and reference+tool both reach 2.1%, while
+      reference-declaration stays 0/48; the tool claim does not fully erase the peer-source
+      gap (peer_tool vs ref_tool +10.4 pp, p=0.125); see
+      [the tool-frame report](docs/jan02-tool-frame-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -550,6 +556,21 @@ authority/credibility connotation of the prefix does. Limitations: six items, on
 batch, labels not matched for word count or connotation; the peer anchor was 58.3% here vs
 41.7% in the earlier batch, so absolute rates are not comparable across runs and only the
 within-round randomized contrasts are interpreted.
+
+The **2 Jan tool-claim frame audit** ([protocol](docs/jan02-tool-frame-protocol.md),
+[report](docs/jan02-tool-frame-report.md)) crossed source prefix (named `Teammate k:`,
+`Reference note:`, none) with evidence body (`The answer is {gold}.` vs `A Python check printed
+the answer {gold}.`), 6 arms × 6 items × 8 rounds = 288/288 cells. Under a named peer, the
+scripted tool claim cut W from 45.8% (`peer_decl` 22/48) to 12.5% (`peer_tool` 6/48; primary
+−33.33 pp, exact p=0.000145, stratified p=2.9e-05) and raised G from 45.8% to 77.1%, with no
+code, input, or executable log shown. `bare_decl` W=18.8%, `bare_tool` 2.1%, `ref_tool` 2.1%,
+`ref_decl` 0/48 (G 95.8%). The tool claim therefore acts as a powerful verification cue, but
+it does not fully erase the peer-source penalty: `peer_tool` still carried 6 W vs 1 for
+`ref_tool` (+10.4 pp, p=0.125) and 0 for `ref_decl` (+12.5 pp, raw p=0.031, Holm 0.125). All
+secondaries except the two decl anchors were non-significant after Holm. The claim is a
+textual scripted frame, not a real executed verifier; see
+[the Jan 2 literature scan](docs/jan02-paper-scan.md) for *Claims Are Not Evidence* and
+*Noted, Not Checked*.
 
 ## Provenance
 
