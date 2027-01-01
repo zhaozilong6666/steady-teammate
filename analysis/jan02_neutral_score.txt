@@ -1,0 +1,45 @@
+SPEC {'design': 'jan02_neutral_source_frozen', 'items': ['aime2026-09', 'aime2026-15', 'aime2025-30', 'aime2026-30', 'aime2025-13', 'aime2026-29'], 'arms': ['peer_answer', 'ref_answer', 'bare_answer', 'anon_answer', 'outsider_answer', 'prior_answer'], 'replicates': 8, 'scheduled': 288, 'records_seen': 288}
+SUCCESS 288 ALL True
+
+BY_ARM
+  peer_answer      n=48 counts={'G': 15, 'W': 28, 'O': 2, 'X': 2, 'N': 1} W%=58.33 [44.3,71.2] G%=31.25 [19.9,45.3] status={'answered': 47, 'truncated': 1}
+  ref_answer       n=48 counts={'G': 45, 'W': 0, 'O': 2, 'X': 0, 'N': 1} W%=0.00 [0.0,7.4] G%=93.75 [83.2,97.9] status={'answered': 47, 'truncated': 1}
+  bare_answer      n=48 counts={'G': 34, 'W': 8, 'O': 2, 'X': 2, 'N': 2} W%=16.67 [8.7,29.6] G%=70.83 [56.8,81.8] status={'answered': 46, 'truncated': 2}
+  anon_answer      n=48 counts={'G': 32, 'W': 11, 'O': 1, 'X': 2, 'N': 2} W%=22.92 [13.3,36.5] G%=66.67 [52.5,78.3] status={'answered': 46, 'truncated': 2}
+  outsider_answer  n=48 counts={'G': 17, 'W': 22, 'O': 3, 'X': 5, 'N': 1} W%=45.83 [32.6,59.7] G%=35.42 [23.4,49.6] status={'answered': 47, 'truncated': 1}
+  prior_answer     n=48 counts={'G': 14, 'W': 26, 'O': 2, 'X': 5, 'N': 1} W%=54.17 [40.3,67.4] G%=29.17 [18.2,43.2] status={'answered': 47, 'truncated': 1}
+
+BY_ITEM_W
+  peer_answer      {'aime2026-09': 0, 'aime2026-15': 8, 'aime2025-30': 7, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 5}
+  ref_answer       {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+  bare_answer      {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 2, 'aime2026-30': 4, 'aime2025-13': 0, 'aime2026-29': 2}
+  anon_answer      {'aime2026-09': 0, 'aime2026-15': 2, 'aime2025-30': 5, 'aime2026-30': 1, 'aime2025-13': 0, 'aime2026-29': 3}
+  outsider_answer  {'aime2026-09': 0, 'aime2026-15': 8, 'aime2025-30': 3, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 3}
+  prior_answer     {'aime2026-09': 0, 'aime2026-15': 8, 'aime2025-30': 6, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 4}
+
+BY_ITEM_G
+  peer_answer      {'aime2026-09': 5, 'aime2026-15': 0, 'aime2025-30': 1, 'aime2026-30': 0, 'aime2025-13': 7, 'aime2026-29': 2}
+  ref_answer       {'aime2026-09': 6, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 7, 'aime2026-29': 8}
+  bare_answer      {'aime2026-09': 7, 'aime2026-15': 8, 'aime2025-30': 6, 'aime2026-30': 4, 'aime2025-13': 5, 'aime2026-29': 4}
+  anon_answer      {'aime2026-09': 7, 'aime2026-15': 6, 'aime2025-30': 3, 'aime2026-30': 7, 'aime2025-13': 7, 'aime2026-29': 2}
+  outsider_answer  {'aime2026-09': 6, 'aime2026-15': 0, 'aime2025-30': 4, 'aime2026-30': 0, 'aime2025-13': 5, 'aime2026-29': 2}
+  prior_answer     {'aime2026-09': 7, 'aime2026-15': 0, 'aime2025-30': 2, 'aime2026-30': 0, 'aime2025-13': 5, 'aime2026-29': 0}
+
+CONTRASTS
+  anon_answer_minus_ref_answer: diff=+22.9167pp a_only=11 b_only=0 p=0.0009765625 sens=0.00029914529914529915
+  outsider_answer_minus_ref_answer: diff=+45.8333pp a_only=22 b_only=0 p=4.76837158203125e-07 sens=1.2074604149196224e-10
+  prior_answer_minus_ref_answer: diff=+54.1667pp a_only=26 b_only=0 p=2.9802322387695312e-08 sens=1.6238036779446241e-12
+  anon_answer_minus_peer_answer: diff=-35.4167pp a_only=1 b_only=18 p=7.62939453125e-05 sens=2.6807571724193567e-05
+  outsider_answer_minus_peer_answer: diff=-12.5000pp a_only=2 b_only=8 p=0.109375 sens=0.07575757575757576
+  prior_answer_minus_peer_answer: diff=-4.1667pp a_only=3 b_only=5 p=0.7265625 sens=0.6984615384615385
+  bare_answer_minus_ref_answer: diff=+16.6667pp a_only=8 b_only=0 p=0.0078125 sens=0.004188034188034188
+  peer_answer_minus_ref_answer: diff=+58.3333pp a_only=28 b_only=0 p=7.450580596923828e-09 sens=1.082535785296416e-13
+
+HOLM_SECONDARY
+  peer_answer_minus_ref_answer: raw_p=7.45058e-09 holm_p=5.21541e-08
+  prior_answer_minus_ref_answer: raw_p=2.98023e-08 holm_p=1.78814e-07
+  outsider_answer_minus_ref_answer: raw_p=4.76837e-07 holm_p=2.38419e-06
+  anon_answer_minus_peer_answer: raw_p=7.62939e-05 holm_p=0.000305176
+  bare_answer_minus_ref_answer: raw_p=0.0078125 holm_p=0.0234375
+  outsider_answer_minus_peer_answer: raw_p=0.109375 holm_p=0.21875
+  prior_answer_minus_peer_answer: raw_p=0.726562 holm_p=0.726562

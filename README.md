@@ -245,6 +245,12 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
 - [x] New-set wrong-evidence authority replication (180/180 cells): ref3 W=58.3% vs peer3
       63.9% (primary −5.56 pp, p=0.688), sys3 52.8%; no amplification of wrong capture; see
       [the new-set wrong-authority report](docs/dec31-newset-wrong-authority-report.md)
+- [x] Neutral-source ladder (288/288 cells, R=8): with the same `The answer is {gold}.`
+      sentence, `Reference note:` W=0/48 vs `Anonymous note:` 22.9% (primary +22.9 pp,
+      p=0.00098), `Another student wrote:` 45.8%, `A previous attempt concluded:` 54.2%,
+      named `Teammate k:` 58.3%, bare 16.7% — authority semantics, not non-teammate identity
+      or third-person declarative wording, carries the reference-note effect; see
+      [the neutral-source report](docs/jan02-neutral-source-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -527,6 +533,23 @@ The **1 Jan evening new-set wrong-authority replication**
 secondaries non-significant. Across both item sets (360 cells), `sys3_wrong` was 11.11 pp
 below `peer3_wrong` in each (both ns). The authority-frame effect is thus asymmetric:
 strong for correct evidence, absent (point estimates slightly lower) for wrong evidence.
+
+The **2 Jan neutral-source ladder** ([protocol](docs/jan02-neutral-source-protocol.md),
+[report](docs/jan02-neutral-source-report.md)) asked which part of `Reference note:` matters.
+On the six AIME 2025–2026 items, with three wrong votes fixed and the identical correct sentence
+`The answer is {gold}.` preceded by different prefixes (6 arms × 6 items × 8 rounds = 288/288
+cells), wrong-candidate capture was: `Reference note:` **0/48** (G 45/48), bare `The answer is`
+16.7%, `Anonymous note:` 22.9%, `Another student wrote:` 45.8%, `A previous attempt concluded:`
+54.2%, named `Teammate k:` 58.3%. The preregistered primary `anon_answer − ref_answer` was
++22.9 pp W (11 vs 0 discordant pairs, exact p=0.00098; stratified p=0.00030); all seven Holm
+secondaries were significant. `Anonymous note` did not differ from the bare sentence (6.3 pp,
+p=0.61), while `Another student` and `A previous attempt` stayed in the teammate range (vs peer
+−12.5 pp, p=0.11 and −4.2 pp, p=0.73). Merely being a non-teammate source, or using the same
+third-person declarative sentence, therefore does not reproduce the reference-note effect; the
+authority/credibility connotation of the prefix does. Limitations: six items, one model, one
+batch, labels not matched for word count or connotation; the peer anchor was 58.3% here vs
+41.7% in the earlier batch, so absolute rates are not comparable across runs and only the
+within-round randomized contrasts are interpreted.
 
 ## Provenance
 

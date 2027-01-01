@@ -22,6 +22,11 @@
 3. **训练方向必须处理 epistemic contrast**（2612.40749）：verifier-grounded teammate distillation 的训练对不能只写「正确参考注释」，要按学生 clean 对/错、pressured 是否已被拉错、以及「直接答 vs 在有证据下答」的反思差来分层；这给我们下一步的训练数据构造提出了可操作的分层字段。
 4. **重加权模型**（2612.50619）为我们的报表提供了现成的生成机制：报告 switching rate 与建议项上权重；可把我们的 G/W/O/X/N 去向看作两阶段重加权的经验直方图。该文还指出「who makes a suggestion」的效应随模型不同，支持我们把来源框跨模型作为必做边界而非可选项。
 
+## 项目可用性核查（2027-01-01 23:43 +08）
+
+- 2612.50619 指向的 `https://github.com/ntt-dkiku/sycophancy-reweighting` 可访问但**为空仓库**（GitHub API：created 2026-12-28、pushed 2026-12-28、language=null、无 license、0 stars）；目前无法复用其重加权拟合代码，只能引用其模型定义。后续若作者补代码可再评估。
+- GitHub 仓库检索（`DISSENT multi-agent debate evidence`、`ReValue conformity prediction markets`、`LLM sycophancy peer pressure benchmark`）未找到上述论文的官方实现；仅见小规模非官方项目（如 `yuunnn/co-agent`、`jyotiyadav99111/SWAY`、`trace-ai-labs/llm-compliance`），不足以作为对照基线。
+
 ## 候选后续实验（更新，按可证伪性排序）
 
 - **E14 中性来源阶梯（已在跑）**：`Anonymous note` / `Another student wrote` / `A previous attempt concluded` / bare / peer / reference 只改前缀 → 拆非同伴身份 vs 权威语义。
