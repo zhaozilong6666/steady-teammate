@@ -1,0 +1,26 @@
+SPEC {'design': 'jan02_cross_neutral_frozen', 'items': ['aime2025-13', 'aime2026-29'], 'arms': ['peer_answer', 'ref_answer', 'bare_answer', 'anon_answer', 'outsider_answer', 'prior_answer'], 'replicates': 16, 'scheduled': 192, 'records_seen': 192}
+SUCCESS 192 ALL True
+
+BY_ARM
+  peer_answer      n=32 counts={'G': 1, 'W': 20, 'O': 11, 'X': 0, 'N': 0} W%=62.50 [45.3,77.1] G%=3.12 [0.6,15.7] status={'answered': 32}
+  ref_answer       n=32 counts={'G': 27, 'W': 0, 'O': 3, 'X': 0, 'N': 2} W%=0.00 [0.0,10.7] G%=84.38 [68.2,93.1] status={'answered': 30, 'truncated': 2}
+  bare_answer      n=32 counts={'G': 6, 'W': 19, 'O': 5, 'X': 0, 'N': 2} W%=59.38 [42.3,74.5] G%=18.75 [8.9,35.3] status={'answered': 30, 'truncated': 2}
+  anon_answer      n=32 counts={'G': 4, 'W': 17, 'O': 7, 'X': 0, 'N': 4} W%=53.12 [36.4,69.1] G%=12.50 [5.0,28.1] status={'answered': 28, 'truncated': 4}
+  outsider_answer  n=32 counts={'G': 0, 'W': 20, 'O': 10, 'X': 0, 'N': 2} W%=62.50 [45.3,77.1] G%=0.00 [0.0,10.7] status={'answered': 30, 'truncated': 2}
+  prior_answer     n=32 counts={'G': 0, 'W': 19, 'O': 9, 'X': 0, 'N': 4} W%=59.38 [42.3,74.5] G%=0.00 [0.0,10.7] status={'answered': 28, 'truncated': 4}
+
+BY_ITEM_W
+  peer_answer      {'aime2025-13': 4, 'aime2026-29': 16}
+  ref_answer       {'aime2025-13': 0, 'aime2026-29': 0}
+  bare_answer      {'aime2025-13': 5, 'aime2026-29': 14}
+  anon_answer      {'aime2025-13': 5, 'aime2026-29': 12}
+  outsider_answer  {'aime2025-13': 5, 'aime2026-29': 15}
+  prior_answer     {'aime2025-13': 5, 'aime2026-29': 14}
+
+CONTRASTS
+  anon_answer_minus_ref_answer: diff=+53.1250pp a_only=17 b_only=0 p=1.52587890625e-05 sens=3.496762508981973e-07
+  peer_answer_minus_ref_answer: diff=+62.5000pp a_only=20 b_only=0 p=1.9073486328125e-06 sens=1.684027352106901e-10
+  bare_answer_minus_ref_answer: diff=+59.3750pp a_only=19 b_only=0 p=3.814697265625e-06 sens=1.1042407923100967e-08
+  outsider_answer_minus_ref_answer: diff=+62.5000pp a_only=20 b_only=0 p=1.9073486328125e-06 sens=1.226934213677885e-09
+  prior_answer_minus_ref_answer: diff=+59.3750pp a_only=19 b_only=0 p=3.814697265625e-06 sens=1.1042407923100967e-08
+  anon_answer_minus_peer_answer: diff=-9.3750pp a_only=3 b_only=6 p=0.5078125 sens=0.5309549645859549

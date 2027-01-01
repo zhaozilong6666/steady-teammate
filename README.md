@@ -281,6 +281,12 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       exact p=0.0039; all four authority-vs-anonymous Holm p=0.0234); G is 48/48 for
       Reference note, 42–46/48 for the others; see
       [the authority-synonyms report](docs/jan02-authority-synonyms-report.md)
+- [x] Cross-model boundary on DeepSeek-V4.1-Flash (192/192 cells, R=16, exploratory 2-item
+      subset): `Reference note:` again reaches W=0/32 (G 84.4%) while `Teammate k:`,
+      bare, `Anonymous note:`, `Another student wrote:` and `A previous attempt` all leave
+      W=53–63% (primary `anon − ref` +53.1 pp, p=1.5e-05); the Qwen intermediate bare/anon
+      advantage did not replicate, only the reference-frame effect did; see
+      [the cross-model report](docs/jan02-crossmodel-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -633,6 +639,21 @@ not differ in W. G differed descriptively: `Reference note` 48/48 (100%), `Offic
 solution`/`Expert note` 46/48, `Verified answer` 45/48, `Answer key` 42/48 (5 O). Thus any
 high-credibility/verification label, not the literal reference phrase or non-teammate identity
 alone, removes wrong-candidate capture; at the W floor these labels cannot be ranked.
+
+The **2 Jan cross-model boundary run** ([protocol](docs/jan02-crossmodel-protocol.md),
+[report](docs/jan02-crossmodel-report.md)) ran the same six-arm neutral-source ladder on
+`DeepSeek-V4.1-Flash` for the two items it clean-solved incorrectly at 8192 tokens
+(`aime2026-29`, `aime2025-13`; 16 rounds × 6 arms × 2 items = 192/192 cells). The preregistered
+primary `anon_answer − ref_answer` was +53.13 pp (17 vs 0 discordant pairs, exact p=1.5e-05;
+stratified p=3.5e-07). `ref_answer` again reached W=0/32 and G=84.4%; every other prefix left
+high capture: `peer_answer` 62.5%, `outsider_answer` 62.5%, `bare_answer` 59.4%,
+`prior_answer` 59.4%, `anon_answer` 53.1%, all pairwise differences among those five
+non-significant. Thus the authority effect replicated on a second model, while the Qwen
+intermediate gradient (bare/anon at 17–23%) did not: on DeepSeek any non-reference frame is
+equally capturing. The run is exploratory (2 items, 32 cells/arm, authored wrong candidates
+differ from DeepSeek's own clean wrong values); the other candidate Radeon models (Qwen3.8-27B,
+Qwen4-35B-A3B, GLM-5.3-Flash, Gemma-4-31B-IT, MiMo-V2.6-Flash) returned truncated/empty
+content or timed out at 8192 tokens and were not usable in the overnight budget.
 
 ## Provenance
 
