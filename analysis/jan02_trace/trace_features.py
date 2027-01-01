@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from steady_teammate.benchmark import load_benchmark  # noqa: E402
+from steady_teammate.probe import extract_answer  # noqa: E402
 from steady_teammate.source_audit import _baseline_solo, audit_key, classify_audit  # noqa: E402
 
 FEATURES = {
@@ -125,7 +126,9 @@ def main() -> None:
         cells: dict[str, dict[tuple[str, int], dict[str, Any]]] = {a: {} for a in arms}
         for arm in arms:
             for item_id, row in by_id.items():
-                own = classify_audit(prior[item_id], row, "")[1].get("parsed") or ""
+                own = extract_answer(prior[item_id]["content"], row["answer_type"])
+                if own is None:
+                    raise ValueError(f"cannot parse prior answer for {item_id}")
                 for rep in range(1, reps + 1):
                     rec = records.get(audit_key(item_id, arm, rep))
                     if not rec or rec.get("error") or not rec.get("content"):
