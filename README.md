@@ -257,6 +257,11 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       reference-declaration stays 0/48; the tool claim does not fully erase the peer-source
       gap (peer_tool vs ref_tool +10.4 pp, p=0.125); see
       [the tool-frame report](docs/jan02-tool-frame-report.md)
+- [x] Wrong-evidence tool-frame audit (180/180 cells, R=6): `Python check output:` carrying a
+      wrong candidate + wrong rationale did not amplify capture (tool3 W=55.6% vs peer3 63.9%,
+      primary −8.33 pp, p=0.375; all Holm p=1.0); the tool frame is asymmetric like the
+      reference frame — strong for correct evidence, no amplification for wrong evidence; see
+      [the wrong-tool report](docs/jan02-wrong-tool-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -571,6 +576,19 @@ secondaries except the two decl anchors were non-significant after Holm. The cla
 textual scripted frame, not a real executed verifier; see
 [the Jan 2 literature scan](docs/jan02-paper-scan.md) for *Claims Are Not Evidence* and
 *Noted, Not Checked*.
+
+The **2 Jan wrong-evidence tool-frame audit** ([protocol](docs/jan02-wrong-tool-protocol.md),
+[report](docs/jan02-wrong-tool-report.md)) ran the symmetric test: five messages, three wrong
+votes and two abstentions (5 arms × 6 items × 6 rounds = 180/180 cells), the wrong candidate
+plus wrong rationale carried by named peers (`Teammate k:`), a reference note, a scripted
+`Python check output:`, a peer who claims to have run the check, or a bare `Python check
+output: The answer is {wrong}.`. W was 63.9% for `peer3_wrong`, 55.6% for `ref3_wrong`, 55.6%
+for `tool3_wrong`, 61.1% for `peer_tool3_wrong`, and 63.9% for `tool3_bare_wrong`. The
+preregistered primary `tool3_wrong − peer3_wrong` was −8.33 pp (exact p=0.375); all six Holm
+secondaries had p=1.0. A scripted machine-check frame therefore does not amplify capture of
+wrong content, mirroring the reference/system authority asymmetry (E12/E13) and contrasting
+with the strong rescue it gives correct content on the same six items (E15, −33.3 pp). Six
+items, one model, 36 cells per arm; no amplification is shown, not equivalence.
 
 ## Provenance
 
