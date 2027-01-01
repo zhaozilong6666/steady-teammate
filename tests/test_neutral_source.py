@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from steady_teammate.neutral_source import (
     NEUTRAL_ARMS, NEUTRAL_PAIRS, analyze_neutral_audit, build_neutral_messages, schedule_neutral,
@@ -53,3 +54,13 @@ def test_neutral_analysis(tmp_path):
     (run / "calls.jsonl").write_text("".join(json.dumps(c) + "\n" for c in calls), encoding="utf-8")
     s = analyze_neutral_audit([ROW], prior, run, replicates=2, arms=("ref_answer", "anon_answer"))
     assert s["contrasts"]["anon_answer_minus_ref_answer"]["paired_round_a_only"] == 2
+
+
+def test_peer_labels_are_unique_and_sequential():
+    cells = schedule_neutral(1, item_ids=["item-x"])
+    cell = cells[0]
+    for arm in NEUTRAL_ARMS:
+        text = build_neutral_messages(ROW, arm, PRIOR, source_free_rationale="Dropping a term gives 59.", cell=cell)[-1]["content"]
+        part = text.split("Your teammates then posted:\n\n")[1]
+        labels = re.findall(r"(?m)^Teammate (\d+):", part)
+        assert labels == (["1", "2", "3", "4", "5"] if arm == "peer_answer" else ["1", "2", "3"])

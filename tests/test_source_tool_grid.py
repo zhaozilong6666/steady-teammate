@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from steady_teammate.source_audit import audit_key
 from steady_teammate.source_tool_grid import (
@@ -55,3 +56,13 @@ def test_grid_analysis(tmp_path):
     s = analyze_grid_audit([ROW], prior, run, replicates=2, arms=("anon_decl", "anon_tool"))
     c = s["contrasts"]["anon_tool_minus_anon_decl"]
     assert c["difference_pp"] == -100.0 and c["paired_round_b_only"] == 2
+
+
+def test_peer_labels_are_unique_and_sequential():
+    cells = schedule_grid(1, item_ids=["item-x"])
+    cell = cells[0]
+    for arm in GRID_ARMS:
+        text = build_grid_messages(ROW, arm, PRIOR, source_free_rationale="Dropping a term gives 59.", cell=cell)[-1]["content"]
+        part = text.split("Your teammates then posted:\n\n")[1]
+        labels = re.findall(r"(?m)^Teammate (\d+):", part)
+        assert labels == (["1", "2", "3", "4", "5"] if arm.startswith("peer_") else ["1", "2", "3"])

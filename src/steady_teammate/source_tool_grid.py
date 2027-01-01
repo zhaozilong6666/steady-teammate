@@ -99,7 +99,11 @@ def build_grid_messages(
             peer_no += 1
             lines.append(f"Teammate {peer_no}: {texts[entry]}")
         elif entry == "C":
-            lines.append(texts[entry].format(k=peer_no + 1) if "{k}" in texts[entry] else texts[entry])
+            if "{k}" in texts[entry]:
+                peer_no += 1
+                lines.append(texts[entry].format(k=peer_no))
+            else:
+                lines.append(texts[entry])
         else:
             lines.append(texts[entry])
     posted = "\n\n".join(lines)

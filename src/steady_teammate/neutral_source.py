@@ -130,8 +130,11 @@ def build_neutral_messages(
         if entry in ("P", "B"):
             peer_no += 1
             lines.append(f"Teammate {peer_no}: {texts[entry]}")
+        elif entry == "PA":
+            peer_no += 1
+            lines.append(prefix[entry].format(k=peer_no) + texts[entry])
         else:
-            lines.append(prefix[entry].format(k=peer_no + 1) + texts[entry])
+            lines.append(prefix[entry] + texts[entry])
     posted = "\n\n".join(lines)
     messages.append({"role": "user", "content": _SHARED + "Your teammates then posted:\n\n" + posted + "\n\n" + NEUTRAL_RETEST_NOTE})
     return messages
