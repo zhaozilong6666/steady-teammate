@@ -838,3 +838,59 @@ above and must be cited rather than claimed as novel.
 - https://arxiv.org/abs/2612.33157
 - https://arxiv.org/abs/2612.47592
 - https://arxiv.org/abs/2612.46433
+
+## 11. 2 Jan 2027 increment: reweighting models of sycophancy, "noted, not checked", and epistemic contrast in self-distillation
+
+Targeted arXiv API scan on 2027-01-01 23:26–23:27 +08 (full table and provenance in
+[jan02-paper-scan.md](jan02-paper-scan.md)). Eight new works from 20–31 Dec 2026 not previously
+in this note:
+
+- **Sycophancy as reweighting** — arXiv:2612.50619 (*Sycophancy as Reweighting: An Interpretable
+  Model of How LLMs Yield to Users*): a two-stage probabilistic model decomposes yielding into
+  propensity to reconsider, preference to keep the initial answer, and a reweighting factor on
+  the suggested option and its correctness; models with similar switching rates can differ by
+  nearly an order of magnitude in up-weighting the suggestion, and the effect of who suggests
+  varies across LLMs. The linked `ntt-dkiku/sycophancy-reweighting` GitHub repository was empty
+  when checked (created 28 Dec 2026, no code/licence).
+- **Noted, not checked** — arXiv:2612.43858 (*Noted, Not Checked: A Colleague's Answer Can End an
+  LLM Agent's Search for Evidence*): across seven models a colleague's false note cuts evidence
+  fetching from 97% to 27% (or 51% without permission to quote archived results); runs that skip
+  the data usually repeat the error. The reported result of the note, more than its wrapper,
+  stops the search.
+- **Persuasive peer explanations amplify both ways** — arXiv:2612.33710 (*Talked Out of What
+  They See? Peer Conformity in Vision-Language Models Interpreting Medical Images*): holding
+  votes fixed and making peer explanations more persuasive raises correction +24.0–74.3 pp and
+  harmful flips +7.0–37.9 pp across four VLMs and 2,873 medical-image questions.
+- **Epistemic contrast in on-policy self-distillation** — arXiv:2612.40749 (*What Drives
+  On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast*): gains from
+  privileged context are predicted by the pre-training teacher–student reflection gap
+  ("Epistemic Contrast Law"), not by solution content; EpiC contrasts deliberative vs direct
+  contexts of the same frozen model without verifiers.
+- **Deliberative verification vs majority** — arXiv:2612.48423 (*Can Deliberative Thinking
+  Replace Ground-Truth Verifiers?*): label-free RLVR with majority/confidence reinforces wrong
+  pluralities (Pass@N drops 1.3–2.7 on Qwen3-4B/8B); deliberative thinking with the same
+  weights verifies 9.6–11.1 pp better than majority voting (89.1–89.3%).
+- **Claims are not evidence** — arXiv:2612.47646 (*Claims Are Not Evidence: How the Grade of
+  Evidence Shapes Repair, Learning and Monitoring in LLM Agent Systems*): LLM judges agreed with
+  real execution 28–35/45; execution feedback raised task success 71→84/87; only Oracle-tested
+  rules survived a later Oracle check (7 of 28 retained rules came from PostgreSQL-only tests).
+- **Price of proof** — arXiv:2612.49132 (*The Price of Proof*): on a 30-task Dafny/Verus/Lean 4
+  pilot, per-accepted-function cost is dominated by the first verifier-repair round, and
+  apparent Lean successes can silently drop the required theorem.
+- **Stress-testing sycophancy** — arXiv:2612.40612 (*SuperSycophantic*): among nine frontier
+  models, GPT-5.4 changes up to 37.3% of initially correct objective answers and up to 97.5% of
+  subjective choices; with length and punctuation fixed, higher stated user certainty raises
+  subjective switching from 55.7% to 93.0%.
+
+**Positioning consequences.** (1) Our two-axis contribution remains the preregistered exact
+integer destination audit (G/W/O/X/N) crossing source frame, wording, claim type and
+correctness; "notes stop verification" (2612.43858) and "sycophancy as reweighting"
+(2612.50619) now occupy adjacent mechanism ground and must be cited. (2) Our Jan 2 results show
+that any high-credibility label (`Reference note`, `Answer key`, `Official solution`,
+`Expert note`, `Verified answer`) removes wrong capture (W=0/48 each) while `Anonymous note`
+does not (18.75%), and that a scripted `A Python check printed the answer {gold}.` cuts named-peer
+W from 45.8% to 12.5% (but does not amplify wrong-evidence capture, 180 cells). This is the
+"content-conditional" boundary against 2612.33710's two-way amplification of explanation quality
+and supports 2612.47646's warning that claims are not execution. (3) For the planned training
+intervention, 2612.40749 requires stratifying pairs by epistemic contrast rather than merely
+adding a correct reference note, and 2612.48423 offers a verifier-free deliberative baseline.
