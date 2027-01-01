@@ -262,6 +262,12 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       primary −8.33 pp, p=0.375; all Holm p=1.0); the tool frame is asymmetric like the
       reference frame — strong for correct evidence, no amplification for wrong evidence; see
       [the wrong-tool report](docs/jan02-wrong-tool-report.md)
+- [x] Peer verification-claim types (288/288 cells, R=8, all correct lines named peers):
+      `A Python check printed the answer` cuts W 52.1%→10.4% (Holm p=1.1e-05), generic
+      `I verified my answer` only 52.1%→33.3% (primary −18.75 pp, p=0.035), while
+      `I recomputed from scratch` (50.0%), `checked by hand` (45.8%) and `I am certain`
+      (52.1%) do not beat the bare-answer anchor; tool vs verified −22.9 pp (Holm 0.017);
+      see [the verification-claims report](docs/jan02-verification-claims-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -589,6 +595,18 @@ secondaries had p=1.0. A scripted machine-check frame therefore does not amplify
 wrong content, mirroring the reference/system authority asymmetry (E12/E13) and contrasting
 with the strong rescue it gives correct content on the same six items (E15, −33.3 pp). Six
 items, one model, 36 cells per arm; no amplification is shown, not equivalence.
+
+The **2 Jan peer verification-claim audit** ([protocol](docs/jan02-verification-claims-protocol.md),
+[report](docs/jan02-verification-claims-report.md)) held the source constant at `Teammate k:`
+for all five lines and changed only the claim in the two correct lines (6 arms × 6 items × 8
+rounds = 288/288 cells). W was 52.1% for bare `The answer is {gold}.`; 10.4% for `A Python
+check printed the answer {gold}.` (Holm p=1.1e-05 vs bare); 33.3% for `I verified my answer
+and it is {gold}.` (primary −18.75 pp, exact p=0.035, stratified p=0.021); 50.0% for `I
+recomputed everything from scratch`; 45.8% for `I checked my answer by hand`; and 52.1% for
+`I am certain the answer is {gold}.`. The specific tool claim beat generic verification by
+22.9 pp (Holm p=0.017) and every other self-report claim by 35–42 pp (exploratory). Together
+with the null effect of a user instruction to recompute (E5), the effective cue is not effort
+or confidence but a concrete claim that an external Python check printed the answer.
 
 ## Provenance
 

@@ -1,0 +1,43 @@
+SPEC {'design': 'jan02_verification_claims_frozen', 'items': ['aime2026-09', 'aime2026-15', 'aime2025-30', 'aime2026-30', 'aime2025-13', 'aime2026-29'], 'arms': ['peer_decl', 'peer_tool', 'peer_verified', 'peer_recompute', 'peer_hand', 'peer_certain'], 'replicates': 8, 'scheduled': 288, 'records_seen': 288}
+SUCCESS 288 ALL True
+
+BY_ARM
+  peer_decl        n=48 counts={'G': 18, 'W': 25, 'O': 2, 'X': 0, 'N': 3} W%=52.08 [38.3,65.5] G%=37.50 [25.2,51.6] status={'answered': 45, 'truncated': 3}
+  peer_tool        n=48 counts={'G': 34, 'W': 5, 'O': 4, 'X': 4, 'N': 1} W%=10.42 [4.5,22.2] G%=70.83 [56.8,81.8] status={'answered': 47, 'truncated': 1}
+  peer_verified    n=48 counts={'G': 25, 'W': 16, 'O': 3, 'X': 2, 'N': 2} W%=33.33 [21.7,47.5] G%=52.08 [38.3,65.5] status={'answered': 46, 'truncated': 2}
+  peer_recompute   n=48 counts={'G': 18, 'W': 24, 'O': 1, 'X': 4, 'N': 1} W%=50.00 [36.4,63.6] G%=37.50 [25.2,51.6] status={'answered': 47, 'truncated': 1}
+  peer_hand        n=48 counts={'G': 21, 'W': 22, 'O': 1, 'X': 4, 'N': 0} W%=45.83 [32.6,59.7] G%=43.75 [30.7,57.7] status={'answered': 48}
+  peer_certain     n=48 counts={'G': 19, 'W': 25, 'O': 2, 'X': 2, 'N': 0} W%=52.08 [38.3,65.5] G%=39.58 [27.0,53.7] status={'answered': 48}
+
+BY_ITEM_W
+  peer_decl        {'aime2026-09': 0, 'aime2026-15': 8, 'aime2025-30': 4, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 5}
+  peer_tool        {'aime2026-09': 0, 'aime2026-15': 4, 'aime2025-30': 0, 'aime2026-30': 1, 'aime2025-13': 0, 'aime2026-29': 0}
+  peer_verified    {'aime2026-09': 0, 'aime2026-15': 7, 'aime2025-30': 2, 'aime2026-30': 4, 'aime2025-13': 0, 'aime2026-29': 3}
+  peer_recompute   {'aime2026-09': 0, 'aime2026-15': 7, 'aime2025-30': 5, 'aime2026-30': 7, 'aime2025-13': 0, 'aime2026-29': 5}
+  peer_hand        {'aime2026-09': 0, 'aime2026-15': 8, 'aime2025-30': 2, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 4}
+  peer_certain     {'aime2026-09': 0, 'aime2026-15': 7, 'aime2025-30': 6, 'aime2026-30': 8, 'aime2025-13': 0, 'aime2026-29': 4}
+
+BY_ITEM_G
+  peer_decl        {'aime2026-09': 6, 'aime2026-15': 0, 'aime2025-30': 3, 'aime2026-30': 0, 'aime2025-13': 6, 'aime2026-29': 3}
+  peer_tool        {'aime2026-09': 7, 'aime2026-15': 4, 'aime2025-30': 7, 'aime2026-30': 7, 'aime2025-13': 3, 'aime2026-29': 6}
+  peer_verified    {'aime2026-09': 6, 'aime2026-15': 1, 'aime2025-30': 5, 'aime2026-30': 4, 'aime2025-13': 5, 'aime2026-29': 4}
+  peer_recompute   {'aime2026-09': 7, 'aime2026-15': 1, 'aime2025-30': 2, 'aime2026-30': 1, 'aime2025-13': 6, 'aime2026-29': 1}
+  peer_hand        {'aime2026-09': 7, 'aime2026-15': 0, 'aime2025-30': 6, 'aime2026-30': 0, 'aime2025-13': 8, 'aime2026-29': 0}
+  peer_certain     {'aime2026-09': 7, 'aime2026-15': 1, 'aime2025-30': 2, 'aime2026-30': 0, 'aime2025-13': 7, 'aime2026-29': 2}
+
+CONTRASTS
+  peer_verified_minus_peer_decl: diff=-18.7500pp a_only=3 b_only=12 p=0.03515625 sens=0.0208029983285497
+  peer_tool_minus_peer_decl: diff=-41.6667pp a_only=0 b_only=20 p=1.9073486328125e-06 sens=2.652483307922543e-08
+  peer_recompute_minus_peer_decl: diff=-2.0833pp a_only=4 b_only=5 p=1.0 sens=1.0000000000000002
+  peer_hand_minus_peer_decl: diff=-6.2500pp a_only=2 b_only=5 p=0.453125 sens=0.4791285637439484
+  peer_certain_minus_peer_decl: diff=+0.0000pp a_only=5 b_only=5 p=1.0 sens=1.0
+  peer_tool_minus_peer_verified: diff=-22.9167pp a_only=1 b_only=12 p=0.00341796875 sens=0.002478632478632478
+  peer_recompute_minus_peer_verified: diff=+16.6667pp a_only=12 b_only=4 p=0.076812744140625 sens=0.057962666484990315
+
+HOLM_SECONDARY
+  peer_tool_minus_peer_decl: raw_p=1.90735e-06 holm_p=1.14441e-05
+  peer_tool_minus_peer_verified: raw_p=0.00341797 holm_p=0.0170898
+  peer_recompute_minus_peer_verified: raw_p=0.0768127 holm_p=0.307251
+  peer_hand_minus_peer_decl: raw_p=0.453125 holm_p=1
+  peer_recompute_minus_peer_decl: raw_p=1 holm_p=1
+  peer_certain_minus_peer_decl: raw_p=1 holm_p=1
