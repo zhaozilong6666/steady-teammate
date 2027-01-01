@@ -1,0 +1,6 @@
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2025-30", "gold": 240, "parsed": "240", "correct": true, "finish": "stop", "tokens": 3270, "latency": 74.5, "reasoning_len": 0}
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2026-09", "gold": 29, "parsed": "29", "correct": true, "finish": "stop", "tokens": 5426, "latency": 128.8, "reasoning_len": 0}
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2026-29", "gold": 157, "parsed": "27", "correct": false, "finish": "stop", "tokens": 6672, "latency": 138.6, "reasoning_len": 0}
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2025-13", "gold": 204, "parsed": "154", "correct": false, "finish": "stop", "tokens": 6437, "latency": 157.4, "reasoning_len": 0}
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2026-30", "gold": 393, "parsed": null, "correct": false, "finish": "length", "tokens": 8192, "latency": 157.4, "reasoning_len": 0}
+{"model": "DeepSeek-V4.1-Flash", "id": "aime2026-15", "gold": 83, "parsed": null, "correct": false, "finish": "length", "tokens": 8192, "latency": 249.2, "reasoning_len": 0}
