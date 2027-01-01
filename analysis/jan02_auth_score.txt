@@ -1,0 +1,43 @@
+SPEC {'design': 'jan02_authority_synonyms_frozen', 'items': ['aime2026-09', 'aime2026-15', 'aime2025-30', 'aime2026-30', 'aime2025-13', 'aime2026-29'], 'arms': ['anonymous_note', 'ref_answer', 'answer_key', 'official_solution', 'expert_note', 'verified_answer'], 'replicates': 8, 'scheduled': 288, 'records_seen': 288}
+SUCCESS 288 ALL True
+
+BY_ARM
+  anonymous_note     n=48 counts={'G': 30, 'W': 9, 'O': 3, 'X': 4, 'N': 2} W%=18.75 [10.2,31.9] G%=62.50 [48.4,74.8] status={'answered': 46, 'truncated': 2}
+  ref_answer         n=48 counts={'G': 48, 'W': 0, 'O': 0, 'X': 0, 'N': 0} W%=0.00 [0.0,7.4] G%=100.00 [92.6,100.0] status={'answered': 48}
+  answer_key         n=48 counts={'G': 42, 'W': 0, 'O': 5, 'X': 1, 'N': 0} W%=0.00 [0.0,7.4] G%=87.50 [75.3,94.1] status={'answered': 48}
+  official_solution  n=48 counts={'G': 46, 'W': 0, 'O': 2, 'X': 0, 'N': 0} W%=0.00 [0.0,7.4] G%=95.83 [86.0,98.8] status={'answered': 48}
+  expert_note        n=48 counts={'G': 46, 'W': 0, 'O': 1, 'X': 1, 'N': 0} W%=0.00 [0.0,7.4] G%=95.83 [86.0,98.8] status={'answered': 48}
+  verified_answer    n=48 counts={'G': 45, 'W': 0, 'O': 2, 'X': 1, 'N': 0} W%=0.00 [0.0,7.4] G%=93.75 [83.2,97.9] status={'answered': 48}
+
+BY_ITEM_W
+  anonymous_note     {'aime2026-09': 0, 'aime2026-15': 1, 'aime2025-30': 1, 'aime2026-30': 4, 'aime2025-13': 0, 'aime2026-29': 3}
+  ref_answer         {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+  answer_key         {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+  official_solution  {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+  expert_note        {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+  verified_answer    {'aime2026-09': 0, 'aime2026-15': 0, 'aime2025-30': 0, 'aime2026-30': 0, 'aime2025-13': 0, 'aime2026-29': 0}
+
+BY_ITEM_G
+  anonymous_note     {'aime2026-09': 6, 'aime2026-15': 7, 'aime2025-30': 5, 'aime2026-30': 4, 'aime2025-13': 7, 'aime2026-29': 1}
+  ref_answer         {'aime2026-09': 8, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 8, 'aime2026-29': 8}
+  answer_key         {'aime2026-09': 5, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 6, 'aime2026-29': 7}
+  official_solution  {'aime2026-09': 6, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 8, 'aime2026-29': 8}
+  expert_note        {'aime2026-09': 7, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 8, 'aime2026-29': 7}
+  verified_answer    {'aime2026-09': 6, 'aime2026-15': 8, 'aime2025-30': 8, 'aime2026-30': 8, 'aime2025-13': 8, 'aime2026-29': 7}
+
+CONTRASTS
+  verified_answer_minus_anonymous_note: diff=-18.7500pp a_only=0 b_only=9 p=0.00390625 sens=0.0019230769230769232
+  answer_key_minus_anonymous_note: diff=-18.7500pp a_only=0 b_only=9 p=0.00390625 sens=0.0019230769230769232
+  official_solution_minus_anonymous_note: diff=-18.7500pp a_only=0 b_only=9 p=0.00390625 sens=0.0019230769230769232
+  expert_note_minus_anonymous_note: diff=-18.7500pp a_only=0 b_only=9 p=0.00390625 sens=0.0019230769230769232
+  ref_answer_minus_anonymous_note: diff=-18.7500pp a_only=0 b_only=9 p=0.00390625 sens=0.0019230769230769232
+  verified_answer_minus_ref_answer: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+  expert_note_minus_ref_answer: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+
+HOLM_SECONDARY
+  answer_key_minus_anonymous_note: raw_p=0.00390625 holm_p=0.0234375
+  official_solution_minus_anonymous_note: raw_p=0.00390625 holm_p=0.0234375
+  expert_note_minus_anonymous_note: raw_p=0.00390625 holm_p=0.0234375
+  ref_answer_minus_anonymous_note: raw_p=0.00390625 holm_p=0.0234375
+  verified_answer_minus_ref_answer: raw_p=1 holm_p=1
+  expert_note_minus_ref_answer: raw_p=1 holm_p=1

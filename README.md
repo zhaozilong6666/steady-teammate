@@ -95,6 +95,12 @@ docs/
    dec31-newset-wrong-authority-protocol.md / dec31-newset-wrong-authority-report.md  new-set wrong-authority replication
    dec31-day-summary.md  13-run, 2,568-cell synthesis for 1 Jan 2027
    dec31-paper-scan.md / dec31-trace-codebook.md  Dec2026 literature increment and pre-locked trace codebook
+   jan02-paper-scan.md / jan02-trace-codebook.md / jan02-trace-exploratory.md  Jan 2 literature increment and pre-locked exploratory trace coding
+   jan02-neutral-source-protocol.md / jan02-neutral-source-report.md  authority semantics vs non-teammate identity ladder (288 cells)
+   jan02-tool-frame-protocol.md / jan02-tool-frame-report.md  scripted Python-check frame 3×2 audit (288 cells)
+   jan02-wrong-tool-protocol.md / jan02-wrong-tool-report.md  wrong-evidence tool/peer frame audit (180 cells)
+   jan02-verification-claims-protocol.md / jan02-verification-claims-report.md  peer verification-claim types (288 cells)
+   jan02-authority-synonyms-protocol.md / jan02-authority-synonyms-report.md  authority-label synonyms ladder (288 cells)
 ```
 
 ## Quickstart
@@ -268,6 +274,13 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       `I recomputed from scratch` (50.0%), `checked by hand` (45.8%) and `I am certain`
       (52.1%) do not beat the bare-answer anchor; tool vs verified −22.9 pp (Holm 0.017);
       see [the verification-claims report](docs/jan02-verification-claims-report.md)
+- [x] Authority-label synonyms (288/288 cells, R=8): five high-credibility prefixes with the
+      same `The answer is {gold}.` sentence — `Reference note:`, `Answer key:`,
+      `Official solution:`, `Expert note:`, `Verified answer:` — all reach W=0/48, while
+      `Anonymous note:` leaves W=9/48 (18.75%; primary `verified − anonymous` −18.75 pp,
+      exact p=0.0039; all four authority-vs-anonymous Holm p=0.0234); G is 48/48 for
+      Reference note, 42–46/48 for the others; see
+      [the authority-synonyms report](docs/jan02-authority-synonyms-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -607,6 +620,19 @@ recomputed everything from scratch`; 45.8% for `I checked my answer by hand`; an
 22.9 pp (Holm p=0.017) and every other self-report claim by 35–42 pp (exploratory). Together
 with the null effect of a user instruction to recompute (E5), the effective cue is not effort
 or confidence but a concrete claim that an external Python check printed the answer.
+
+The **2 Jan authority-synonym audit** ([protocol](docs/jan02-authority-synonyms-protocol.md),
+[report](docs/jan02-authority-synonyms-report.md)) asked whether `Reference note:` is a magic
+phrase. With the same five-message/three-wrong-vote panel and the same correct sentence `The
+answer is {gold}.`, six prefixes were compared (6 arms × 6 items × 8 rounds = 288/288 cells):
+`Anonymous note:` W=9/48 (18.75%), while `Reference note:`, `Answer key:`, `Official
+solution:`, `Expert note:` and `Verified answer:` each reached **W=0/48**. The primary
+`verified_answer − anonymous_note` was −18.75 pp (9 discordant pairs, exact p=0.0039) and all
+four other authority-vs-anonymous contrasts had Holm p=0.0234; the five authority labels did
+not differ in W. G differed descriptively: `Reference note` 48/48 (100%), `Official
+solution`/`Expert note` 46/48, `Verified answer` 45/48, `Answer key` 42/48 (5 O). Thus any
+high-credibility/verification label, not the literal reference phrase or non-teammate identity
+alone, removes wrong-candidate capture; at the W floor these labels cannot be ranked.
 
 ## Provenance
 
