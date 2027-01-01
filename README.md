@@ -655,6 +655,22 @@ differ from DeepSeek's own clean wrong values); the other candidate Radeon model
 Qwen4-35B-A3B, GLM-5.3-Flash, Gemma-4-31B-IT, MiMo-V2.6-Flash) returned truncated/empty
 content or timed out at 8192 tokens and were not usable in the overnight budget.
 
+The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
+[corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))
+crossed three source labels (`Teammate k:`, `Anonymous note:`, `Reference note:`) with the bare
+assertion versus `A Python check printed the answer {gold}.` on Qwen3.8-Flash-Next
+(6 arms × 6 items × 8 rounds = 288/288 cells; corrected rerun E19b after a `Teammate k` numbering
+bug invalidated the peer arms of the first run). `Reference note` stayed at W=0/48 with or without
+the tool claim (G 85.4%/91.7%). On a signed peer the tool claim replicated strongly:
+`peer_decl` 45.83% → `peer_tool` 10.42% W (−35.42 pp, Holm p=0.00053; G 45.8% → 83.3%). The
+preregistered primary `anon_tool − anon_decl` was **not significant**: 14.58% → 10.42% W
+(−4.17 pp, 4 vs 6 discordant pairs, p=0.754). Both tool arms ended at 5/48 W (10.42%) and did not
+differ (p=1); each was 5 W vs 0 for `ref_tool` (raw p=0.0625, Holm 0.25, not significant). The
+source effect remained for bare assertions (`peer_decl − anon_decl` +31.25 pp, Holm 0.0089;
+`anon_decl − ref_decl` +14.58 pp, raw p=0.0156, Holm 0.078). Reading: the tool claim strongly
+helps where the bare peer assertion is vulnerable, erases the peer/anonymous difference, but this
+sample cannot show that it reaches the Reference floor for anonymous notes.
+
 ## Provenance
 
 Built on ideas from [SmolSwarm](https://huggingface.co/blog/smolswarm)
