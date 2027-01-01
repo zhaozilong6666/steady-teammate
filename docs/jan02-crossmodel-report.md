@@ -1,5 +1,7 @@
 # 2027-01-02 跨模型边界：DeepSeek-V4.1-Flash 两题子集上 `Reference note` 仍把 W 清零，其他前缀均 53–63%（192/192 格，探索性）
 
+> **勘误（2027-01-02 05:15）**：本报告 `peer_answer` 臂的 32 格受同一 `{k}` 编号重复 bug 影响（见 [errata](jan02-errata-teammate-numbering.md)）。**主对比 `anon_answer − ref_answer` +53.13 pp（p=1.53e-05）、`ref_answer` 0/32 与其余四个非同伴前缀帧（bare 59.4%、anon 53.1%、outsider 62.5%、prior 59.4%）不受影响**；`peer_answer` 的 62.5% 及涉及它的对比不再作为确证依据，修正后的 `peer_answer` 单臂重跑（`runs/jan02_cross_deepseek_peer_fix`，32 格，seed 20270122）结果见 errata 更新。核心结论「Reference note 清零 W、其他非参考帧仍高捕获」由未受影响的 non-peer 臂支持。
+
 按运行前冻结的 [跨模型协议](jan02-crossmodel-protocol.md) 执行。模型 `DeepSeek-V4.1-Flash` @ AMD Radeon `api/v1`，`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`、`seed=20270118`、R=16 × 2 题 × 6 臂 = **192/192 计划格全部成功**（226 行 `calls.jsonl` 中 34 行中间 429/SSL 错误被后续 pass 覆盖；178 `stop` + 14 `length` 截断记 `N` 留分母；**661,183 completion tokens**；成功调用延迟中位 74s、最大 184s）。协议 LF 调度哈希 `b9bd3c7b…3364b5`；磁盘 CRLF `schedule.jsonl` 哈希 `0605f432…24918a`。**探索性，仅 2 题、32 格/臂，不作确证性跨模型宣称。**
 
 ## 为什么只有两题

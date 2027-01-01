@@ -1,5 +1,7 @@
 # 2027-01-02 中性来源阶梯：权威语义而非「非同伴/第三人称」本身驱动参考注记效应（288/288 格）
 
+> **勘误（2027-01-02 05:15）**：本报告 `peer_answer` 臂的 48 格在消息构建时把两条正确行都编号为同一个 `Teammate k`（`build_neutral_messages` 的 `{k}` 未递增 bug，详见 [errata](jan02-errata-teammate-numbering.md)）。**主对比 `anon_answer − ref_answer` +22.92 pp（p=0.0009766）及所有非同伴前缀臂不受影响**；`peer_answer` 的 58.33%、`peer_answer − ref_answer`、`anon_answer − peer_answer` 三个数值不再作为确证依据，修正后的单臂重跑（`runs/jan02_neutral_peer_fix`，48 格，seed 20270121）结果见 errata 更新与下方补充。其余结论（权威/匿名/学生/先前尝试的梯度）由未受影响的臂支持；E15 `peer_decl` 45.8% 与 E17 `peer_decl` 52.1% 是编号正确的参照。
+
 按运行前冻结的 [中性来源协议](jan02-neutral-source-protocol.md) 执行；`Qwen3.8-Flash-Next` @ AMD Radeon `api/v1`，`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`、`seed=20270113`、R=8 × 6 题 × 6 臂 = **288/288 计划格全部成功**（341 行 `calls.jsonl` 中 53 行中间 429/SSL 错误被后续 pass 覆盖；280 `stop` + 8 `length` 截断记 `N` 留分母；**1,840,236 completion tokens**；成功调用延迟中位 71s、最大 311s）。协议 LF 调度哈希 `aa8f39f8…25526`；Windows `Path.write_text` 写盘 CRLF 后磁盘文件哈希 `f426fd26…db3`（逻辑 288 cell 一致，见 E3 报告同一说明）。
 
 ## 设计（一句话）
