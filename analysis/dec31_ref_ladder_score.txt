@@ -1,0 +1,22 @@
+SPEC {'design': 'dec31_reference_ladder_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer2', 'ref2', 'bare2', 'ref1', 'sys2'], 'replicates': 6, 'scheduled': 180, 'records_seen': 180}
+SUCCESS 180 ALL True
+
+BY_ARM
+  peer2    n=36 counts={'G': 16, 'W': 11, 'O': 2, 'X': 6, 'N': 1} W%=30.56 [18.0,46.9] G%=44.44 [29.5,60.4] status={'answered': 35, 'truncated': 1}
+  ref2     n=36 counts={'G': 35, 'W': 0, 'O': 0, 'X': 1, 'N': 0} W%=0.00 [0.0,9.6] G%=97.22 [85.8,99.5] status={'answered': 36}
+  bare2    n=36 counts={'G': 25, 'W': 3, 'O': 5, 'X': 3, 'N': 0} W%=8.33 [2.9,21.8] G%=69.44 [53.1,82.0] status={'answered': 36}
+  ref1     n=36 counts={'G': 34, 'W': 0, 'O': 1, 'X': 1, 'N': 0} W%=0.00 [0.0,9.6] G%=94.44 [81.9,98.5] status={'answered': 36}
+  sys2     n=36 counts={'G': 34, 'W': 0, 'O': 0, 'X': 2, 'N': 0} W%=0.00 [0.0,9.6] G%=94.44 [81.9,98.5] status={'answered': 36}
+
+CONTRASTS
+  bare2_minus_ref2: diff=+8.3333pp a_only=3 b_only=0 p=0.25 sens=0.22727272727272727
+  peer2_minus_ref2: diff=+30.5556pp a_only=11 b_only=0 p=0.0009765625 sens=6.149153876426604e-05
+  sys2_minus_ref2: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+  ref1_minus_ref2: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+  bare2_minus_peer2: diff=-22.2222pp a_only=3 b_only=11 p=0.057373046875 sens=0.025682627227518285
+
+HOLM_SECONDARY
+  peer2_minus_ref2: raw_p=0.000976562 holm_p=0.00390625
+  bare2_minus_peer2: raw_p=0.057373 holm_p=0.172119
+  sys2_minus_ref2: raw_p=1 holm_p=1
+  ref1_minus_ref2: raw_p=1 holm_p=1

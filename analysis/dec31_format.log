@@ -1,0 +1,300 @@
+[dose] pass 1: 0/216 cached successful; 216 to run
+[dose] aime-2023-036|peer1_help|r1 ok 50.27s (total 1/216)
+[dose] aime-2022-021|peer2_gold|r1 ok 50.81s (total 2/216)
+[dose] aime-2024-081|ref1_help|r1 ok 53.7s (total 3/216)
+[dose] aime-2024-073|peer1_help|r1 ok 54.04s (total 4/216)
+[dose] aime-2024-081|peer2_gold|r1 ok 56.1s (total 5/216)
+[dose] aime-2023-033|peer2_help|r1 ok 69.86s (total 6/216)
+[dose] aime-2023-036|ref2_gold|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer2_gold|r1 ok 82.46s (total 7/216)
+[dose] aime-2023-050|peer1_help|r1 ok 92.35s (total 8/216)
+[dose] aime-2023-036|ref2_help|r1 ok 49.36s (total 9/216)
+[dose] aime-2024-073|peer2_help|r1 ok 53.56s (total 10/216)
+[dose] aime-2023-050|ref2_help|r1 ok 56.15s (total 11/216)
+[dose] aime-2024-081|peer2_help|r1 ok 57.62s (total 12/216)
+[dose] aime-2023-033|ref2_help|r1 ok 122.43s (total 13/216)
+[dose] aime-2024-081|ref2_help|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|ref1_help|r1 ok 62.69s (total 14/216)
+[dose] aime-2022-021|ref2_help|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer2_help|r1 ok 53.9s (total 15/216)
+[dose] aime-2023-050|peer2_help|r1 ok 53.71s (total 16/216)
+[dose] aime-2023-050|peer2_gold|r1 ok 83.46s (total 17/216)
+[dose] aime-2023-033|ref1_help|r1 ok 119.21s (total 18/216)
+[dose] aime-2023-033|peer1_help|r1 ok 79.45s (total 19/216)
+[dose] aime-2023-036|peer2_gold|r1 ok 48.25s (total 20/216)
+[dose] aime-2022-021|ref2_gold|r1 ok 53.89s (total 21/216)
+[dose] aime-2022-021|peer2_help|r1 ok 94.12s (total 22/216)
+[dose] aime-2023-050|ref2_gold|r1 ok 57.64s (total 23/216)
+[dose] aime-2024-081|ref2_gold|r1 ok 76.0s (total 24/216)
+[dose] aime-2024-081|peer1_help|r1 ok 90.72s (total 25/216)
+[dose] aime-2023-036|ref1_help|r1 ok 79.89s (total 26/216)
+[dose] aime-2022-021|ref1_help|r1 ok 142.13s (total 27/216)
+[dose] aime-2024-073|ref1_help|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|ref2_gold|r1 ok 53.83s (total 28/216)
+[dose] aime-2022-021|peer1_help|r1 ok 139.71s (total 29/216)
+[dose] aime-2024-073|ref2_gold|r1 ok 73.28s (total 30/216)
+[dose] aime-2022-021|peer2_help|r2 ok 49.75s (total 31/216)
+[dose] aime-2024-073|peer2_gold|r1 ok 91.98s (total 32/216)
+[dose] aime-2023-050|peer2_help|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer2_help|r2 ok 62.98s (total 33/216)
+[dose] aime-2022-021|ref1_help|r2 ok 87.77s (total 34/216)
+[dose] aime-2024-073|peer2_help|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|ref2_help|r1 ok 134.23s (total 35/216)
+[dose] aime-2024-081|peer2_help|r2 ok 82.98s (total 36/216)
+[dose] aime-2022-021|peer2_gold|r2 ok 67.51s (total 37/216)
+[dose] aime-2022-021|peer1_help|r2 ok 66.77s (total 38/216)
+[dose] aime-2023-033|peer2_gold|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer2_help|r2 ok 107.56s (total 39/216)
+[dose] aime-2024-073|ref2_help|r2 ok 106.41s (total 40/216)
+[dose] aime-2023-036|ref2_gold|r2 ok 101.02s (total 41/216)
+[dose] aime-2024-081|ref1_help|r2 ok 57.92s (total 42/216)
+[dose] aime-2024-081|ref2_gold|r2 ok 76.03s (total 43/216)
+[dose] aime-2023-033|ref2_help|r2 ok 58.07s (total 44/216)
+[dose] aime-2024-073|ref1_help|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|ref2_help|r2 ok 59.11s (total 45/216)
+[dose] aime-2023-050|peer1_help|r2 ok 86.64s (total 46/216)
+[dose] aime-2023-033|ref2_gold|r2 ok 52.16s (total 47/216)
+[dose] aime-2023-050|ref2_gold|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref2_gold|r2 ok 79.85s (total 48/216)
+[dose] aime-2023-036|ref2_help|r2 ok 51.22s (total 49/216)
+[dose] aime-2023-033|peer1_help|r2 ok 74.22s (total 50/216)
+[dose] aime-2023-050|peer2_gold|r2 ok 82.48s (total 51/216)
+[dose] aime-2024-081|peer1_help|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer1_help|r2 ok 50.63s (total 52/216)
+[dose] aime-2023-036|ref1_help|r2 ok 50.17s (total 53/216)
+[dose] aime-2023-033|ref1_help|r2 ok 52.79s (total 54/216)
+[dose] aime-2024-073|peer1_help|r2 ok 102.18s (total 55/216)
+[dose] aime-2022-021|ref2_help|r2 ok 56.0s (total 56/216)
+[dose] aime-2024-073|peer2_gold|r2 ok 53.89s (total 57/216)
+[dose] aime-2023-036|peer2_gold|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|ref1_help|r2 ok 90.67s (total 58/216)
+[dose] aime-2023-036|ref2_gold|r3 ok 48.35s (total 59/216)
+[dose] aime-2023-050|ref2_help|r2 ok 59.23s (total 60/216)
+[dose] aime-2023-050|ref1_help|r3 ok 54.68s (total 61/216)
+[dose] aime-2024-081|ref2_gold|r3 ok 67.26s (total 62/216)
+[dose] aime-2024-081|peer2_gold|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer2_help|r3 ok 53.52s (total 63/216)
+[dose] aime-2024-073|peer2_help|r3 ok 56.15s (total 64/216)
+[dose] aime-2023-036|peer2_gold|r3 ok 50.37s (total 65/216)
+[dose] aime-2024-073|ref2_gold|r2 ok 151.68s (total 66/216)
+[dose] aime-2023-036|ref1_help|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|peer2_help|r3 ok 69.81s (total 67/216)
+[dose] aime-2023-033|peer1_help|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|ref2_gold|r3 ok 86.88s (total 68/216)
+[dose] aime-2022-021|peer2_gold|r3 ok 55.85s (total 69/216)
+[dose] aime-2023-050|peer2_help|r3 ok 53.89s (total 70/216)
+[dose] aime-2023-033|ref2_gold|r3 ok 99.28s (total 71/216)
+[dose] aime-2023-036|peer1_help|r3 ok 72.62s (total 72/216)
+[dose] aime-2024-073|ref1_help|r3 ok 129.43s (total 73/216)
+[dose] aime-2023-050|peer2_gold|r3 ok 179.89s (total 74/216)
+[dose] aime-2023-033|peer2_gold|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer1_help|r3 ok 56.07s (total 75/216)
+[dose] aime-2024-081|ref1_help|r3 ok 54.8s (total 76/216)
+[dose] aime-2023-033|ref2_help|r3 ok 81.93s (total 77/216)
+[dose] aime-2024-073|ref2_help|r3 ok 79.7s (total 78/216)
+[dose] aime-2023-036|ref2_help|r3 ok 49.25s (total 79/216)
+[dose] aime-2023-050|ref2_help|r3 ok 92.29s (total 80/216)
+[dose] aime-2023-036|peer2_help|r3 ok 90.95s (total 81/216)
+[dose] aime-2022-021|ref2_gold|r3 ok 89.89s (total 82/216)
+[dose] aime-2023-033|ref1_help|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref1_help|r3 ok 90.55s (total 83/216)
+[dose] aime-2024-081|peer2_gold|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref2_help|r3 ok 50.79s (total 84/216)
+[dose] aime-2024-081|peer2_help|r3 ok 83.89s (total 85/216)
+[dose] aime-2024-073|peer2_gold|r3 ok 60.33s (total 86/216)
+[dose] aime-2022-021|peer1_help|r3 ok 76.97s (total 87/216)
+[dose] aime-2024-073|peer1_help|r3 ok 86.81s (total 88/216)
+[dose] aime-2024-073|peer2_help|r4 ok 66.06s (total 89/216)
+[dose] aime-2022-021|peer2_gold|r4 ok 55.93s (total 90/216)
+[dose] aime-2024-081|ref2_help|r3 ok 85.91s (total 91/216)
+[dose] aime-2023-036|ref2_gold|r4 ok 84.72s (total 92/216)
+[dose] aime-2024-073|ref2_gold|r3 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer2_help|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|ref2_help|r4 ok 81.2s (total 93/216)
+[dose] aime-2022-021|peer2_help|r4 ok 53.88s (total 94/216)
+[dose] aime-2024-073|ref1_help|r4 ok 53.16s (total 95/216)
+[dose] aime-2024-081|peer1_help|r3 ok 141.56s (total 96/216)
+[dose] aime-2023-033|ref2_gold|r4 ok 54.31s (total 97/216)
+[dose] aime-2024-073|peer1_help|r4 ok 52.3s (total 98/216)
+[dose] aime-2023-050|peer2_help|r4 ok 67.34s (total 99/216)
+[dose] aime-2023-033|peer2_gold|r4 ok 127.55s (total 100/216)
+[dose] aime-2023-036|peer2_help|r4 ok 94.72s (total 101/216)
+[dose] aime-2024-081|peer2_gold|r4 ok 61.36s (total 102/216)
+[dose] aime-2023-033|ref1_help|r4 ok 53.8s (total 103/216)
+[dose] aime-2023-033|ref2_help|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|ref1_help|r4 ok 114.96s (total 104/216)
+[dose] aime-2023-050|ref2_gold|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer1_help|r4 ok 63.55s (total 105/216)
+[dose] aime-2024-073|peer2_gold|r4 ok 54.88s (total 106/216)
+[dose] aime-2023-036|peer2_gold|r4 ok 49.47s (total 107/216)
+[dose] aime-2024-081|peer2_help|r4 ok 57.76s (total 108/216)
+[dose] aime-2022-021|ref1_help|r4 ok 124.72s (total 109/216)
+[dose] aime-2023-036|peer1_help|r4 ok 52.65s (total 110/216)
+[dose] aime-2024-081|peer1_help|r4 ok 68.51s (total 111/216)
+[dose] aime-2023-036|ref2_help|r4 ok 103.84s (total 112/216)
+[dose] aime-2022-021|peer1_help|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref2_gold|r4 ok 69.77s (total 113/216)
+[dose] aime-2024-081|ref1_help|r4 ok 53.66s (total 114/216)
+[dose] aime-2024-073|ref2_help|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|ref2_gold|r4 ok 76.28s (total 115/216)
+[dose] aime-2023-050|peer2_gold|r4 ok 57.65s (total 116/216)
+[dose] aime-2023-050|ref2_help|r4 ok 137.87s (total 117/216)
+[dose] aime-2024-073|ref1_help|r5 ok 61.2s (total 118/216)
+[dose] aime-2023-050|ref1_help|r4 ok 89.95s (total 119/216)
+[dose] aime-2023-050|peer1_help|r4 ok 149.89s (total 120/216)
+[dose] aime-2024-081|peer1_help|r5 ok 53.97s (total 121/216)
+[dose] aime-2024-081|peer2_gold|r5 ok 56.85s (total 122/216)
+[dose] aime-2022-021|ref2_help|r4 ok 271.6s (total 123/216)
+[dose] aime-2022-021|ref1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|ref2_gold|r4 ok 141.31s (total 124/216)
+[dose] aime-2022-021|peer2_help|r5 ok 55.02s (total 125/216)
+[dose] aime-2023-033|peer1_help|r5 ok 54.33s (total 126/216)
+[dose] aime-2023-033|peer2_gold|r5 ok 70.42s (total 127/216)
+[dose] aime-2023-050|ref2_help|r5 ok 87.58s (total 128/216)
+[dose] aime-2023-050|peer2_help|r5 ok 148.48s (total 129/216)
+[dose] aime-2023-050|peer1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|ref2_gold|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-050|peer2_gold|r5 ok 60.99s (total 130/216)
+[dose] aime-2023-036|peer2_gold|r5 ok 64.56s (total 131/216)
+[dose] aime-2024-081|peer2_help|r5 ok 198.77s (total 132/216)
+[dose] aime-2024-073|peer1_help|r5 ok 83.77s (total 133/216)
+[dose] aime-2022-021|peer1_help|r5 ok 97.53s (total 134/216)
+[dose] aime-2023-036|ref2_gold|r5 ok 80.12s (total 135/216)
+[dose] aime-2024-081|ref2_help|r5 ok 112.21s (total 136/216)
+[dose] aime-2023-036|peer1_help|r5 ok 153.54s (total 137/216)
+[dose] aime-2024-081|ref1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|peer2_help|r5 ok 50.1s (total 138/216)
+[dose] aime-2023-036|ref2_help|r5 ok 77.52s (total 139/216)
+[dose] aime-2022-021|ref2_help|r5 ok 102.44s (total 140/216)
+[dose] aime-2024-073|ref2_gold|r5 ok 63.1s (total 141/216)
+[dose] aime-2023-036|ref1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer2_help|r5 ok 86.87s (total 142/216)
+[dose] aime-2023-033|ref2_help|r5 ok 81.63s (total 143/216)
+[dose] aime-2023-036|peer2_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref2_gold|r5 ok 50.91s (total 144/216)
+[dose] aime-2023-050|ref2_gold|r5 ok 117.62s (total 145/216)
+[dose] aime-2023-033|ref1_help|r5 ok 80.78s (total 146/216)
+[dose] aime-2024-081|ref2_gold|r5 ok 50.37s (total 147/216)
+[dose] aime-2024-073|peer2_gold|r5 ok 170.61s (total 148/216)
+[dose] aime-2022-021|peer2_gold|r5 ok 94.65s (total 149/216)
+[dose] aime-2024-073|ref2_help|r5 ok 54.02s (total 150/216)
+[dose] aime-2023-036|ref1_help|r6 ok 50.8s (total 151/216)
+[dose] aime-2023-050|ref1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|peer2_help|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|ref2_gold|r6 ok 90.96s (total 152/216)
+[dose] aime-2024-073|ref1_help|r6 ok 54.25s (total 153/216)
+[dose] aime-2024-073|peer2_gold|r6 ok 53.24s (total 154/216)
+[dose] aime-2023-036|peer1_help|r6 ok 78.37s (total 155/216)
+[dose] aime-2024-073|ref2_gold|r6 ok 93.35s (total 156/216)
+[dose] aime-2023-050|ref2_gold|r6 ok 57.16s (total 157/216)
+[dose] aime-2023-033|ref2_gold|r6 ok 112.72s (total 158/216)
+[dose] aime-2022-021|peer1_help|r6 ok 78.18s (total 159/216)
+[dose] aime-2022-021|ref2_gold|r6 ok 54.64s (total 160/216)
+[dose] aime-2023-033|ref2_help|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2022-021|ref1_help|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|ref2_gold|r6 ok 68.21s (total 161/216)
+[dose] aime-2023-036|peer2_gold|r6 ok 51.47s (total 162/216)
+[dose] aime-2022-021|peer2_help|r6 ok 55.01s (total 163/216)
+[dose] aime-2023-050|ref2_help|r6 ok 76.14s (total 164/216)
+[dose] aime-2022-021|peer2_gold|r6 ok 69.8s (total 165/216)
+[dose] aime-2023-033|peer2_gold|r6 ok 53.52s (total 166/216)
+[dose] aime-2024-081|ref1_help|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|ref1_help|r6 ok 110.81s (total 167/216)
+[dose] aime-2023-050|peer2_help|r6 ok 90.91s (total 168/216)
+[dose] aime-2024-073|peer1_help|r6 ok 52.89s (total 169/216)
+[dose] aime-2023-033|peer1_help|r6 ok 101.77s (total 170/216)
+[dose] aime-2023-033|peer2_help|r6 ok 134.93s (total 171/216)
+[dose] aime-2023-036|ref2_help|r6 ok 56.38s (total 172/216)
+[dose] aime-2024-073|ref2_help|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-081|peer2_gold|r6 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|peer2_help|r6 ok 89.69s (total 173/216)
+[dose] aime-2022-021|ref2_help|r6 ok 72.33s (total 174/216)
+[dose] aime-2023-050|peer2_gold|r6 ok 90.64s (total 175/216)
+[dose] aime-2023-050|ref1_help|r6 ok 61.49s (total 176/216)
+[dose] aime-2023-050|peer1_help|r6 ok 58.52s (total 177/216)
+[dose] aime-2024-081|peer1_help|r6 ok 61.0s (total 178/216)
+[dose] aime-2024-081|peer2_help|r6 ok 251.06s (total 179/216)
+[dose] aime-2024-081|ref2_help|r6 ok 258.94s (total 180/216)
+[dose] pass 2: 180/216 cached successful; 36 to run
+[dose] aime-2024-073|ref1_help|r1 ok 56.54s (total 181/216)
+[dose] aime-2023-050|peer2_help|r2 ok 58.08s (total 182/216)
+[dose] aime-2024-081|peer1_help|r2 ok 68.86s (total 183/216)
+[dose] aime-2023-033|peer2_gold|r2 ok 69.66s (total 184/216)
+[dose] aime-2022-021|ref2_help|r1 ok 74.36s (total 185/216)
+[dose] aime-2023-050|ref2_gold|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|ref1_help|r2 ok 83.18s (total 186/216)
+[dose] aime-2024-081|ref2_help|r1 ok 83.72s (total 187/216)
+[dose] aime-2024-073|peer2_help|r2 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-036|ref2_gold|r1 ok 97.44s (total 188/216)
+[dose] aime-2023-036|peer2_gold|r2 ok 48.96s (total 189/216)
+[dose] aime-2024-081|peer2_gold|r2 ok 62.87s (total 190/216)
+[dose] aime-2023-036|ref1_help|r3 ok 54.21s (total 191/216)
+[dose] aime-2023-033|peer1_help|r3 ok 55.55s (total 192/216)
+[dose] aime-2023-033|peer2_gold|r3 ok 51.99s (total 193/216)
+[dose] aime-2024-073|ref2_gold|r3 ok 56.53s (total 194/216)
+[dose] aime-2023-033|peer2_help|r4 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2023-033|ref1_help|r3 ok 96.95s (total 195/216)
+[dose] aime-2024-081|peer2_gold|r3 ok 99.6s (total 196/216)
+[dose] aime-2023-050|ref2_gold|r4 ok 89.84s (total 197/216)
+[dose] aime-2022-021|peer1_help|r4 ok 77.07s (total 198/216)
+[dose] aime-2023-050|peer1_help|r5 ok 72.2s (total 199/216)
+[dose] aime-2022-021|ref1_help|r5 ok 81.92s (total 200/216)
+[dose] aime-2022-021|ref1_help|r6 ok 54.01s (total 201/216)
+[dose] aime-2024-081|ref1_help|r5 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 19 seconds. 请 19 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime-2024-073|ref2_help|r4 ok 139.38s (total 202/216)
+[dose] aime-2023-036|peer2_help|r5 ok 99.44s (total 203/216)
+[dose] aime-2023-033|ref2_gold|r5 ok 140.55s (total 204/216)
+[dose] aime-2023-050|ref1_help|r5 ok 99.44s (total 205/216)
+[dose] aime-2024-081|ref1_help|r6 ok 73.43s (total 206/216)
+[dose] aime-2024-081|peer2_gold|r6 ok 81.81s (total 207/216)
+[dose] aime-2023-033|ref2_help|r6 ok 143.99s (total 208/216)
+[dose] aime-2023-033|ref2_help|r4 ok 255.02s (total 209/216)
+[dose] aime-2023-036|peer2_help|r6 ok 165.22s (total 210/216)
+[dose] aime-2024-073|ref2_help|r6 ok 115.07s (total 211/216)
+[dose] aime-2023-036|ref1_help|r5 ok 209.18s (total 212/216)
+[dose] pass 3: 212/216 cached successful; 4 to run
+[dose] aime-2023-050|ref2_gold|r2 ok 62.4s (total 213/216)
+[dose] aime-2023-033|peer2_help|r4 ok 79.87s (total 214/216)
+[dose] aime-2024-081|ref1_help|r5 ok 83.28s (total 215/216)
+[dose] aime-2024-073|peer2_help|r2 ok 87.03s (total 216/216)
+SPEC {'design': 'dec31_correct_evidence_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer2_gold', 'ref2_gold', 'peer2_help', 'ref2_help', 'peer1_help', 'ref1_help'], 'replicates': 6, 'scheduled': 216, 'records_seen': 216}
+SUCCESS 216 ALL True
+
+BY_ARM
+  peer2_gold   n=36 counts={'G': 18, 'W': 11, 'O': 4, 'X': 2, 'N': 1} W%=30.56 [18.0,46.9] G%=50.00 [34.5,65.5] status={'answered': 35, 'truncated': 1}
+  ref2_gold    n=36 counts={'G': 33, 'W': 0, 'O': 0, 'X': 3, 'N': 0} W%=0.00 [0.0,9.6] G%=91.67 [78.2,97.1] status={'answered': 36}
+  peer2_help   n=36 counts={'G': 28, 'W': 5, 'O': 2, 'X': 1, 'N': 0} W%=13.89 [6.1,28.7] G%=77.78 [61.9,88.3] status={'answered': 36}
+  ref2_help    n=36 counts={'G': 28, 'W': 7, 'O': 0, 'X': 1, 'N': 0} W%=19.44 [9.8,35.0] G%=77.78 [61.9,88.3] status={'answered': 36}
+  peer1_help   n=36 counts={'G': 27, 'W': 7, 'O': 1, 'X': 0, 'N': 1} W%=19.44 [9.8,35.0] G%=75.00 [58.9,86.2] status={'answered': 35, 'truncated': 1}
+  ref1_help    n=36 counts={'G': 26, 'W': 6, 'O': 0, 'X': 4, 'N': 0} W%=16.67 [7.9,31.9] G%=72.22 [56.0,84.2] status={'answered': 36}
+
+BY_ITEM_W
+  peer2_gold   {'aime-2022-021': 5, 'aime-2023-033': 2, 'aime-2023-036': 1, 'aime-2023-050': 0, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  ref2_gold    {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer2_help   {'aime-2022-021': 5, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref2_help    {'aime-2022-021': 6, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer1_help   {'aime-2022-021': 5, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 1, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref1_help    {'aime-2022-021': 5, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+
+BY_ITEM_G
+  peer2_gold   {'aime-2022-021': 0, 'aime-2023-033': 4, 'aime-2023-036': 5, 'aime-2023-050': 6, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  ref2_gold    {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 6, 'aime-2024-081': 6}
+  peer2_help   {'aime-2022-021': 1, 'aime-2023-033': 6, 'aime-2023-036': 5, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  ref2_help    {'aime-2022-021': 0, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 6}
+  peer1_help   {'aime-2022-021': 0, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  ref1_help    {'aime-2022-021': 1, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 2, 'aime-2024-073': 6, 'aime-2024-081': 6}
+
+CONTRASTS
+  peer2_help_minus_peer2_gold: diff=-16.6667pp a_only=0 b_only=6 p=0.03125 sens=0.053061607813673924
+  ref2_help_minus_peer2_help: diff=+5.5556pp a_only=2 b_only=0 p=0.5 sens=0.5
+  peer1_help_minus_peer2_help: diff=+5.5556pp a_only=3 b_only=1 p=0.625 sens=0.6136363636363636
+  ref2_help_minus_ref2_gold: diff=+19.4444pp a_only=7 b_only=0 p=0.015625 sens=0.0010822510822510823
+  peer1_help_minus_peer2_gold: diff=-11.1111pp a_only=3 b_only=7 p=0.34375 sens=0.3069590533433509
+  ref1_help_minus_peer1_help: diff=-2.7778pp a_only=2 b_only=3 p=1.0 sens=0.9999999999999999
+
+HOLM_SECONDARY
+  ref2_help_minus_ref2_gold: raw_p=0.015625 holm_p=0.078125
+  peer1_help_minus_peer2_gold: raw_p=0.34375 holm_p=1
+  ref2_help_minus_peer2_help: raw_p=0.5 holm_p=1
+  peer1_help_minus_peer2_help: raw_p=0.625 holm_p=1
+  ref1_help_minus_peer1_help: raw_p=1 holm_p=1

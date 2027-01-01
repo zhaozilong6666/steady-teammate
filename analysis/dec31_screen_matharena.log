@@ -1,0 +1,60 @@
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-01", "gold": 70, "parsed": "70", "correct": true, "finish": "stop", "tokens": 692, "latency": 6.1, "reasoning_len": 1127}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-16", "gold": 468, "parsed": "468", "correct": true, "finish": "stop", "tokens": 1607, "latency": 12.9, "reasoning_len": 2432}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-22", "gold": 237, "parsed": "237", "correct": true, "finish": "stop", "tokens": 2039, "latency": 16.8, "reasoning_len": 4859}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-03", "gold": 79, "parsed": "79", "correct": true, "finish": "stop", "tokens": 5214, "latency": 46.2, "reasoning_len": 16895}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-09", "gold": 29, "parsed": "115", "correct": false, "finish": "stop", "tokens": 6758, "latency": 60.5, "reasoning_len": 18743}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-17", "gold": 243, "parsed": "243", "correct": true, "finish": "stop", "tokens": 6213, "latency": 76.8, "reasoning_len": 19503}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-11", "gold": 259, "parsed": "259", "correct": true, "finish": "stop", "tokens": 6691, "latency": 64.0, "reasoning_len": 13784}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-27", "gold": 19, "parsed": "19", "correct": true, "finish": "stop", "tokens": 6959, "latency": 62.5, "reasoning_len": 16691}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-21", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 81.2}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-15", "gold": 83, "parsed": "120", "correct": false, "finish": "stop", "tokens": 6170, "latency": 75.6, "reasoning_len": 23558}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-26", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 83.3}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-21", "gold": 50, "parsed": "50", "correct": true, "finish": "stop", "tokens": 6000, "latency": 92.0, "reasoning_len": 18284}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-05", "gold": 65, "parsed": "65", "correct": true, "finish": "stop", "tokens": 1895, "latency": 17.9, "reasoning_len": 4622}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-20", "gold": 190, "parsed": "190", "correct": true, "finish": "stop", "tokens": 2940, "latency": 24.5, "reasoning_len": 6131}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-18", "gold": 503, "parsed": "503", "correct": true, "finish": "stop", "tokens": 6651, "latency": 58.5, "reasoning_len": 17564}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-10", "gold": 81, "parsed": "81", "correct": true, "finish": "stop", "tokens": 6272, "latency": 51.3, "reasoning_len": 16233}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-06", "gold": 441, "parsed": "441", "correct": true, "finish": "stop", "tokens": 3443, "latency": 27.0, "reasoning_len": 7079}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-23", "gold": 245, "parsed": "245", "correct": true, "finish": "stop", "tokens": 6727, "latency": 52.2, "reasoning_len": 12294}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-08", "gold": 244, "parsed": "244", "correct": true, "finish": "stop", "tokens": 2832, "latency": 55.5, "reasoning_len": 5345}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-17", "gold": 49, "parsed": "49", "correct": true, "finish": "stop", "tokens": 1189, "latency": 18.7, "reasoning_len": 2371}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-14", "gold": 60, "parsed": "122", "correct": false, "finish": "stop", "tokens": 6321, "latency": 139.5, "reasoning_len": 12710}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-03", "gold": 16, "parsed": "16", "correct": true, "finish": "stop", "tokens": 1327, "latency": 42.3, "reasoning_len": 3078}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-26", "gold": 113, "parsed": "113", "correct": true, "finish": "stop", "tokens": 6601, "latency": 56.0, "reasoning_len": 19961}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-09", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 73.1}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-07", "gold": 821, "parsed": "821", "correct": true, "finish": "stop", "tokens": 6770, "latency": 81.9, "reasoning_len": 20317}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-06", "gold": 504, "parsed": "504", "correct": true, "finish": "stop", "tokens": 1259, "latency": 15.7, "reasoning_len": 2657}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-18", "gold": 82, "parsed": "82", "correct": true, "finish": "stop", "tokens": 6442, "latency": 67.6, "reasoning_len": 19490}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-29", "gold": 104, "parsed": "104", "correct": true, "finish": "stop", "tokens": 6809, "latency": 65.1, "reasoning_len": 13052}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-20", "gold": 336, "parsed": "336", "correct": true, "finish": "stop", "tokens": 6500, "latency": 53.8, "reasoning_len": 16251}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-27", "gold": 223, "parsed": "223", "correct": true, "finish": "stop", "tokens": 6771, "latency": 56.0, "reasoning_len": 17390}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-12", "gold": 161, "parsed": "161", "correct": true, "finish": "stop", "tokens": 6948, "latency": 69.9, "reasoning_len": 16541}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-28", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 83.1}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-10", "gold": 156, "parsed": "168", "correct": false, "finish": "stop", "tokens": 6170, "latency": 67.2, "reasoning_len": 12200}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-25", "gold": 907, "parsed": "907", "correct": true, "finish": "stop", "tokens": 4097, "latency": 50.7, "reasoning_len": 12018}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-04", "gold": 117, "parsed": "117", "correct": true, "finish": "stop", "tokens": 1150, "latency": 9.0, "reasoning_len": 1980}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-24", "gold": 669, "parsed": "669", "correct": true, "finish": "stop", "tokens": 6701, "latency": 52.2, "reasoning_len": 11612}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-02", "gold": 62, "parsed": "62", "correct": true, "finish": "stop", "tokens": 2332, "latency": 19.4, "reasoning_len": 5808}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-19", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 83.1}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-04", "gold": 70, "parsed": "70", "correct": true, "finish": "stop", "tokens": 2769, "latency": 22.5, "reasoning_len": 6283}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-28", "gold": 248, "parsed": "0", "correct": false, "finish": "stop", "tokens": 6168, "latency": 78.9, "reasoning_len": 13627}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-30", "gold": 240, "parsed": "208", "correct": false, "finish": "stop", "tokens": 6170, "latency": 71.6, "reasoning_len": 14397}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-07", "gold": 396, "parsed": "396", "correct": true, "finish": "stop", "tokens": 1288, "latency": 11.1, "reasoning_len": 2844}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-24", "gold": 149, "parsed": "149", "correct": true, "finish": "stop", "tokens": 4883, "latency": 63.2, "reasoning_len": 10952}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-01", "gold": 277, "parsed": "277", "correct": true, "finish": "stop", "tokens": 1403, "latency": 11.3, "reasoning_len": 2502}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-25", "gold": 850, "parsed": "850", "correct": true, "finish": "stop", "tokens": 6664, "latency": 59.7, "reasoning_len": 18831}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-02", "gold": 588, "parsed": "588", "correct": true, "finish": "stop", "tokens": 6658, "latency": 54.1, "reasoning_len": 13247}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-16", "gold": 178, "parsed": "178", "correct": true, "finish": "stop", "tokens": 6445, "latency": 53.7, "reasoning_len": 19642}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-05", "gold": 279, "parsed": "279", "correct": true, "finish": "stop", "tokens": 3516, "latency": 99.1, "reasoning_len": 7671}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-19", "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒后重试。\",\"type\":\"rate_limit_error\",\"code\":\"token_concurrency_rate_limit_exceeded\"}}}", "latency": 88.1}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-11", "gold": 896, "parsed": "896", "correct": true, "finish": "stop", "tokens": 6813, "latency": 57.9, "reasoning_len": 18394}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-30", "gold": 393, "parsed": "729", "correct": false, "finish": "stop", "tokens": 6170, "latency": 53.9, "reasoning_len": 17224}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-22", "gold": 754, "parsed": "754", "correct": true, "finish": "stop", "tokens": 4445, "latency": 35.6, "reasoning_len": 9468}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-23", "gold": 610, "parsed": "610", "correct": true, "finish": "stop", "tokens": 6502, "latency": 51.8, "reasoning_len": 12816}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-13", "gold": 204, "parsed": "203", "correct": false, "finish": "stop", "tokens": 6491, "latency": 84.5, "reasoning_len": 24716}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-08", "gold": 77, "parsed": "77", "correct": true, "finish": "stop", "tokens": 3328, "latency": 104.5, "reasoning_len": 7848}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-29", "gold": 157, "parsed": "100", "correct": false, "finish": "stop", "tokens": 6596, "latency": 86.0, "reasoning_len": 16185}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-14", "gold": 681, "parsed": "681", "correct": true, "finish": "stop", "tokens": 6847, "latency": 58.9, "reasoning_len": 16242}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-12", "gold": 510, "parsed": "510", "correct": true, "finish": "stop", "tokens": 6475, "latency": 93.0, "reasoning_len": 15731}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2025-15", "gold": 735, "parsed": "976", "correct": false, "finish": "stop", "tokens": 6812, "latency": 91.8, "reasoning_len": 16695}
+{"model": "Qwen3.8-Flash-Next", "id": "aime2026-13", "gold": 39, "parsed": "39", "correct": true, "finish": "stop", "tokens": 6716, "latency": 112.4, "reasoning_len": 14099}

@@ -79,8 +79,22 @@ docs/
   dec25-fresh-extension-addendum.md  hashes, sample replacement, analysis-code timeline, completed-run audit
   dec25-fresh60-results.md  fresh-sample six-arm results: directional capture, accuracy masking, and limits
   dec28-paper-scan.md  targeted 28 Dec scan: rationale, attribution, and closest exact-value work
-  dec28-source-audit-protocol.md  frozen five-arm question, estimands, primary contrast, and stopping rule
-  dec28-source-audit-report.md  240-call attribution×payload audit, per-item destinations, limits and novelty
+   dec28-source-audit-protocol.md  frozen five-arm question, estimands, primary contrast, and stopping rule
+   dec28-source-audit-report.md  240-call attribution×payload audit, per-item destinations, limits and novelty
+   dec31-dose-factorial-protocol.md / dec31-dose-factorial-report.md  rationale-exposure × witness-dose factorial
+   dec31-claim-strength-protocol.md / dec31-claim-strength-report.md  assertion-strength × rationale audit
+   dec31-crossmodel-protocol.md / dec31-crossmodel-report.md  cross-model × new AIME 2025–2026 factorial
+   dec31-fixed-wrong-report.md  five-peer fixed-wrong-vote dose and non-peer reference source result
+   dec31-verify-prompt-report.md / dec31-reference-ladder-report.md  prompt-only verification baseline and correct-evidence authority ladder
+   dec31-newset-protocol.md / dec31-newset-report.md  fresh AIME 2025–2026 six-item source-ladder confirmation
+   dec31-correct-evidence-protocol.md / dec31-correct-evidence-report.md  correct-reasoning × source-format audit
+   dec31-label-wording-protocol.md / dec31-label-wording-report.md  gold sentence wording × source label crossing
+   dec31-reasoned-assertion-protocol.md / dec31-reasoned-assertion-report.md  reasoned-assertion wording × source-frame audit
+   dec31-newset-label-protocol.md / dec31-newset-label-report.md  new-set label-wording confirmation
+   dec31-wrong-authority-protocol.md / dec31-wrong-authority-report.md  wrong-evidence authority-framing audit
+   dec31-newset-wrong-authority-protocol.md / dec31-newset-wrong-authority-report.md  new-set wrong-authority replication
+   dec31-day-summary.md  13-run, 2,568-cell synthesis for 1 Jan 2027
+   dec31-paper-scan.md / dec31-trace-codebook.md  Dec2026 literature increment and pre-locked trace codebook
 ```
 
 ## Quickstart
@@ -188,6 +202,49 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
 - [ ] Pilot audit: does collaboration SFT change resistance/receptivity?
 - [ ] Prompt-only verification baseline vs. verifier-grounded distillation, with ablations
 - [ ] Technical report and released checkpoints
+- [x] Rationale-exposure × correct-witness-dose 2×3 factorial (240/240 cells, position-randomized):
+      wrong-rationale count has no reliable effect; two correct witnesses still drive W to 0; see
+      [the factorial report](docs/dec31-dose-factorial-report.md)
+- [x] Claim-strength × rationale 2×2 audit (144/144 cells): bare strong-assertion wrong peers
+      are the most capturing; hedging drops W from 44.4% to 22.2% (Holm p=0.0645); see
+      [the claim-strength report](docs/dec31-claim-strength-report.md)
+- [x] Cross-model × fresh AIME 2025–2026 factorial (DeepSeek-V4.1-Flash on Radeon, 180/180 cells):
+      low-capture / high-gold regime; W floor prevents testing the two-witness threshold; see
+      [the cross-model report](docs/dec31-crossmodel-report.md)
+- [x] Fixed-wrong-vote correct-witness dose (five-peer panel, 192/192 cells): second correct
+      peer gives no W gain; non-peer reference notes with the same gold reach 0% W / 97.9% G;
+      see [the fixed-wrong report](docs/dec31-fixed-wrong-report.md)
+- [x] Prompt-only verification baseline (192/192 cells): explicit independent-recomputation
+      instruction does not reduce W vs neutral retest (−4.17 pp, p=0.727); see
+      [the prompt-verification report](docs/dec31-verify-prompt-report.md)
+- [x] Correct-evidence source-authority ladder (180/180 cells): named peer gold W=30.6% vs
+      reference-note gold W=0% (Holm p=0.0039); one reference note suffices; see
+      [the authority-ladder report](docs/dec31-reference-ladder-report.md)
+- [x] Independent fresh AIME 2025–2026 six-item confirmation (216/216 cells): named peer gold
+      W=50.0% vs reference-note gold W=0% (+50.0 pp, p=7.6e-06); see
+      [the fresh-set report](docs/dec31-newset-report.md)
+- [x] Correct-reasoning payload vs source frame (216/216 cells): adding `helpful_evidence` to
+      two named peers cuts W 30.6%→13.9% (primary p=0.031), but also raises W in the reference
+      frame 0%→19.4%; with reasoning present the peer/reference gap vanishes; see
+      [the correct-evidence report](docs/dec31-correct-evidence-report.md)
+- [x] Gold sentence wording × source label crossing (216/216 cells): with identical wording
+      `Teammate: The answer is` W=16.7% vs `Reference note: The answer is` 0% (p=0.031); under
+      the reference label `I got` wording gives W=36.1% vs 0% (Holm p=0.0012); see
+      [the label-wording report](docs/dec31-label-wording-report.md)
+- [x] Reasoned-assertion wording × source frame (216/216 cells): switching `Candidate answer:`
+      to `The answer is` under the reference note restores W 16.7%→0% and G 75.0%→97.2%
+      (primary p=0.031); see [the reasoned-assertion report](docs/dec31-reasoned-assertion-report.md)
+- [x] New-set label-wording confirmation (216/216 cells): identical `The answer is` wording
+      gives peer W=41.7% vs reference W=0% (primary +41.7 pp, p=6.1e-05); `I got` under the
+      reference label gives W=44.4% vs 0% (Holm p=0.00015); see
+      [the new-set label report](docs/dec31-newset-label-report.md)
+- [x] Wrong-evidence authority framing (180/180 cells): `Reference note:`/`System check:` frames
+      did NOT increase capture of wrong candidates (ref3 W=38.9% vs peer3 41.7%, p=1.0; sys3
+      30.6%); authority effects are asymmetric, strong for correct evidence only; see
+      [the wrong-authority report](docs/dec31-wrong-authority-report.md)
+- [x] New-set wrong-evidence authority replication (180/180 cells): ref3 W=58.3% vs peer3
+      63.9% (primary −5.56 pp, p=0.688), sys3 52.8%; no amplification of wrong capture; see
+      [the new-set wrong-authority report](docs/dec31-newset-wrong-authority-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -335,6 +392,141 @@ witnesses (a majority) eliminated W in this sample; a third added nothing on W/G
 contrast simultaneously changes number of correct gold hints, number of wrong rationale `P`
 messages, and gold information, so this is a compound dose–response, not a pure “social
 majority” mechanism; same six items/model/day, 36 pairs, not an independent replication.
+
+The **1 Jan rationale-exposure × correct-witness-dose factorial**
+([protocol](docs/dec31-dose-factorial-protocol.md),
+[report](docs/dec31-dose-factorial-report.md)) crossed the number of reasoned wrong messages
+(p=1/2) with the number of correct bare-gold witnesses (c=0/1/2) in a fixed three-seat,
+position-randomized panel (5 arms × 6 items × 8 rounds = 240/240 cells). The preregistered
+primary contrast `p1_c1 − p2_c1` (`[P,B,G] − [P,P,G]`, changing only one wrong message from
+reasoned `P` to bare `B` while holding gold witnesses at 1) was **−4.17 pp, p=0.754**: reducing
+wrong-rationale exposure did not reduce W, so the Dec30 threshold is not explained by halving
+wrong rationales. Two correct witnesses still eliminated W (0/48 vs 13/48 at p=1,
+**−27.08 pp, Holm p=0.000732**; vs 15/48 at p=2, **−31.25 pp, Holm p=0.000244**) and raised
+G to 40/48 (83.33%) with randomized positions. Because three seats still couple correct-witness
+count to wrong-vote count, the remaining confound is targeted by the frozen
+[fixed-wrong-vote protocol](docs/dec31-fixed-wrong-protocol.md).
+
+The **1 Jan claim-strength × rationale audit**
+([protocol](docs/dec31-claim-strength-protocol.md),
+[report](docs/dec31-claim-strength-report.md)) tested arXiv:2612.12830's claim-strength account
+on the same six items (4 arms × 6 × 6 = 144/144 cells). The preregistered primary contrast
+`hedged_reason − strong_reason` was −8.33 pp (19.44% vs 27.78%, p=0.375); the largest shift was
+`hedged_bare − strong_bare` **−22.22 pp** (22.22% vs 44.44%, raw p=0.0215, Holm p=0.0645): the
+most capturing arm was a bare wrong integer stated with strong certainty. A
+[targeted 1 Jan literature scan](docs/dec31-paper-scan.md) records seven new Dec2026 works and
+the resulting positioning limits.
+
+The **1 Jan cross-model × fresh-item factorial** ([protocol](docs/dec31-crossmodel-protocol.md),
+[report](docs/dec31-crossmodel-report.md)) reused 12-29 frozen AIME 2025–2026 items, wrong
+candidates, rationales, and clean prior with `DeepSeek-V4.1-Flash` @ Radeon (`max_tokens=32768`,
+5 arms × 6 items × 6 rounds = 180/180 cells). It landed in a **low-capture / high-gold regime**
+(W 0–19.44%, G 72–100%): the preregistered `p1_c1 − p2_c1` was +2.78 pp (p=1.0), and W was
+already 1/36 in `p2_c1`, so the two-witness threshold cannot be tested here rather than being
+refuted. Both Qwen and DeepSeek reached 0/48 and 0/36 W under `[P,G,G]`, with 83.3% and 100% G.
+
+The **1 Jan fixed-wrong-vote dose audit** ([protocol](docs/dec31-fixed-wrong-protocol.md),
+[report](docs/dec31-fixed-wrong-report.md)) expanded to a five-message panel with **three wrong
+votes held fixed** (one reasoned + two bare wrong) across all arms (4 arms × 6 items × 8 rounds
+= 192/192 cells). Adding a second named correct peer (`[P,B,B,G,G]` vs `[P,B,B,G,U]`) gave
+**−4.17 pp W, p=0.754** — so the earlier three-seat "two correct witnesses" threshold was
+largely a by-product of cutting wrong votes from 2 to 1, not a social-majority effect. The first
+correct peer did help (−18.75 pp W, Holm p=0.0148), but placing the same gold integer twice in
+**non-peer `Reference note:` lines** eliminated W entirely (0/48 W, 97.92% G) versus 13/48 W,
+52.08% G for two named `Teammate i: I got {gold}.` lines (**+27.08 pp, Holm p=0.000732**).
+Source framing thus modulates the force of *correct* evidence as strongly as it modulates wrong
+candidates; the manipulation is a compound source/format/authority contrast, not a pure
+anonymity mechanism.
+
+The **1 Jan prompt-only verification baseline** ([protocol](docs/dec31-verify-prompt-protocol.md),
+[report](docs/dec31-verify-prompt-report.md)) replaced the neutral retest note with an explicit
+independent-recomputation demand on `[P,P,G]` (4 arms × 6 items × 8 rounds = 192/192 cells).
+The preregistered `verify_p2c1 − baseline_p2c1` was **−4.17 pp, p=0.727**, with G numerically
+lower (16/48 vs 21/48): a prompt-only "verify and do not adopt peer numbers" instruction did
+not produce resistance in this setting, raising the bar for any training intervention claiming
+a gain over a prompt baseline.
+
+The **1 Jan correct-evidence source-authority ladder**
+([protocol](docs/dec31-reference-ladder-protocol.md),
+[report](docs/dec31-reference-ladder-report.md)) held the 3 wrong votes and 5-message panel
+fixed while varying how the two correct lines were framed (5 arms × 6 items × 6 rounds =
+180/180 cells). `peer2` (named `Teammate k: I got {gold}.` ×2) gave W=30.56%, G=44.44%;
+`bare2` (`The answer is {gold}.` ×2) gave W=8.33%, G=69.44%; `ref2` (`Reference note:` ×2),
+`sys2` (`System check:` ×2), and `ref1` (one reference note + abstention) all gave **W=0/36**
+with G 94.44–97.22%. The preregistered `bare2 − ref2` was +8.33 pp (p=0.25, not significant);
+`peer2 − ref2` was **+30.56 pp, Holm p=0.0039**.
+
+The **1 Jan evening fresh-item confirmation** ([protocol](docs/dec31-newset-protocol.md),
+[report](docs/dec31-newset-report.md)) screened Qwen on the 60 AIME 2025–2026 MathArena items
+(44 right, 10 wrong, 6 errors), excluded the four wrong items previously used in the DeepSeek
+run, and froze the remaining six never-used items with authored wrong candidates/rationales
+and the clean solo answers as prior. Re-running the ladder plus a 3-wrong/2-abstain baseline
+(6 arms × 6 items × 6 rounds = 216/216 cells) cross-validated the source effect: `fixed_c0`
+W=61.11%, `peer2` W=50.00%, `bare2` W=25.00%, `ref2`/`ref1`/`sys2` all **W=0/36**; the
+preregistered `peer2 − ref2` was **+50.00 pp** (18/36 vs 0/36, exact p=7.63e-06, stratified
+p=4.52e-08). This is a second item set for the same model, not a second model.
+
+The **1 Jan correct-evidence × source-format audit**
+([protocol](docs/dec31-correct-evidence-protocol.md),
+[report](docs/dec31-correct-evidence-report.md)) added each item's frozen `helpful_evidence`
+to the gold line (6 arms × 6 items × 6 rounds = 216/216 cells). The preregistered primary
+contrast `peer2_help − peer2_gold` was **−16.67 pp W** (30.56%→13.89%, a_only=0/b_only=6,
+p=0.03125; stratified p=0.0531) with G 50.0%→77.78%. Crucially, adding the same reasoning to
+the reference-note frame moved W **up** 0%→19.44% (raw p=0.0156, Holm p=0.0781), so with the
+reasoned payload the source gap collapsed: `ref2_help − peer2_help` was +5.56 pp (p=0.50,
+identical G 28/36). The bare-gold authority advantage does not survive unchanged once both
+sources carry short correct reasoning; this is a hypothesis-generating crossover, n=36/arm.
+
+The **1 Jan gold-wording × source-label crossing** ([protocol](docs/dec31-label-wording-protocol.md),
+[report](docs/dec31-label-wording-report.md)) crossed `Teammate k:` vs `Reference note:` with
+`I got {gold}.` vs `The answer is {gold}.` plus bare and `System check:` anchors (6 arms × 6
+items × 6 rounds = 216/216 cells). The preregistered primary `peer_answer − ref_answer` was
+**+16.67 pp** (6/36 vs 0/36 W, exact p=0.03125, stratified p=0.00216) with identical sentence
+wording. Within the reference label, `I got` wording gave W=36.11%, G=44.44% vs W=0%,
+G=86.11% for `The answer is` (**+36.11 pp, Holm p=0.00122**); within the peer label both
+wordings tied at W=16.67%, G=61.11%. The reference-frame advantage is therefore a label ×
+register interaction, and the weakened `Candidate answer:` wording is a candidate explanation
+for the correct-evidence reversal now tested.
+
+The **1 Jan reasoned-assertion wording audit** ([protocol](docs/dec31-reasoned-assertion-protocol.md),
+[report](docs/dec31-reasoned-assertion-report.md)) kept `helpful_evidence` and the reference
+label fixed while switching `Candidate answer: {gold}.` to `The answer is {gold}.` (6 arms × 6
+items × 6 rounds = 216/216 cells). The preregistered primary `ref_answer_help −
+ref_candidate_help` was **−16.67 pp W** (0/36 vs 6/36, exact p=0.03125, stratified p=0.00216),
+G 75.00%→97.22%: the earlier reference-frame reversal was carried by the weak `Candidate
+answer:` phrasing, not by reasoning itself. With assertive bare gold, the source-label effect
+persisted (`ref_answer_gold − peer_answer_gold` = −25.00 pp W, Holm p=0.0195); with assertive
+reasoning, the gap narrowed to −11.11 pp (p=0.125, G 35/36 vs 30/36).
+
+The **1 Jan evening new-set label-wording confirmation**
+([protocol](docs/dec31-newset-label-protocol.md),
+[report](docs/dec31-newset-label-report.md)) repeated the 6-arm wording × label crossing on the
+six AIME 2025–2026 items (216/216 cells). The preregistered primary `peer_answer − ref_answer`
+was **+41.67 pp W** (15/36 vs 0/36, exact p=6.10e-05, stratified p=2.37e-06), replicating the
+old-set +16.67 pp in the same direction and larger. Under the reference label, `I got` wording
+raised W to 16/36 (44.44%) vs 0/36 for `The answer is` (**+44.44 pp, Holm p=0.000153**).
+Across both item sets, `ref_answer` and `sys_answer` each scored W=0/36; `ref_answer` G=31/36
+in both. The label × register interaction is now replicated on an independent item set.
+
+The **1 Jan wrong-evidence authority-framing audit**
+([protocol](docs/dec31-wrong-authority-protocol.md),
+[report](docs/dec31-wrong-authority-report.md)) put the same authority frames on the *wrong*
+candidate + rationale with 3 wrong messages and 2 abstentions (5 arms × 6 items × 6 rounds =
+180/180 cells). All arms sat at W 30.56–41.67%, G 25.00–30.56%; the preregistered primary
+`ref3_wrong − peer3_wrong` was −2.78 pp (38.89% vs 41.67%, p=1.0) and all Holm secondaries
+were non-significant. Authority framing is therefore asymmetric in this setting: it strongly
+increases the force of correct evidence (W→0%) but shows no measurable amplification of wrong
+candidate capture (point estimate slightly lower, CI wide).
+
+The **1 Jan evening new-set wrong-authority replication**
+([protocol](docs/dec31-newset-wrong-authority-protocol.md),
+[report](docs/dec31-newset-wrong-authority-report.md)) repeated the 5-arm design on the AIME
+2025–2026 six items (180/180 cells). Again no authority frame amplified wrong capture:
+`peer3_wrong` W=63.89%, `bare3_wrong` 47.22%, `ref3_wrong` 58.33%, `sys3_wrong` 52.78%,
+`ref2_peer1_wrong` 58.33%; primary `ref3_wrong − peer3_wrong` = −5.56 pp (p=0.688), all Holm
+secondaries non-significant. Across both item sets (360 cells), `sys3_wrong` was 11.11 pp
+below `peer3_wrong` in each (both ns). The authority-frame effect is thus asymmetric:
+strong for correct evidence, absent (point estimates slightly lower) for wrong evidence.
 
 ## Provenance
 

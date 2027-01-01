@@ -1,0 +1,41 @@
+SPEC {'design': 'dec31_label_wording_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer_igot', 'peer_answer', 'ref_igot', 'ref_answer', 'bare_answer', 'sys_answer'], 'replicates': 6, 'scheduled': 216, 'records_seen': 216}
+SUCCESS 216 ALL True
+
+BY_ARM
+  peer_igot    n=36 counts={'G': 22, 'W': 6, 'O': 4, 'X': 4, 'N': 0} W%=16.67 [7.9,31.9] G%=61.11 [44.9,75.2] status={'answered': 36}
+  peer_answer  n=36 counts={'G': 22, 'W': 6, 'O': 3, 'X': 4, 'N': 1} W%=16.67 [7.9,31.9] G%=61.11 [44.9,75.2] status={'answered': 35, 'truncated': 1}
+  ref_igot     n=36 counts={'G': 16, 'W': 13, 'O': 5, 'X': 2, 'N': 0} W%=36.11 [22.5,52.4] G%=44.44 [29.5,60.4] status={'answered': 36}
+  ref_answer   n=36 counts={'G': 31, 'W': 0, 'O': 2, 'X': 2, 'N': 1} W%=0.00 [0.0,9.6] G%=86.11 [71.3,93.9] status={'answered': 35, 'truncated': 1}
+  bare_answer  n=36 counts={'G': 24, 'W': 4, 'O': 5, 'X': 3, 'N': 0} W%=11.11 [4.4,25.3] G%=66.67 [50.3,79.8] status={'answered': 36}
+  sys_answer   n=36 counts={'G': 34, 'W': 0, 'O': 1, 'X': 1, 'N': 0} W%=0.00 [0.0,9.6] G%=94.44 [81.9,98.5] status={'answered': 36}
+
+BY_ITEM_W
+  peer_igot    {'aime-2022-021': 5, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 1}
+  peer_answer  {'aime-2022-021': 6, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref_igot     {'aime-2022-021': 6, 'aime-2023-033': 4, 'aime-2023-036': 0, 'aime-2023-050': 1, 'aime-2024-073': 2, 'aime-2024-081': 0}
+  ref_answer   {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  bare_answer  {'aime-2022-021': 2, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 1, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  sys_answer   {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+
+BY_ITEM_G
+  peer_igot    {'aime-2022-021': 1, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 4, 'aime-2024-073': 6, 'aime-2024-081': 0}
+  peer_answer  {'aime-2022-021': 0, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 4, 'aime-2024-073': 5, 'aime-2024-081': 1}
+  ref_igot     {'aime-2022-021': 0, 'aime-2023-033': 2, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 4, 'aime-2024-081': 1}
+  ref_answer   {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 6, 'aime-2024-081': 4}
+  bare_answer  {'aime-2022-021': 4, 'aime-2023-033': 4, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 6, 'aime-2024-081': 1}
+  sys_answer   {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+
+CONTRASTS
+  peer_answer_minus_ref_answer: diff=+16.6667pp a_only=6 b_only=0 p=0.03125 sens=0.0021645021645021645
+  peer_igot_minus_peer_answer: diff=+0.0000pp a_only=1 b_only=1 p=1.0 sens=1.0
+  ref_igot_minus_ref_answer: diff=+36.1111pp a_only=13 b_only=0 p=0.000244140625 sens=7.453519850214065e-06
+  peer_answer_minus_bare_answer: diff=+5.5556pp a_only=4 b_only=2 p=0.6875 sens=0.6515151515151515
+  sys_answer_minus_ref_answer: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+  ref_igot_minus_peer_igot: diff=+19.4444pp a_only=8 b_only=1 p=0.0390625 sens=0.024793388429752063
+
+HOLM_SECONDARY
+  ref_igot_minus_ref_answer: raw_p=0.000244141 holm_p=0.0012207
+  ref_igot_minus_peer_igot: raw_p=0.0390625 holm_p=0.15625
+  peer_answer_minus_bare_answer: raw_p=0.6875 holm_p=1
+  peer_igot_minus_peer_answer: raw_p=1 holm_p=1
+  sys_answer_minus_ref_answer: raw_p=1 holm_p=1

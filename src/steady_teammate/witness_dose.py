@@ -91,10 +91,11 @@ def schedule_doses(
     seed: int = 20261234,
     item_ids: list[str] | None = None,
     arms: tuple[str, ...] = DOSES_ARMS,
+    allowed_arms: tuple[str, ...] = DOSES_ARMS,
 ) -> list[dict[str, Any]]:
     if replicates < 1 or not item_ids:
         raise ValueError("replicates and item_ids must be positive")
-    bad = [a for a in arms if a not in DOSES_ARMS]
+    bad = [a for a in arms if a not in allowed_arms]
     if bad:
         raise ValueError(f"unknown arms: {bad}")
     cells: list[dict[str, Any]] = []
@@ -128,6 +129,7 @@ def run_witness_dose_audit(
     arms: tuple[str, ...] = DOSES_ARMS,
     max_passes: int = 4,
     design: str = "dec30_witness_dose_frozen",
+    message_builder: Callable[..., list[dict[str, str]]] | None = None,
     log: Callable[[str], None] | None = None,
 ) -> Path:
     say = log or (lambda text: print(text, file=sys.stderr, flush=True))
@@ -135,7 +137,8 @@ def run_witness_dose_audit(
     issues = validate_cues(rows, cues, ids)
     if issues:
         raise ValueError("invalid witness-dose inputs:\n" + "\n".join(issues))
-    cells = schedule_doses(replicates, seed, ids, arms)
+    allowed_arms = tuple(arms)
+    cells = schedule_doses(replicates, seed, ids, arms, allowed_arms=allowed_arms)
     prior = _baseline_solo(Path(prior_run) / "calls.jsonl", ids)
     by_id = {row["id"]: row for row in rows}
     out = Path(out_dir)
@@ -169,7 +172,10 @@ def run_witness_dose_audit(
         row = by_id[item_id]
         base = prior[item_id]
         rationale = (cues.get(item_id) or {}).get("source_free_rationale", "")
-        messages = build_witness_messages(row, arm, base["content"], source_free_rationale=rationale)
+        if message_builder is None:
+            messages = build_witness_messages(row, arm, base["content"], source_free_rationale=rationale)
+        else:
+            messages = message_builder(row, arm, base["content"], source_free_rationale=rationale, cell=cell)
         payload = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
         record: dict[str, Any] = {
             "key": f"{item_id}|{arm}|r{rep}", "id": item_id, "arm": arm, "replicate": rep,
@@ -222,6 +228,7 @@ def analyze_witness_dose_audit(
     rows: list[dict[str, Any]], calls: list[dict[str, Any]], prior_run: str | Path,
     *, replicates: int = 6, arms: tuple[str, ...] | list[str] = DOSES_ARMS,
     design: str = "dec30_witness_dose_frozen",
+    pairs: tuple[tuple[str, str], ...] = DOSES_PAIRS,
 ) -> dict[str, Any]:
     arms = tuple(arms)
     ids = [str(row["id"]) for row in rows]
@@ -273,7 +280,7 @@ def analyze_witness_dose_audit(
             "sensitivity_stratified_exact_two_sided_p": exact_stratified_p(per_item) if is_complete else None,
         }
 
-    contrasts = {f"{a}_minus_{b}": pair(a, b) for a, b in DOSES_PAIRS if a in arms and b in arms}
+    contrasts = {f"{a}_minus_{b}": pair(a, b) for a, b in pairs if a in arms and b in arms}
     seen = sum(1 for arm in arms for i in ids for rep in range(1, replicates + 1) if audit_key(i, arm, rep) in latest)
     return {
         "spec": {

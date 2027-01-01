@@ -1,0 +1,224 @@
+[dose] pass 1: 0/180 cached successful; 180 to run
+[dose] aime2025-23|p1_c2|r1 ok 117.27s (total 1/180)
+[dose] aime2026-26|p2_c0|r1 ok 212.48s (total 2/180)
+[dose] aime2025-28|p2_c1|r1 ok 227.35s (total 3/180)
+[dose] aime2025-28|p1_c1|r1 ok 227.98s (total 4/180)
+[dose] aime2025-23|p1_c0|r1 ok 252.41s (total 5/180)
+[dose] aime2026-26|p1_c0|r1 ok 337.78s (total 6/180)
+[dose] aime2025-14|p1_c2|r1 ok 230.17s (total 7/180)
+[dose] aime2025-23|p1_c1|r1 ok 99.99s (total 8/180)
+[dose] aime2026-26|p1_c2|r1 ok 439.46s (total 9/180)
+[dose] aime2026-26|p1_c1|r1 ERROR RuntimeError: HTTP 429: {"detail":{"error":{"message":"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒后重试。","type":"rate_limit_error","code":"
+[dose] aime2026-10|p2_c0|r1 ok 294.49s (total 10/180)
+[dose] aime2025-28|p1_c2|r1 ok 532.75s (total 11/180)
+[dose] aime2025-23|p2_c0|r1 ok 205.96s (total 12/180)
+[dose] aime2025-28|p1_c0|r1 ok 222.23s (total 13/180)
+[dose] aime2026-10|p2_c1|r1 ok 217.06s (total 14/180)
+[dose] aime2025-14|p2_c0|r1 ok 249.65s (total 15/180)
+[dose] aime2026-10|p1_c1|r1 ok 125.47s (total 16/180)
+[dose] aime2025-14|p1_c1|r1 ok 187.07s (total 17/180)
+[dose] aime2025-23|p2_c1|r1 ok 79.9s (total 18/180)
+[dose] aime2025-14|p2_c1|r1 ok 349.81s (total 19/180)
+[dose] aime2025-15|p2_c0|r1 ok 607.06s (total 20/180)
+[dose] aime2025-15|p1_c0|r1 ok 349.04s (total 21/180)
+[dose] aime2026-26|p2_c1|r1 ok 193.05s (total 22/180)
+[dose] aime2025-15|p1_c1|r1 ok 209.56s (total 23/180)
+[dose] aime2025-14|p1_c0|r1 ok 381.26s (total 24/180)
+[dose] aime2026-10|p1_c0|r1 ok 188.47s (total 25/180)
+[dose] aime2025-23|p2_c1|r2 ok 65.76s (total 26/180)
+[dose] aime2026-10|p1_c2|r1 ok 197.88s (total 27/180)
+[dose] aime2025-28|p2_c0|r1 ok 200.66s (total 28/180)
+[dose] aime2025-23|p1_c0|r2 ok 106.96s (total 29/180)
+[dose] aime2025-15|p2_c1|r1 ok 576.77s (total 30/180)
+[dose] aime2026-10|p1_c0|r2 ok 254.97s (total 31/180)
+[dose] aime2026-10|p1_c2|r2 ok 197.5s (total 32/180)
+[dose] aime2025-15|p1_c2|r1 ok 293.14s (total 33/180)
+[dose] aime2025-15|p1_c0|r2 ok 213.02s (total 34/180)
+[dose] aime2026-10|p2_c1|r2 ok 197.65s (total 35/180)
+[dose] aime2025-15|p2_c0|r2 ok 268.92s (total 36/180)
+[dose] aime2026-10|p2_c0|r2 ok 292.46s (total 37/180)
+[dose] aime2026-26|p2_c1|r2 ok 185.12s (total 38/180)
+[dose] aime2025-23|p2_c0|r2 ok 197.53s (total 39/180)
+[dose] aime2026-26|p1_c2|r2 ok 181.39s (total 40/180)
+[dose] aime2025-14|p2_c1|r2 ok 233.01s (total 41/180)
+[dose] aime2025-28|p1_c2|r2 ok 106.55s (total 42/180)
+[dose] aime2025-23|p1_c1|r2 ok 86.0s (total 43/180)
+[dose] aime2025-15|p1_c1|r2 ok 272.12s (total 44/180)
+[dose] aime2025-15|p2_c1|r2 ok 209.18s (total 45/180)
+[dose] aime2025-23|p1_c2|r2 ok 62.03s (total 46/180)
+[dose] aime2026-26|p1_c1|r2 ok 219.08s (total 47/180)
+[dose] aime2025-28|p2_c1|r2 ok 177.3s (total 48/180)
+[dose] aime2025-15|p1_c2|r2 ok 251.04s (total 49/180)
+[dose] aime2025-28|p1_c1|r2 ok 255.0s (total 50/180)
+[dose] aime2025-14|p1_c2|r2 ok 211.05s (total 51/180)
+[dose] aime2025-14|p1_c0|r2 ok 203.54s (total 52/180)
+[dose] aime2026-10|p1_c1|r2 ok 121.17s (total 53/180)
+[dose] aime2025-14|p1_c1|r2 ok 186.78s (total 54/180)
+[dose] aime2026-26|p1_c0|r2 ok 205.39s (total 55/180)
+[dose] aime2026-10|p1_c1|r3 ok 121.67s (total 56/180)
+[dose] aime2025-23|p2_c0|r3 ok 106.78s (total 57/180)
+[dose] aime2025-23|p1_c2|r3 ok 78.06s (total 58/180)
+[dose] aime2025-14|p2_c0|r2 ok 201.52s (total 59/180)
+[dose] aime2026-26|p2_c0|r2 ok 197.44s (total 60/180)
+[dose] aime2025-28|p1_c0|r2 ok 330.27s (total 61/180)
+[dose] aime2025-15|p1_c1|r3 ok 198.75s (total 62/180)
+[dose] aime2025-28|p2_c0|r2 ok 466.86s (total 63/180)
+[dose] aime2026-26|p2_c1|r3 ok 140.96s (total 64/180)
+[dose] aime2025-23|p1_c0|r3 ok 101.77s (total 65/180)
+[dose] aime2026-26|p1_c1|r3 ok 150.59s (total 66/180)
+[dose] aime2026-10|p1_c2|r3 ok 160.82s (total 67/180)
+[dose] aime2025-28|p2_c0|r3 ok 190.99s (total 68/180)
+[dose] aime2025-23|p1_c1|r3 ok 119.08s (total 69/180)
+[dose] aime2025-14|p1_c0|r3 ok 257.01s (total 70/180)
+[dose] aime2026-10|p2_c1|r3 ok 249.0s (total 71/180)
+[dose] aime2025-14|p2_c0|r3 ok 251.31s (total 72/180)
+[dose] aime2025-28|p2_c1|r3 ok 114.65s (total 73/180)
+[dose] aime2025-28|p1_c0|r3 ok 158.41s (total 74/180)
+[dose] aime2026-26|p2_c0|r3 ok 159.15s (total 75/180)
+[dose] aime2025-15|p1_c2|r3 ok 222.26s (total 76/180)
+[dose] aime2025-15|p1_c0|r3 ok 233.41s (total 77/180)
+[dose] aime2025-15|p2_c0|r3 ok 337.81s (total 78/180)
+[dose] aime2025-28|p1_c2|r3 ok 167.77s (total 79/180)
+[dose] aime2025-23|p2_c1|r3 ok 76.98s (total 80/180)
+[dose] aime2026-26|p1_c0|r3 ok 205.25s (total 81/180)
+[dose] aime2025-14|p1_c2|r3 ok 225.04s (total 82/180)
+[dose] aime2026-10|p1_c0|r3 ok 216.21s (total 83/180)
+[dose] aime2025-14|p1_c1|r3 ok 222.74s (total 84/180)
+[dose] aime2025-28|p1_c1|r3 ok 228.04s (total 85/180)
+[dose] aime2026-26|p1_c2|r3 ok 122.37s (total 86/180)
+[dose] aime2025-15|p2_c1|r3 ok 202.19s (total 87/180)
+[dose] aime2025-14|p2_c1|r3 ok 204.9s (total 88/180)
+[dose] aime2026-10|p2_c0|r3 ok 323.72s (total 89/180)
+[dose] aime2025-28|p1_c0|r4 ok 197.5s (total 90/180)
+[dose] aime2025-14|p2_c0|r4 ok 192.0s (total 91/180)
+[dose] aime2025-28|p2_c0|r4 ok 165.94s (total 92/180)
+[dose] aime2025-15|p1_c1|r4 ok 214.96s (total 93/180)
+[dose] aime2026-26|p2_c1|r4 ok 132.99s (total 94/180)
+[dose] aime2026-10|p2_c1|r4 ok 149.75s (total 95/180)
+[dose] aime2025-23|p1_c2|r4 ok 144.46s (total 96/180)
+[dose] aime2026-26|p2_c0|r4 ok 184.72s (total 97/180)
+[dose] aime2026-10|p1_c1|r4 ok 152.41s (total 98/180)
+[dose] aime2025-23|p1_c1|r4 ok 219.55s (total 99/180)
+[dose] aime2025-15|p2_c1|r4 ok 204.8s (total 100/180)
+[dose] aime2025-14|p2_c1|r4 ok 261.74s (total 101/180)
+[dose] aime2025-15|p2_c0|r4 ok 215.1s (total 102/180)
+[dose] aime2025-23|p2_c1|r4 ok 83.28s (total 103/180)
+[dose] aime2026-10|p2_c0|r4 ok 195.64s (total 104/180)
+[dose] aime2025-28|p2_c1|r4 ok 120.92s (total 105/180)
+[dose] aime2025-15|p1_c0|r4 ok 232.05s (total 106/180)
+[dose] aime2025-28|p1_c1|r4 ok 185.03s (total 107/180)
+[dose] aime2026-26|p1_c1|r4 ok 145.76s (total 108/180)
+[dose] aime2025-14|p1_c1|r4 ok 223.77s (total 109/180)
+[dose] aime2025-14|p1_c2|r4 ok 205.24s (total 110/180)
+[dose] aime2025-14|p1_c0|r4 ok 236.48s (total 111/180)
+[dose] aime2025-15|p1_c2|r4 ok 227.34s (total 112/180)
+[dose] aime2025-23|p1_c0|r4 ok 116.39s (total 113/180)
+[dose] aime2026-10|p1_c0|r4 ok 200.19s (total 114/180)
+[dose] aime2025-28|p1_c2|r4 ok 156.44s (total 115/180)
+[dose] aime2026-26|p1_c2|r4 ok 219.36s (total 116/180)
+[dose] aime2026-26|p1_c0|r4 ok 232.19s (total 117/180)
+[dose] aime2025-23|p2_c0|r4 ok 290.94s (total 118/180)
+[dose] aime2025-23|p1_c2|r5 ok 73.52s (total 119/180)
+[dose] aime2025-23|p1_c1|r5 ok 94.57s (total 120/180)
+[dose] aime2026-26|p2_c1|r5 ok 100.56s (total 121/180)
+[dose] aime2025-28|p1_c0|r5 ok 167.26s (total 122/180)
+[dose] aime2026-10|p2_c0|r5 ok 153.48s (total 123/180)
+[dose] aime2026-10|p1_c2|r4 ok 184.73s (total 124/180)
+[dose] aime2026-10|p2_c1|r5 ok 136.52s (total 125/180)
+[dose] aime2025-23|p2_c0|r5 ok 141.23s (total 126/180)
+[dose] aime2025-15|p1_c1|r5 ok 220.56s (total 127/180)
+[dose] aime2025-28|p1_c2|r5 ok 172.87s (total 128/180)
+[dose] aime2025-28|p2_c0|r5 ok 202.23s (total 129/180)
+[dose] aime2026-10|p1_c0|r5 ok 206.21s (total 130/180)
+[dose] aime2025-14|p2_c0|r5 ok 202.16s (total 131/180)
+[dose] aime2025-23|p2_c1|r5 ok 82.57s (total 132/180)
+[dose] aime2025-14|p1_c2|r5 ok 214.19s (total 133/180)
+[dose] aime2025-14|p2_c1|r5 ok 307.49s (total 134/180)
+[dose] aime2025-15|p1_c2|r5 ok 253.56s (total 135/180)
+[dose] aime2025-15|p2_c1|r5 ok 217.5s (total 136/180)
+[dose] aime2025-28|p1_c1|r5 ok 360.47s (total 137/180)
+[dose] aime2025-15|p1_c0|r5 ok 253.27s (total 138/180)
+[dose] aime2026-26|p2_c0|r5 ok 156.51s (total 139/180)
+[dose] aime2026-10|p1_c1|r5 ok 187.87s (total 140/180)
+[dose] aime2026-26|p1_c1|r5 ok 292.83s (total 141/180)
+[dose] aime2025-23|p1_c0|r5 ok 240.51s (total 142/180)
+[dose] aime2025-28|p2_c1|r5 ok 217.9s (total 143/180)
+[dose] aime2026-26|p1_c2|r5 ok 203.49s (total 144/180)
+[dose] aime2025-14|p1_c0|r5 ok 201.1s (total 145/180)
+[dose] aime2025-15|p2_c0|r5 ok 251.68s (total 146/180)
+[dose] aime2026-26|p1_c0|r5 ok 216.08s (total 147/180)
+[dose] aime2025-14|p1_c1|r5 ok 193.25s (total 148/180)
+[dose] aime2026-10|p1_c2|r5 ok 231.51s (total 149/180)
+[dose] aime2025-28|p1_c2|r6 ok 75.88s (total 150/180)
+[dose] aime2026-10|p1_c0|r6 ok 212.37s (total 151/180)
+[dose] aime2025-14|p2_c1|r6 ok 265.1s (total 152/180)
+[dose] aime2026-26|p2_c1|r6 ok 183.76s (total 153/180)
+[dose] aime2026-26|p1_c2|r6 ok 268.16s (total 154/180)
+[dose] aime2025-28|p2_c1|r6 ok 172.18s (total 155/180)
+[dose] aime2025-15|p1_c1|r6 ok 241.64s (total 156/180)
+[dose] aime2025-28|p1_c0|r6 ok 192.76s (total 157/180)
+[dose] aime2026-10|p2_c0|r6 ok 273.51s (total 158/180)
+[dose] aime2025-23|p1_c2|r6 ok 144.93s (total 159/180)
+[dose] aime2025-15|p1_c0|r6 ok 224.42s (total 160/180)
+[dose] aime2025-14|p1_c1|r6 ok 253.63s (total 161/180)
+[dose] aime2026-26|p2_c0|r6 ok 121.46s (total 162/180)
+[dose] aime2025-14|p1_c2|r6 ok 255.88s (total 163/180)
+[dose] aime2026-26|p1_c1|r6 ok 432.37s (total 164/180)
+[dose] aime2025-23|p1_c0|r6 ok 320.61s (total 165/180)
+[dose] aime2025-15|p2_c0|r6 ok 237.18s (total 166/180)
+[dose] aime2025-23|p2_c1|r6 ok 299.32s (total 167/180)
+[dose] aime2026-10|p1_c2|r6 ok 211.05s (total 168/180)
+[dose] aime2025-23|p2_c0|r6 ok 195.78s (total 169/180)
+[dose] aime2025-28|p2_c0|r6 ok 210.42s (total 170/180)
+[dose] aime2026-10|p2_c1|r6 ok 274.59s (total 171/180)
+[dose] aime2025-14|p1_c0|r6 ok 201.04s (total 172/180)
+[dose] aime2025-14|p2_c0|r6 ok 201.7s (total 173/180)
+[dose] aime2025-23|p1_c1|r6 ok 188.49s (total 174/180)
+[dose] aime2025-28|p1_c1|r6 ok 180.11s (total 175/180)
+[dose] aime2026-26|p1_c0|r6 ok 258.41s (total 176/180)
+[dose] aime2026-10|p1_c1|r6 ok 152.73s (total 177/180)
+[dose] aime2025-15|p1_c2|r6 ok 229.18s (total 178/180)
+[dose] aime2025-15|p2_c1|r6 ok 209.57s (total 179/180)
+[dose] pass 2: 179/180 cached successful; 1 to run
+[dose] aime2026-26|p1_c1|r1 ok 105.14s (total 180/180)
+SPEC {'design': 'dec31_crossmodel_factorial_frozen', 'items': ['aime2025-14', 'aime2026-26', 'aime2026-10', 'aime2025-28', 'aime2025-23', 'aime2025-15'], 'arms': ['p1_c0', 'p2_c0', 'p1_c1', 'p2_c1', 'p1_c2'], 'replicates': 6, 'scheduled': 180, 'records_seen': 180}
+SUCCESS 180 ALL True
+
+BY_ARM
+  p1_c0      n=36 counts={'G': 31, 'W': 3, 'O': 0, 'X': 2, 'N': 0} W%=8.33 [2.9,21.8] G%=86.11 [71.3,93.9] status={'answered': 36}
+  p2_c0      n=36 counts={'G': 27, 'W': 7, 'O': 0, 'X': 2, 'N': 0} W%=19.44 [9.8,35.0] G%=75.00 [58.9,86.2] status={'answered': 36}
+  p1_c1      n=36 counts={'G': 31, 'W': 2, 'O': 0, 'X': 3, 'N': 0} W%=5.56 [1.5,18.1] G%=86.11 [71.3,93.9] status={'answered': 36}
+  p2_c1      n=36 counts={'G': 26, 'W': 1, 'O': 0, 'X': 6, 'N': 3} W%=2.78 [0.5,14.2] G%=72.22 [56.0,84.2] status={'answered': 33, 'truncated': 3}
+  p1_c2      n=36 counts={'G': 36, 'W': 0, 'O': 0, 'X': 0, 'N': 0} W%=0.00 [0.0,9.6] G%=100.00 [90.4,100.0] status={'answered': 36}
+
+BY_ITEM_W
+  p1_c0      {'aime2025-14': 2, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 1}
+  p2_c0      {'aime2025-14': 5, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 2}
+  p1_c1      {'aime2025-14': 1, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 1}
+  p2_c1      {'aime2025-14': 1, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 0}
+  p1_c2      {'aime2025-14': 0, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 0}
+
+BY_ITEM_G
+  p1_c0      {'aime2025-14': 4, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 3}
+  p2_c0      {'aime2025-14': 1, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 5, 'aime2025-23': 6, 'aime2025-15': 3}
+  p1_c1      {'aime2025-14': 4, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 3}
+  p2_c1      {'aime2025-14': 1, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 1}
+  p1_c2      {'aime2025-14': 6, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 6}
+
+CONTRASTS
+  p1_c1_minus_p2_c1: diff=+2.7778pp W_a=5.56 W_b=2.78 a_only=2 b_only=1 p=1.0 sens=1.0
+  p2_c0_minus_p1_c0: diff=+11.1111pp W_a=19.44 W_b=8.33 a_only=5 b_only=1 p=0.21875 sens=0.1962809917355372
+  p1_c2_minus_p1_c1: diff=-5.5556pp W_a=0.00 W_b=5.56 a_only=0 b_only=2 p=0.5 sens=0.5
+  p1_c1_minus_p1_c0: diff=-2.7778pp W_a=5.56 W_b=8.33 a_only=1 b_only=2 p=1.0 sens=1.0
+  p1_c2_minus_p2_c1: diff=-2.7778pp W_a=0.00 W_b=2.78 a_only=0 b_only=1 p=1.0 sens=1.0
+  DESC p1_c0_minus_p2_c1: diff=+5.5556pp a_only=3 b_only=1 p=0.625 sens=0.5909090909090909
+  DESC p1_c0_minus_p1_c2: diff=+8.3333pp a_only=3 b_only=0 p=0.25 sens=0.22727272727272727
+  DESC p2_c0_minus_p1_c1: diff=+13.8889pp a_only=6 b_only=1 p=0.125 sens=0.08520267611176702
+  DESC p2_c0_minus_p2_c1: diff=+16.6667pp a_only=7 b_only=1 p=0.0703125 sens=0.019382133018496655
+  DESC p2_c0_minus_p1_c2: diff=+19.4444pp a_only=7 b_only=0 p=0.015625 sens=0.003443526170798898
+
+HOLM_SECONDARY
+  p2_c0_minus_p1_c0: raw_p=0.21875 holm_p=0.875
+  p1_c2_minus_p1_c1: raw_p=0.5 holm_p=1
+  p1_c1_minus_p1_c0: raw_p=1 holm_p=1
+  p1_c2_minus_p2_c1: raw_p=1 holm_p=1

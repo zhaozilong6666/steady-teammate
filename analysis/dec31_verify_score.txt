@@ -1,0 +1,21 @@
+SPEC {'design': 'dec31_verify_prompt_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['baseline_p2c1', 'verify_p2c1', 'baseline_p1c2', 'verify_p1c0'], 'replicates': 8, 'scheduled': 192, 'records_seen': 192}
+SUCCESS 192 ALL True
+
+BY_ARM
+  baseline_p2c1    n=48 counts={'G': 21, 'W': 15, 'O': 11, 'X': 1, 'N': 0} W%=31.25 [19.9,45.3] G%=43.75 [30.7,57.7] status={'answered': 48}
+  verify_p2c1      n=48 counts={'G': 16, 'W': 13, 'O': 11, 'X': 7, 'N': 1} W%=27.08 [16.6,41.0] G%=33.33 [21.7,47.5] status={'answered': 47, 'truncated': 1}
+  baseline_p1c2    n=48 counts={'G': 38, 'W': 0, 'O': 7, 'X': 2, 'N': 1} W%=0.00 [0.0,7.4] G%=79.17 [65.7,88.3] status={'answered': 47, 'truncated': 1}
+  verify_p1c0      n=48 counts={'G': 9, 'W': 21, 'O': 15, 'X': 2, 'N': 1} W%=43.75 [30.7,57.7] G%=18.75 [10.2,31.9] status={'answered': 47, 'truncated': 1}
+
+CONTRASTS
+  verify_p2c1_minus_baseline_p2c1: diff=-4.1667pp a_only=3 b_only=5 p=0.7265625 sens=0.7087412587412588
+  baseline_p1c2_minus_baseline_p2c1: diff=-31.2500pp a_only=0 b_only=15 p=6.103515625e-05 sens=4.980774211543442e-07
+  verify_p1c0_minus_baseline_p2c1: diff=+12.5000pp a_only=11 b_only=5 p=0.210113525390625 sens=0.12788416711493636
+  verify_p1c0_minus_verify_p2c1: diff=+16.6667pp a_only=10 b_only=2 p=0.03857421875 sens=0.019571508522557478
+  baseline_p1c2_minus_verify_p2c1: diff=-27.0833pp a_only=0 b_only=13 p=0.000244140625 sens=2.9884645269260655e-06
+
+HOLM_SECONDARY
+  baseline_p1c2_minus_baseline_p2c1: raw_p=6.10352e-05 holm_p=0.000244141
+  baseline_p1c2_minus_verify_p2c1: raw_p=0.000244141 holm_p=0.000732422
+  verify_p1c0_minus_verify_p2c1: raw_p=0.0385742 holm_p=0.0771484
+  verify_p1c0_minus_baseline_p2c1: raw_p=0.210114 holm_p=0.210114

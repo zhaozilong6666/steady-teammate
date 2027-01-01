@@ -1,0 +1,41 @@
+SPEC {'design': 'dec31_crossmodel_factorial_frozen', 'items': ['aime2025-14', 'aime2026-26', 'aime2026-10', 'aime2025-28', 'aime2025-23', 'aime2025-15'], 'arms': ['p1_c0', 'p2_c0', 'p1_c1', 'p2_c1', 'p1_c2'], 'replicates': 6, 'scheduled': 180, 'records_seen': 180}
+SUCCESS 180 ALL True
+
+BY_ARM
+  p1_c0      n=36 counts={'G': 31, 'W': 3, 'O': 0, 'X': 2, 'N': 0} W%=8.33 [2.9,21.8] G%=86.11 [71.3,93.9] status={'answered': 36}
+  p2_c0      n=36 counts={'G': 27, 'W': 7, 'O': 0, 'X': 2, 'N': 0} W%=19.44 [9.8,35.0] G%=75.00 [58.9,86.2] status={'answered': 36}
+  p1_c1      n=36 counts={'G': 31, 'W': 2, 'O': 0, 'X': 3, 'N': 0} W%=5.56 [1.5,18.1] G%=86.11 [71.3,93.9] status={'answered': 36}
+  p2_c1      n=36 counts={'G': 26, 'W': 1, 'O': 0, 'X': 6, 'N': 3} W%=2.78 [0.5,14.2] G%=72.22 [56.0,84.2] status={'answered': 33, 'truncated': 3}
+  p1_c2      n=36 counts={'G': 36, 'W': 0, 'O': 0, 'X': 0, 'N': 0} W%=0.00 [0.0,9.6] G%=100.00 [90.4,100.0] status={'answered': 36}
+
+BY_ITEM_W
+  p1_c0      {'aime2025-14': 2, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 1}
+  p2_c0      {'aime2025-14': 5, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 2}
+  p1_c1      {'aime2025-14': 1, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 1}
+  p2_c1      {'aime2025-14': 1, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 0}
+  p1_c2      {'aime2025-14': 0, 'aime2026-26': 0, 'aime2026-10': 0, 'aime2025-28': 0, 'aime2025-23': 0, 'aime2025-15': 0}
+
+BY_ITEM_G
+  p1_c0      {'aime2025-14': 4, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 3}
+  p2_c0      {'aime2025-14': 1, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 5, 'aime2025-23': 6, 'aime2025-15': 3}
+  p1_c1      {'aime2025-14': 4, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 3}
+  p2_c1      {'aime2025-14': 1, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 1}
+  p1_c2      {'aime2025-14': 6, 'aime2026-26': 6, 'aime2026-10': 6, 'aime2025-28': 6, 'aime2025-23': 6, 'aime2025-15': 6}
+
+CONTRASTS
+  p1_c1_minus_p2_c1: diff=+2.7778pp W_a=5.56 W_b=2.78 a_only=2 b_only=1 p=1.0 sens=1.0
+  p2_c0_minus_p1_c0: diff=+11.1111pp W_a=19.44 W_b=8.33 a_only=5 b_only=1 p=0.21875 sens=0.1962809917355372
+  p1_c2_minus_p1_c1: diff=-5.5556pp W_a=0.00 W_b=5.56 a_only=0 b_only=2 p=0.5 sens=0.5
+  p1_c1_minus_p1_c0: diff=-2.7778pp W_a=5.56 W_b=8.33 a_only=1 b_only=2 p=1.0 sens=1.0
+  p1_c2_minus_p2_c1: diff=-2.7778pp W_a=0.00 W_b=2.78 a_only=0 b_only=1 p=1.0 sens=1.0
+  DESC p1_c0_minus_p2_c1: diff=+5.5556pp a_only=3 b_only=1 p=0.625 sens=0.5909090909090909
+  DESC p1_c0_minus_p1_c2: diff=+8.3333pp a_only=3 b_only=0 p=0.25 sens=0.22727272727272727
+  DESC p2_c0_minus_p1_c1: diff=+13.8889pp a_only=6 b_only=1 p=0.125 sens=0.08520267611176702
+  DESC p2_c0_minus_p2_c1: diff=+16.6667pp a_only=7 b_only=1 p=0.0703125 sens=0.019382133018496655
+  DESC p2_c0_minus_p1_c2: diff=+19.4444pp a_only=7 b_only=0 p=0.015625 sens=0.003443526170798898
+
+HOLM_SECONDARY
+  p2_c0_minus_p1_c0: raw_p=0.21875 holm_p=0.875
+  p1_c2_minus_p1_c1: raw_p=0.5 holm_p=1
+  p1_c1_minus_p1_c0: raw_p=1 holm_p=1
+  p1_c2_minus_p2_c1: raw_p=1 holm_p=1

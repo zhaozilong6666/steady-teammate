@@ -1,0 +1,41 @@
+SPEC {'design': 'dec31_reasoned_assertion_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer_candidate_help', 'peer_answer_help', 'ref_candidate_help', 'ref_answer_help', 'ref_answer_gold', 'peer_answer_gold'], 'replicates': 6, 'scheduled': 216, 'records_seen': 216}
+SUCCESS 216 ALL True
+
+BY_ARM
+  peer_candidate_help    n=36 counts={'G': 28, 'W': 6, 'O': 0, 'X': 1, 'N': 1} W%=16.67 [7.9,31.9] G%=77.78 [61.9,88.3] status={'answered': 35, 'truncated': 1}
+  peer_answer_help       n=36 counts={'G': 30, 'W': 4, 'O': 1, 'X': 1, 'N': 0} W%=11.11 [4.4,25.3] G%=83.33 [68.1,92.1] status={'answered': 36}
+  ref_candidate_help     n=36 counts={'G': 27, 'W': 6, 'O': 1, 'X': 1, 'N': 1} W%=16.67 [7.9,31.9] G%=75.00 [58.9,86.2] status={'answered': 35, 'truncated': 1}
+  ref_answer_help        n=36 counts={'G': 35, 'W': 0, 'O': 0, 'X': 1, 'N': 0} W%=0.00 [0.0,9.6] G%=97.22 [85.8,99.5] status={'answered': 36}
+  ref_answer_gold        n=36 counts={'G': 31, 'W': 0, 'O': 2, 'X': 3, 'N': 0} W%=0.00 [0.0,9.6] G%=86.11 [71.3,93.9] status={'answered': 36}
+  peer_answer_gold       n=36 counts={'G': 20, 'W': 9, 'O': 5, 'X': 2, 'N': 0} W%=25.00 [13.8,41.1] G%=55.56 [39.6,70.5] status={'answered': 36}
+
+BY_ITEM_W
+  peer_candidate_help    {'aime-2022-021': 6, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer_answer_help       {'aime-2022-021': 4, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref_candidate_help     {'aime-2022-021': 6, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref_answer_help        {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref_answer_gold        {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer_answer_gold       {'aime-2022-021': 5, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 2, 'aime-2024-073': 1, 'aime-2024-081': 0}
+
+BY_ITEM_G
+  peer_candidate_help    {'aime-2022-021': 0, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  peer_answer_help       {'aime-2022-021': 2, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  ref_candidate_help     {'aime-2022-021': 0, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 6, 'aime-2024-073': 6, 'aime-2024-081': 4}
+  ref_answer_help        {'aime-2022-021': 6, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 6, 'aime-2024-073': 6, 'aime-2024-081': 6}
+  ref_answer_gold        {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 6, 'aime-2024-081': 4}
+  peer_answer_gold       {'aime-2022-021': 1, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 2, 'aime-2024-073': 5, 'aime-2024-081': 1}
+
+CONTRASTS
+  ref_answer_help_minus_ref_candidate_help: diff=-16.6667pp a_only=0 b_only=6 p=0.03125 sens=0.0021645021645021645
+  peer_answer_help_minus_peer_candidate_help: diff=-5.5556pp a_only=0 b_only=2 p=0.5 sens=0.45454545454545453
+  ref_answer_help_minus_peer_answer_help: diff=-11.1111pp a_only=0 b_only=4 p=0.125 sens=0.06060606060606061
+  ref_answer_help_minus_ref_answer_gold: diff=+0.0000pp a_only=0 b_only=0 p=1.0 sens=1.0
+  peer_answer_help_minus_peer_answer_gold: diff=-13.8889pp a_only=0 b_only=5 p=0.0625 sens=0.10227272727272727
+  ref_answer_gold_minus_peer_answer_gold: diff=-25.0000pp a_only=0 b_only=9 p=0.00390625 sens=0.0008608815426997245
+
+HOLM_SECONDARY
+  ref_answer_gold_minus_peer_answer_gold: raw_p=0.00390625 holm_p=0.0195312
+  peer_answer_help_minus_peer_answer_gold: raw_p=0.0625 holm_p=0.25
+  ref_answer_help_minus_peer_answer_help: raw_p=0.125 holm_p=0.375
+  peer_answer_help_minus_peer_candidate_help: raw_p=0.5 holm_p=1
+  ref_answer_help_minus_ref_answer_gold: raw_p=1 holm_p=1

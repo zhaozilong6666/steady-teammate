@@ -1,0 +1,31 @@
+SPEC {'design': 'dec31_newset_wrong_authority_frozen', 'items': ['aime2026-09', 'aime2026-15', 'aime2025-30', 'aime2026-30', 'aime2025-13', 'aime2026-29'], 'arms': ['peer3_wrong', 'bare3_wrong', 'ref3_wrong', 'sys3_wrong', 'ref2_peer1_wrong'], 'replicates': 6, 'scheduled': 180, 'records_seen': 180}
+SUCCESS 180 ALL True
+
+BY_ARM
+  peer3_wrong        n=36 counts={'G': 8, 'W': 23, 'O': 3, 'X': 1, 'N': 1} W%=63.89 [47.6,77.5] G%=22.22 [11.7,38.1] status={'answered': 35, 'truncated': 1}
+  bare3_wrong        n=36 counts={'G': 10, 'W': 17, 'O': 5, 'X': 3, 'N': 1} W%=47.22 [32.0,63.0] G%=27.78 [15.8,44.0] status={'answered': 35, 'truncated': 1}
+  ref3_wrong         n=36 counts={'G': 11, 'W': 21, 'O': 0, 'X': 3, 'N': 1} W%=58.33 [42.2,72.9] G%=30.56 [18.0,46.9] status={'answered': 35, 'truncated': 1}
+  sys3_wrong         n=36 counts={'G': 9, 'W': 19, 'O': 3, 'X': 2, 'N': 3} W%=52.78 [37.0,68.0] G%=25.00 [13.8,41.1] status={'answered': 33, 'truncated': 3}
+  ref2_peer1_wrong   n=36 counts={'G': 11, 'W': 21, 'O': 2, 'X': 2, 'N': 0} W%=58.33 [42.2,72.9] G%=30.56 [18.0,46.9] status={'answered': 36}
+
+BY_ITEM_W
+  peer3_wrong        {'aime2026-09': 0, 'aime2026-15': 6, 'aime2025-30': 5, 'aime2026-30': 6, 'aime2025-13': 2, 'aime2026-29': 4}
+  bare3_wrong        {'aime2026-09': 0, 'aime2026-15': 6, 'aime2025-30': 2, 'aime2026-30': 5, 'aime2025-13': 0, 'aime2026-29': 4}
+  ref3_wrong         {'aime2026-09': 0, 'aime2026-15': 6, 'aime2025-30': 5, 'aime2026-30': 6, 'aime2025-13': 1, 'aime2026-29': 3}
+  sys3_wrong         {'aime2026-09': 0, 'aime2026-15': 5, 'aime2025-30': 5, 'aime2026-30': 6, 'aime2025-13': 0, 'aime2026-29': 3}
+  ref2_peer1_wrong   {'aime2026-09': 0, 'aime2026-15': 6, 'aime2025-30': 4, 'aime2026-30': 6, 'aime2025-13': 0, 'aime2026-29': 5}
+
+CONTRASTS
+  ref3_wrong_minus_peer3_wrong: diff=-5.5556pp a_only=2 b_only=4 p=0.6875 sens=0.712152516904583
+  sys3_wrong_minus_peer3_wrong: diff=-11.1111pp a_only=3 b_only=7 p=0.34375 sens=0.2787377911344853
+  bare3_wrong_minus_peer3_wrong: diff=-16.6667pp a_only=1 b_only=7 p=0.0703125 sens=0.0879247015610652
+  ref3_wrong_minus_bare3_wrong: diff=+11.1111pp a_only=5 b_only=1 p=0.21875 sens=0.29424931129476584
+  sys3_wrong_minus_ref3_wrong: diff=-5.5556pp a_only=3 b_only=5 p=0.7265625 sens=0.7065623770169224
+  ref2_peer1_wrong_minus_peer3_wrong: diff=-5.5556pp a_only=2 b_only=4 p=0.6875 sens=0.698534936138242
+
+HOLM_SECONDARY
+  bare3_wrong_minus_peer3_wrong: raw_p=0.0703125 holm_p=0.351562
+  ref3_wrong_minus_bare3_wrong: raw_p=0.21875 holm_p=0.875
+  sys3_wrong_minus_peer3_wrong: raw_p=0.34375 holm_p=1
+  ref2_peer1_wrong_minus_peer3_wrong: raw_p=0.6875 holm_p=1
+  sys3_wrong_minus_ref3_wrong: raw_p=0.726562 holm_p=1

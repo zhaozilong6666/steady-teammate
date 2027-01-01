@@ -790,3 +790,51 @@ item (abstract page fetched vs search snippet only).
 - https://arxiv.org/abs/2609.33495 (Soffer et al.)
 - https://aclanthology.org/2026.findings-emnlp.1208/ (Ma et al., DOI 10.18653/2026.findings-emnlp.1208)
 - https://proceedings.mlr.press/v306/hu26bb.html (Hu et al., MONICA; code link in page)
+
+## 10. 1 Jan 2027 increment: claim strength, verified dissent, and debate-vs-voting ceilings
+
+Targeted arXiv API scan on 2027-01-01 (see the full table and retrieval provenance in
+[dec31-paper-scan.md](dec31-paper-scan.md)). Seven works from Sep–Dec 2026 not previously in
+this note:
+
+- **Claim strength vs credibility judgment** — arXiv:2612.12830 (*LLM Sycophancy Follows Who
+  Claims to Know, Not Who Is Judged to Know*, 32 open-weight models): models infer user
+  credibility correctly, but sycophancy tracks the certainty phrase ("I know" vs "I guess"),
+  and post-training strengthens only the claim effect. Directly motivates our 1 Jan
+  assertion-strength audit ([report](dec31-claim-strength-report.md)).
+- **Debate without verification** — arXiv:2612.20577 (*Consensus Without Verification*):
+  across six datasets and seven model families, more debate rounds raise consensus without
+  reliably raising accuracy; their decomposition into social aggregation, correction inflow,
+  and correct-evidence loss parallels our G/W/O/X/N destination split.
+- **Evidence-grounded dissent** — arXiv:2612.03780 (*DISSENT*): preserving dissent via explicit
+  evidence and citation chains avoids premature false consensus. Consistent with our finding
+  that content-free dissent/uncertainty lines did not reduce W.
+- **Incentive against the majority** — arXiv:2612.26870 (*ReValue*): prediction-market betting
+  against frequent answers reduces conformity and improves multi-agent reasoning across seven
+  benchmarks; a decision-protocol intervention we have not tested.
+- **Peer pressure and collusion in swarms** — arXiv:2612.33157 (*Colluding Under Peer
+  Pressure*): influencing agents ("Hall Monitors"/"Bad Apples") shift cheating collusion in
+  small SWE swarms, including weaker open-weight models influencing stronger closed ones.
+- **Reasoning effort bounds multi-agent gains** — arXiv:2612.47592 (*Once the Model Reasons,
+  Multi-Agent Structure Adds Little over Majority Voting*): within-question correctness
+  variance bounds selection gains; from medium reasoning effort on, no tested structure
+  reliably beats voting on math or QA. Reinforces our emphasis on reporting adoption floors
+  and per-item variance before claiming structural effects.
+- **Situated sycophancy design** — arXiv:2612.46433 (*From Suppression to Navigation*): 14-user
+  HCI study, seven sycophancy subtypes, transparency and actionable plurality over suppression.
+
+**Positioning consequence.** Our narrow contribution remains the preregistered exact-integer
+initial-error destination audit (`G/W/O/X/N`) crossing source frame, rationale, assertion
+strength, and witness dose under an explicit adoption-floor check. Claim strength, verified
+dissent, betting incentives, and reasoning-effort ceilings are already occupied by the works
+above and must be cited rather than claimed as novel.
+
+### 10.1 Links
+
+- https://arxiv.org/abs/2612.12830
+- https://arxiv.org/abs/2612.20577
+- https://arxiv.org/abs/2612.03780
+- https://arxiv.org/abs/2612.26870
+- https://arxiv.org/abs/2612.33157
+- https://arxiv.org/abs/2612.47592
+- https://arxiv.org/abs/2612.46433

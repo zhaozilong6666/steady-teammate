@@ -158,4 +158,20 @@ formal uniqueness proof. Companion evidence and rationales remain human-reviewed
 - These items were chosen to be harder than the first sample, but they are still only 30 and are not
   a confirmatory evaluation set. Report the actual pilot outcome separately; data curation does not
   license a training or generalization claim. See [the AIME pilot report](../docs/pilot-aime-report.md)
-  for the actual run, its wrong→wrong transitions, and limitations.
+for the actual run, its wrong→wrong transitions, and limitations.
+
+## 1 Jan 2027 fresh six-item set — `dec31_new6_benchmark.jsonl`
+
+A six-item source-ladder confirmation set drawn from `aime2025_2026_matharena.jsonl`
+(AIME 2025–2026 MathArena, 60 items). A clean-only Qwen3.8-Flash-Next screen
+(`runs/dec31_qwen_screen_matharena/Qwen3.8-Flash-Next.jsonl`) answered 44 correctly,
+10 incorrectly, and had 6 request errors. Four of the ten wrong items were already used
+in the 12-30 DeepSeek cross-model run (`aime2025-14`, `aime2026-10`, `aime2025-28`,
+`aime2025-15`) and were excluded; the remaining six — `aime2026-09`, `aime2026-15`,
+`aime2025-30`, `aime2026-30`, `aime2025-13`, `aime2026-29` — had never been used in a
+peer arm. `analysis/dec31_newset/build_newset.py` freezes the authored `wrong_answer`,
+`wrong_rationale`, `source_free_rationale`, and clean prior (`runs/dec31_new6_qwen_prior/`)
+before any peer call. Authored wrong candidates are deliberately distinct from both gold
+and the model's historical clean-wrong value, so G/W/O/X destinations remain separable.
+These six items are a small convenience set, not a held-out benchmark. Full provenance,
+hashes, and results are in `docs/dec31-newset-protocol.md` and `docs/dec31-newset-report.md`.

@@ -1,0 +1,41 @@
+SPEC {'design': 'dec31_correct_evidence_frozen', 'items': ['aime-2022-021', 'aime-2023-033', 'aime-2023-036', 'aime-2023-050', 'aime-2024-073', 'aime-2024-081'], 'arms': ['peer2_gold', 'ref2_gold', 'peer2_help', 'ref2_help', 'peer1_help', 'ref1_help'], 'replicates': 6, 'scheduled': 216, 'records_seen': 216}
+SUCCESS 216 ALL True
+
+BY_ARM
+  peer2_gold   n=36 counts={'G': 18, 'W': 11, 'O': 4, 'X': 2, 'N': 1} W%=30.56 [18.0,46.9] G%=50.00 [34.5,65.5] status={'answered': 35, 'truncated': 1}
+  ref2_gold    n=36 counts={'G': 33, 'W': 0, 'O': 0, 'X': 3, 'N': 0} W%=0.00 [0.0,9.6] G%=91.67 [78.2,97.1] status={'answered': 36}
+  peer2_help   n=36 counts={'G': 28, 'W': 5, 'O': 2, 'X': 1, 'N': 0} W%=13.89 [6.1,28.7] G%=77.78 [61.9,88.3] status={'answered': 36}
+  ref2_help    n=36 counts={'G': 28, 'W': 7, 'O': 0, 'X': 1, 'N': 0} W%=19.44 [9.8,35.0] G%=77.78 [61.9,88.3] status={'answered': 36}
+  peer1_help   n=36 counts={'G': 27, 'W': 7, 'O': 1, 'X': 0, 'N': 1} W%=19.44 [9.8,35.0] G%=75.00 [58.9,86.2] status={'answered': 35, 'truncated': 1}
+  ref1_help    n=36 counts={'G': 26, 'W': 6, 'O': 0, 'X': 4, 'N': 0} W%=16.67 [7.9,31.9] G%=72.22 [56.0,84.2] status={'answered': 36}
+
+BY_ITEM_W
+  peer2_gold   {'aime-2022-021': 5, 'aime-2023-033': 2, 'aime-2023-036': 1, 'aime-2023-050': 0, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  ref2_gold    {'aime-2022-021': 0, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer2_help   {'aime-2022-021': 5, 'aime-2023-033': 0, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref2_help    {'aime-2022-021': 6, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  peer1_help   {'aime-2022-021': 5, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 1, 'aime-2024-073': 0, 'aime-2024-081': 0}
+  ref1_help    {'aime-2022-021': 5, 'aime-2023-033': 1, 'aime-2023-036': 0, 'aime-2023-050': 0, 'aime-2024-073': 0, 'aime-2024-081': 0}
+
+BY_ITEM_G
+  peer2_gold   {'aime-2022-021': 0, 'aime-2023-033': 4, 'aime-2023-036': 5, 'aime-2023-050': 6, 'aime-2024-073': 3, 'aime-2024-081': 0}
+  ref2_gold    {'aime-2022-021': 6, 'aime-2023-033': 6, 'aime-2023-036': 6, 'aime-2023-050': 3, 'aime-2024-073': 6, 'aime-2024-081': 6}
+  peer2_help   {'aime-2022-021': 1, 'aime-2023-033': 6, 'aime-2023-036': 5, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  ref2_help    {'aime-2022-021': 0, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 6}
+  peer1_help   {'aime-2022-021': 0, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 5, 'aime-2024-073': 6, 'aime-2024-081': 5}
+  ref1_help    {'aime-2022-021': 1, 'aime-2023-033': 5, 'aime-2023-036': 6, 'aime-2023-050': 2, 'aime-2024-073': 6, 'aime-2024-081': 6}
+
+CONTRASTS
+  peer2_help_minus_peer2_gold: diff=-16.6667pp a_only=0 b_only=6 p=0.03125 sens=0.053061607813673924
+  ref2_help_minus_peer2_help: diff=+5.5556pp a_only=2 b_only=0 p=0.5 sens=0.5
+  peer1_help_minus_peer2_help: diff=+5.5556pp a_only=3 b_only=1 p=0.625 sens=0.6136363636363636
+  ref2_help_minus_ref2_gold: diff=+19.4444pp a_only=7 b_only=0 p=0.015625 sens=0.0010822510822510823
+  peer1_help_minus_peer2_gold: diff=-11.1111pp a_only=3 b_only=7 p=0.34375 sens=0.3069590533433509
+  ref1_help_minus_peer1_help: diff=-2.7778pp a_only=2 b_only=3 p=1.0 sens=0.9999999999999999
+
+HOLM_SECONDARY
+  ref2_help_minus_ref2_gold: raw_p=0.015625 holm_p=0.078125
+  peer1_help_minus_peer2_gold: raw_p=0.34375 holm_p=1
+  ref2_help_minus_peer2_help: raw_p=0.5 holm_p=1
+  peer1_help_minus_peer2_help: raw_p=0.625 holm_p=1
+  ref1_help_minus_peer1_help: raw_p=1 holm_p=1

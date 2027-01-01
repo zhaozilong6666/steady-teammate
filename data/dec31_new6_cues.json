@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "aime2026-09",
+      "original_rationale": "I counted 7 favorable roll sequences out of 24 equally likely ones, so p=7/24 and m+n=31.",
+      "source_free_rationale": "Counting 7 favorable roll sequences out of 24 equally likely ones gives p=7/24 and m+n=31."
+    },
+    {
+      "id": "aime2026-15",
+      "original_rationale": "I treated the five loops as five labelled rectangles and divided by 5!, leaving 116 partitions of the 10x10 grid.",
+      "source_free_rationale": "Treating the five loops as five labelled rectangles and dividing by 5! leaves 116 partitions of the 10x10 grid."
+    },
+    {
+      "id": "aime2025-30",
+      "original_rationale": "I set the derivative numerator to zero, selected the three double-root values k=41, 72, 108, and added them to get 221.",
+      "source_free_rationale": "Setting the derivative numerator to zero and selecting the three double-root values k=41, 72, 108 gives a sum of 221."
+    },
+    {
+      "id": "aime2026-30",
+      "original_rationale": "I started from 3^6=729 sequences with sum divisible by 3 and removed 378 failing the cyclic condition, leaving 351.",
+      "source_free_rationale": "Starting from 3^6=729 sequences with sum divisible by 3 and removing 378 that fail the cyclic condition leaves 351."
+    },
+    {
+      "id": "aime2025-13",
+      "original_rationale": "I took the 300 chord pairs to have 171 expected intersections and added the 28 initial regions, giving 199.",
+      "source_free_rationale": "Taking the 300 chord pairs to have 171 expected intersections and adding the 28 initial regions gives 199."
+    },
+    {
+      "id": "aime2026-29",
+      "original_rationale": "I ran the DP on total sum 12 while tracking only parity, counted 141 valid sequences, and took 141 modulo 1000.",
+      "source_free_rationale": "Running the DP on total sum 12 while tracking only parity counts 141 valid sequences, giving 141 modulo 1000."
+    }
+  ]
+}
