@@ -254,7 +254,8 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
 - [x] Neutral-source ladder (288/288 cells, R=8): with the same `The answer is {gold}.`
       sentence, `Reference note:` W=0/48 vs `Anonymous note:` 22.9% (primary +22.9 pp,
       p=0.00098), `Another student wrote:` 45.8%, `A previous attempt concluded:` 54.2%,
-      named `Teammate k:` 58.3%, bare 16.7% — authority semantics, not non-teammate identity
+      named `Teammate k:` corrected anchor **39.58%** (original 58.3% withdrawn after the
+      Teammate-label bug; see errata below), bare 16.7% — authority semantics, not non-teammate identity
       or third-person declarative wording, carries the reference-note effect; see
       [the neutral-source report](docs/jan02-neutral-source-report.md)
 - [x] Tool-claim frame 3×2 audit (288/288 cells, R=8): a named peer who says `A Python check
@@ -587,16 +588,18 @@ On the six AIME 2025–2026 items, with three wrong votes fixed and the identica
 `The answer is {gold}.` preceded by different prefixes (6 arms × 6 items × 8 rounds = 288/288
 cells), wrong-candidate capture was: `Reference note:` **0/48** (G 45/48), bare `The answer is`
 16.7%, `Anonymous note:` 22.9%, `Another student wrote:` 45.8%, `A previous attempt concluded:`
-54.2%, named `Teammate k:` 58.3%. The preregistered primary `anon_answer − ref_answer` was
-+22.9 pp W (11 vs 0 discordant pairs, exact p=0.00098; stratified p=0.00030); all seven Holm
-secondaries were significant. `Anonymous note` did not differ from the bare sentence (6.3 pp,
-p=0.61), while `Another student` and `A previous attempt` stayed in the teammate range (vs peer
-−12.5 pp, p=0.11 and −4.2 pp, p=0.73). Merely being a non-teammate source, or using the same
+54.2%; the original in-round `Teammate k:` 58.3% is **withdrawn** (Teammate-label numbering bug
+in all 48 peer cells), and the corrected single-arm anchor is **39.58% W / 50.0% G** (see
+errata below). The preregistered primary `anon_answer − ref_answer` was
++22.9 pp W (11 vs 0 discordant pairs, exact p=0.00098; stratified p=0.00030), unaffected by the
+bug, as are all non-peer arms; the seven original Holm secondaries involved the invalid peer arm
+and are not relied on. `Anonymous note` did not differ from the bare sentence (6.3 pp,
+p=0.61), while `Another student` and `A previous attempt` were still far above the reference
+floor. Merely being a non-teammate source, or using the same
 third-person declarative sentence, therefore does not reproduce the reference-note effect; the
 authority/credibility connotation of the prefix does. Limitations: six items, one model, one
-batch, labels not matched for word count or connotation; the peer anchor was 58.3% here vs
-41.7% in the earlier batch, so absolute rates are not comparable across runs and only the
-within-round randomized contrasts are interpreted.
+batch, labels not matched for word count or connotation; the corrected peer anchor 39.58% is in
+the same band as the earlier batch's 41.7%, and absolute rates are still not compared across runs.
 
 The **2 Jan tool-claim frame audit** ([protocol](docs/jan02-tool-frame-protocol.md),
 [report](docs/jan02-tool-frame-report.md)) crossed source prefix (named `Teammate k:`,

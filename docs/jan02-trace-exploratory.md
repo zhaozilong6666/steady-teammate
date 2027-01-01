@@ -2,6 +2,8 @@
 
 本文件由 `analysis/jan02_trace/trace_features.py` 生成；所有对比为探索性、未校正，不进入各协议主/次确证。编码簿见 [jan02-trace-codebook.md](jan02-trace-codebook.md)。
 
+> **勘误（2027-01-02 06:47）**：neutral（E14）部分中 `peer_answer` 的 48 格是编号重复 bug 的原轮臂（见 [errata](jan02-errata-teammate-numbering.md)），其逐臂行与所有含 `peer_answer` 的对比（`peer_answer − ref_answer`、`anon_answer − peer_answer` 等）作废，撤回解释；修正锚点只重跑了答案选择、未重做推理痕迹编码。neutral 的非 peer 臂（ref/bare/anon/outsider/prior）以及 tool / wrong_tool / claims / auth 部分的编号审计无此问题，保持有效。主轴 `anon_answer − ref_answer` 的痕迹结论（verify/doubt 词无中介）仍成立。
+
 
 ## neutral（jan02_neutral_qwen；complete=True；replicates=8）
 

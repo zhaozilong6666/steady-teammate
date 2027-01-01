@@ -1,5 +1,7 @@
 # 2027-01-02 权威标签同义词：五种高可信标签全部 W=0，匿名注记 18.8%（288/288 格）
 
+> **勘误（2027-01-02 06:47 追加）**：解释第 1 条引用的 E14 `Teammate k:` 58.3% 是编号 bug 原轮值，已作废；修正锚点为 **39.58% W**（仍远高于权威标签的 0%，见 [errata](jan02-errata-teammate-numbering.md)）。另外「五种高可信标签全部 W=0」只在 Qwen 这一批成立；DeepSeek E20 第二批参考臂有 2–4/32 的小残余（见 [E20 报告](jan02-dsgrid-report.md)），不能把 Qwen 的精确 0 当跨模型必然。
+
 按运行前冻结的 [权威标签同义词协议](jan02-authority-synonyms-protocol.md) 执行；`Qwen3.8-Flash-Next` @ AMD Radeon `api/v1`，`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`、`seed=20270117`、R=8 × 6 题 × 6 臂 = **288/288 计划格全部成功**（342 行 `calls.jsonl` 中 54 行中间 429/SSL 错误被后续 pass 覆盖；286 `stop` + 2 `length` 都落在 `anonymous_note`，记 `N` 留分母；**1,828,098 completion tokens**；成功调用延迟中位 70s、最大 166s）。协议 LF 调度哈希 `ee45fd44…7eb3`；磁盘 CRLF `schedule.jsonl` 哈希 `e30c0be2…64216`（逻辑 288 cell 一致）。
 
 ## 设计

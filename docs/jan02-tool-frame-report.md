@@ -1,5 +1,7 @@
 # 2027-01-02 工具核验框：同伴声称「我跑了 Python 检查」把 W 从 45.8% 降到 12.5%（288/288 格）
 
+> **勘误（2027-01-02 06:47 追加）**：本报告解释/限制段引用的 E14 `peer_answer` 58.3% 是编号重复 bug 的原轮值，已作废；修正锚点为 **39.58% W**（见 [errata](jan02-errata-teammate-numbering.md)）。因此本轮的 `peer_decl` 45.83% 与 E14 修正锚点 39.58% 只差 6.25 pp（原写的「批间方差约 10 pp」以作废值计）；本轮自身的臂间对比与结论不受影响。
+
 按运行前冻结的 [工具核验框协议](jan02-tool-frame-protocol.md) 执行；`Qwen3.8-Flash-Next` @ AMD Radeon `api/v1`，`temperature=0.0`、`max_tokens=8192`、`timeout=480s`、`workers=10`、`seed=20270114`、R=8 × 6 题 × 6 臂 = **288/288 计划格全部成功**（335 行 `calls.jsonl` 中 47 行中间 429/SSL 错误被后续 pass 覆盖；283 `stop` + 5 `length` 截断记 `N` 留分母；**1,834,116 completion tokens**；成功调用延迟中位 66s、最大 347s）。协议 LF 调度哈希 `1f784c7f…effae`；磁盘 CRLF `schedule.jsonl` 哈希 `f0bfd110…50a7`（逻辑 288 cell 一致）。
 
 ## 设计（3 来源 × 2 证据体）
