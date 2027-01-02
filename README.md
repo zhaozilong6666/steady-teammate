@@ -597,6 +597,10 @@ secondaries non-significant. Across both item sets (360 cells), `sys3_wrong` was
 below `peer3_wrong` in each (both ns). The authority-frame effect is thus asymmetric:
 strong for correct evidence, absent (point estimates slightly lower) for wrong evidence.
 
+A consolidated internal draft covering all ten Jan 2 designs (with errata, three DeepSeek replications
+and limitations) is [docs/jan02-working-paper-draft.md](docs/jan02-working-paper-draft.md); the
+navigation table is [docs/jan02-day-summary.md](docs/jan02-day-summary.md).
+
 The **2 Jan neutral-source ladder** ([protocol](docs/jan02-neutral-source-protocol.md),
 [report](docs/jan02-neutral-source-report.md)) asked which part of `Reference note:` matters.
 On the six AIME 2025–2026 items, with three wrong votes fixed and the identical correct sentence
