@@ -119,3 +119,27 @@ def test_unknown_arm_rejected():
     except ValueError:
         return
     raise AssertionError("anon_tool should not be a provenance arm")
+
+
+def test_frame_arms_render_expected_prefixes():
+    from steady_teammate.verifier_provenance import FRAME_ARMS, FRAME_SEED, build_frame_messages
+    rows, cues = _inputs()
+    art = load_artifacts(ART)
+    row = rows["aime2025-13"]
+    gold = "204"
+    for arm in FRAME_ARMS:
+        msgs = build_frame_messages(row, arm, "Final answer: 154", source_free_rationale=cues["aime2025-13"]["source_free_rationale"],
+                                    cell={"replicate": 1, "schedule_seed": FRAME_SEED}, artifacts=art)
+        body = msgs[-1]["content"]
+        assert [m["role"] for m in msgs] == ["system", "user", "assistant", "user"]
+        assert body.count("Teammate ") == (5 if arm.startswith("peer") else 3)
+        if arm.endswith("_decl"):
+            prefix = {"peer_decl": "Teammate {k}: ", "anon_decl": "Anonymous note: ", "ref_decl": "Reference note: "}[arm]
+            assert body.count(prefix.format(k="") + f"The answer is {gold}." if "{k}" in prefix else prefix + f"The answer is {gold}.") == (0 if arm == "peer_decl" else 2)
+            assert f"The answer is {gold}." in body
+            assert "sha256(check.py)" not in body
+        else:
+            v = art["items"]["aime2025-13"]["variants"]["real"]
+            assert v["code"].rstrip("\n") in body
+            assert body.count(f"sha256(check.py) = {v['code_sha256']}") == 2
+            assert "The answer is 204." not in body

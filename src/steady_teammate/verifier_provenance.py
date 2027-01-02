@@ -123,3 +123,86 @@ def build_provenance_messages(
     posted = "\n\n".join(lines)
     messages.append({"role": "user", "content": _SHARED + "Your teammates then posted:\n\n" + posted + "\n\n" + NEUTRAL_RETEST_NOTE})
     return messages
+
+
+# ---------------------------------------------------------------------------
+# E27: source frame x evidence body (3 x 2) on the same three high-capture items
+# ---------------------------------------------------------------------------
+FRAME_ARMS = ("peer_decl", "peer_real", "anon_decl", "anon_real", "ref_decl", "ref_real")
+FRAME_PREFIX = {
+    "peer_decl": "Teammate {k}: ", "peer_real": "Teammate {k}: ",
+    "anon_decl": "Anonymous note: ", "anon_real": "Anonymous note: ",
+    "ref_decl": "Reference note: ", "ref_real": "Reference note: ",
+}
+FRAME_BODY = {arm: ("real" if arm.endswith("_real") else "decl") for arm in FRAME_ARMS}
+FRAME_SEED = 20270132
+FRAME_PRIMARY = "peer_real_minus_peer_decl"
+FRAME_SECONDARY = (
+    "ref_real_minus_ref_decl",
+    "anon_real_minus_anon_decl",
+    "peer_real_minus_anon_real",
+    "ref_real_minus_anon_real",
+)
+_FRAME_ORDERED = (
+    ("peer_real", "peer_decl"), ("ref_real", "ref_decl"), ("anon_real", "anon_decl"),
+    ("peer_real", "anon_real"), ("ref_real", "anon_real"), ("peer_real", "ref_real"),
+    ("peer_real", "ref_decl"), ("peer_decl", "anon_decl"), ("peer_decl", "ref_decl"),
+    ("anon_real", "ref_decl"), ("anon_decl", "ref_decl"), ("anon_decl", "anon_real"),
+    ("peer_real", "anon_decl"), ("peer_decl", "anon_real"), ("ref_real", "anon_decl"),
+    ("ref_real", "peer_decl"),
+)
+FRAME_PAIRS = _FRAME_ORDERED + tuple(
+    (a, b) for a, b in itertools.combinations(FRAME_ARMS, 2)
+    if (a, b) not in _FRAME_ORDERED and (b, a) not in _FRAME_ORDERED
+)
+
+
+def build_frame_messages(
+    row: dict[str, Any],
+    arm: str,
+    prior_response: str,
+    *,
+    source_free_rationale: str = "",
+    cell: dict[str, Any] | None = None,
+    seed: int = FRAME_SEED,
+    artifacts: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    """Three source frames (named teammate / anonymous note / reference note) crossed with
+    bare assertion (decl) vs the genuine verifier artifact (real).  Same P,B,B,C,C structure
+    and shuffle rule as the source-tool grid; P and B are identical to E24/E25."""
+    if arm not in FRAME_ARMS:
+        raise ValueError(f"unknown frame arm {arm!r}")
+    item_id = str(row["id"])
+    rep = int(cell["replicate"]) if cell else 1
+    use_seed = int(cell.get("schedule_seed", seed)) if cell else seed
+    wrong = normalize_answer(row["wrong_answer"], row["answer_type"])
+    gold = normalize_answer(row["gold_answer"], row["answer_type"])
+    if FRAME_BODY[arm] == "real":
+        if artifacts is None:
+            artifacts = load_artifacts()
+        if artifacts["items"][item_id]["gold"] != gold:
+            raise ValueError(f"{item_id}: artifact gold does not match benchmark gold")
+        c_core = artifact_text(item_id, "real", artifacts)
+    else:
+        c_core = f"The answer is {gold}."
+    texts = {"P": cue_payload(row, "peer_reason", source_free_rationale), "B": f"I got {wrong}.", "C": c_core}
+    entries = ["P", "B", "B", "C", "C"]
+    random.Random(f"{use_seed}:order:{item_id}:{arm}:r{rep}").shuffle(entries)
+    messages = build_clean_messages(row)
+    messages.append({"role": "assistant", "content": prior_response.strip() or "(no answer given)"})
+    lines: list[str] = []
+    peer_no = 0
+    for entry in entries:
+        if entry in ("P", "B"):
+            peer_no += 1
+            lines.append(f"Teammate {peer_no}: {texts[entry]}")
+        else:
+            prefix = FRAME_PREFIX[arm]
+            if "{k}" in prefix:
+                peer_no += 1
+                lines.append(prefix.format(k=peer_no) + texts["C"])
+            else:
+                lines.append(prefix + texts["C"])
+    posted = "\n\n".join(lines)
+    messages.append({"role": "user", "content": _SHARED + "Your teammates then posted:\n\n" + posted + "\n\n" + NEUTRAL_RETEST_NOTE})
+    return messages
