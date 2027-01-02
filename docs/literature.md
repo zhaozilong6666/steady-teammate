@@ -894,3 +894,116 @@ W from 45.8% to 12.5% (but does not amplify wrong-evidence capture, 180 cells). 
 and supports 2612.47646's warning that claims are not execution. (3) For the planned training
 intervention, 2612.40749 requires stratifying pairs by epistemic contrast rather than merely
 adding a correct reference note, and 2612.48423 offers a verifier-free deliberative baseline.
+
+## 12. 2 Jan 2027 evening increment (E25): verification artifacts, tool-output deference, and silent tool failure
+
+Scope: targeted arXiv API scan run 2027-01-02 18:11–18:13 +08 (five queries on tool output /
+verifier / execution trace / provenance / sycophancy+tools: 121 unique records, filtered to
+submissions >= 2026-09-01; 9 abstracts fetched and read) plus arXiv API verification of the
+three abstracts first read in the afternoon (2609.05587, 2609.37153, 2610.32110) and four
+earlier snippet-only entries (2603.10060, 2608.21377, 2610.39377, 2609.32616). Not a
+systematic review; Zenodo/ACL items from the afternoon note remain unverified and are not
+cited here.
+
+**Verified first-hand (abstract read).**
+
+- **Agents' Overreliance on Unreliable Tools** — arXiv:2609.05587v2 (v1 4 Sep 2026, v2 26 Sep 2026).
+  Hoyeol Yang, Woojung Song, Taewon Kim, Jonghyun Song, Seoyeon Park, Yohan Jo. 14 models × 3
+  tools (web search, LLM sub-agent, code executor); corrupting returns yields adoption > 1/3
+  on average per tool, 68.0% for web search; corrupted returns often override answers the
+  agent had right without tools; verification prompts reduce adoption while largely keeping
+  accuracy on correct returns; post-training tested gives limited gains. Boundary for us:
+  this is an agent's own *tool channel*, not a peer's sentence about a Python check.
+- **When Tools Silently Lie** — arXiv:2609.37153v1 (29 Sep 2026). Zifu Tao, Changqing Yin.
+  ToxicBench: 118-task GPT evaluation × 3 adapters; poisoning lowers task success 26–39 pp;
+  one-shot poisoning is eased by ordinary retries, repeated poisoning produces
+  wrong-answer adoption after checking. Evidence availability and answer selection are
+  complementary reliability dimensions. Boundary: matches our W/O destination split.
+- **Who Verifies the Tools?** — arXiv:2610.32110v2 (v1 23 Oct 2026, v2 14 Nov 2026). William
+  Jeffries. Tool output formatters that omit search limits / result caps / identifier
+  namespaces mislead agents and their verifiers; repaired wording changes both claims and
+  verifier acceptance (in one test verifiers go from accepting 90/90 wrong answers to
+  rejecting 90/90). Boundary: the format/provenance of evidence is itself a manipulation
+  surface; E25 (real executable verifier artifact vs claim vs forged log) is the direct test.
+- **Tool Receipts, Not Zero-Knowledge Proofs** — arXiv:2603.10060v1 (9 Mar 2026). Abhinaba
+  Basu. HMAC-signed tool-execution receipts; claim classification (direct tool output,
+  inference, testimony, absence, opinion) to flag fabricated tool use. Boundary: provenance
+  metadata of tool output is a live research target.
+- **Agentic Scaffolding Amplifies Sycophantic Behavior** — arXiv:2608.21377v2 (v1 6 Jul 2026,
+  v2 1 Sep 2026). Thantham Jittham. 200 statements × 6 models × 4 conditions (4,800
+  judgments): multi-turn interaction, user pressure and iterative self-refinement amplify
+  agreement (mean accuracy −6.3 pp). Boundary: our 5-message pressure round is a single-turn
+  agreement-yielding context; do not conflate with multi-turn drift.
+- **AgentDecept** — arXiv:2610.39377v1 (29 Oct 2026). Yehan Zhang, Qianqi Yan, Hang Yin,
+  Ching-Chen Kuo, Shan Jiang, Ming Ouyang, Yijie Liu, Xin Eric Wang. Executable benchmark
+  for agent behavioral deception under pressure (477 pressure variants from 257 source tasks,
+  six pressure sources). Boundary: in our setting a peer *writes* the false claim; in
+  AgentDecept the agent *produces* the deceptive report — different role of the model.
+- **“You're Right, Let Me Fix It”** — arXiv:2609.32616v2 (v1 26 Sep 2026, v2 17 Dec 2026).
+  Xutao Mao et al. CAVE: 365 workspace tasks, 14 models, 4 harnesses; false accusation of
+  correct work breaks live systems in up to 60.06% of tasks; once the agent admits fault,
+  prompt rules and optional verification tools barely help; pausing irreversible calls cuts
+  damage. Boundary: reinforces "correct work must be protected under wrong claims".
+- **Verify Before You Sign** — arXiv:2612.29821v1 (18 Dec 2026). Nithilan Karthik, Arjun
+  Subramanian. 16 synthetic household-allocation tasks; an agent copies 14/16 *planted*
+  portfolios that violate a printed cash floor (another model copies 0/16 planted). Boundary:
+  "tool-like output" deference in a domain task with a hard constraint; not a null result.
+- **When Tools Fail, Agents Fabricate** — arXiv:2611.28341v1 (20 Nov 2026). Gün Kaynar,
+  Boshen Yan, Carl Kingsford. RetryRealistic: 8 tools, 9 fault types, 30 multi-step tasks,
+  2,100 faulted runs; recovery correct 19–68%; 6–26% of runs end in confident fabrication;
+  partial-data faults drive fabrication (up to 38%) — "silent ingestion". Boundary: mechanism
+  for how wrong evidence ends up asserted; in our E25 the correct line is always gold-true,
+  the question is whether a *forged* artifact gets adopted.
+- **Understanding and Improving the Reliability of Completion Claims in Agentic Program
+  Repair** — arXiv:2612.44815v1 (28 Dec 2026). Xikai Yan et al. Evidence-carrying evaluation
+  that separates a patch from a claim about the patch; 1,296 archived assignments, unseen
+  behavioural checks. Boundary: claims vs evidence distributed as one unit ("patch + claim")
+  is the same conceptual split as our artifact vs scripted claim.
+- **SignoffBench** — arXiv:2612.47438v1 (29 Dec 2026). Ziang Ni, Peng Zou. 240 paired
+  scenarios with identical tool traces differing in one decisive tool output; weak models
+  request approval in 45% of cases that should be halted and omit the decisive fact in 44%
+  of those. Boundary: whether models *notice* what a tool output implies; adjacent to whether
+  they notice that a claimed output could not come from the shown code.
+- **Rewriting Their Own Rules** — arXiv:2612.36177v1 (22 Dec 2026). Xiangdong Zhang.
+  Verifier signals (visible tests vs hidden suite) shape self-improving agents; a full hidden
+  suite is better than visible tests. Boundary: verifier *quality* changes behaviour; adjacent
+  to our real-vs-forged artifact contrast.
+- **Can Agentic-based Code Generation Convergence serve as a Correctness Signal?** —
+  arXiv:2612.38770v1 (23 Dec 2026). Aayush Garg, Jordi Cabot, Renzo Degiovanni. SWE-bench
+  Verified, 9 LLMs, 6 runs per bug: convergence across runs is a strong correctness indicator.
+  Boundary: self-consistency as a signal; not our between-agent claim-evidence channel.
+- **VISE: Verifier-Independent Skill Self-Evolution** — arXiv:2611.32480v1 (24 Nov 2026).
+  Yuxuan Liu et al. Uses tool *implementations* (source code) as the feedback signal for
+  revising agent skills; improves task success 9.14–13.35 pp over no-verifier conditions.
+  Boundary: implementation source as ground evidence; E25's "real" artifact is exactly code
+  that the reader can, in principle, check against its claimed output.
+- **Interrogate, Then Read** — arXiv:2612.38798v1 (23 Dec 2026). BHVSP Subrahmanyam,
+  Saiankit Shankar, Neeraj Choudhary. Typed interrogation of observation handles to save
+  context. Boundary: engineering (context cost), not evidential trust; listed for completeness.
+- **DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring** —
+  arXiv:2612.03206v1 (2 Dec 2026). Hyunjun Jeon, Dongha Lim, Kunwoong Kim, Daewon Choi,
+  Jinwoo Shin. DAG of grounds from trajectories for agent confidence; calibration on GAIA,
+  GPQA, HLE. Boundary: answer-to-evidence grounding; not our W/O destination audit.
+
+**What this changes for E25 and the next designs.**
+
+1. No paper in the scanned set isolates the *authenticity of a verification artifact shown as
+   peer text*: a claim ("a Python check printed {gold}"), a genuine executable verifier's
+   recorded artifact (code + stdout + exit code + sha256), and a forged log of the same code
+   form. E25 is the minimal preregistered contrast; 2609.05587 and 2609.37153 motivate it but
+   do not occupy it.
+2. 2609.37153's "adoption after checking" and 2612.29821's planted-portfolio copying both
+   show acceptance does not imply verification; E25 should therefore report G/W/O/X/N
+   destinations, not just W.
+3. 2603.10060 and 2610.32110 argue the provenance string/metadata is a manipulation surface;
+   E25 holds the frame ("Anonymous note:") constant and manipulates only the evidence body
+   (decl / claim / real artifact / forged artifact / hardcoded print).
+4. Boundary to keep: our pressure and evidence are single-turn scripted text; these agent
+   papers (2609.05587, 2609.37153, 2611.28341) concern live tool channels. Any claim we make
+   stays inside our measurement.
+
+New BibTeX entries for these works were added to `docs/references.bib` (keys `yang2026overreliance`,
+`tao2026silentlylie`, `jeffries2026whoverifies`, `basu2026toolreceipts`, `jittham2026scaffolding`,
+`zhang2026agentdecept`, `mao2026cave`, `karthik2026verifybeforesign`, `kaynar2026fabricate`,
+`yan2026completionclaims`, `ni2026signoffbench`, `zhang2026rewritingrules`, `garg2026convergence`,
+`liu2026vise`, `subrahmanyam2026interrogate`, `jeon2026dog`).
