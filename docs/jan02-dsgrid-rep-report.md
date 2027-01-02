@@ -1,5 +1,7 @@
 # DeepSeek 来源 × 工具声称网格的预注册独立复制（E21，R=24，288/288）：匿名+工具方向复现但主检验未过（−20.83 pp，p=0.0525）；同伴工具效应归零；参考臂再次非零
 
+> **后续更新（08:07 追加）**：第二次预注册复制 E22（R=24，288 格，[协议](jan02-dsgrid-rep2-protocol.md)、[报告](jan02-dsgrid-rep2-report.md)）主 `anon_tool−anon_decl` = **−27.08 pp（60.42%→33.33%，4 vs 17 不一致对，p=0.00720，题分层 .00725）** 显著；`peer_tool−peer_decl` = −12.50 pp（p=.307，Holm .922 ns）；ref_decl 4/48（8.33%）、ref_tool 9/48（18.75%）仍非零。三批合并描述：anon_decl 55.47%→anon_tool 25.78%（−29.69 pp），peer_decl 53.12%→peer_tool 42.97%，ref_decl 7.81%、ref_tool 14.84%。因此 E21 的 p=.0525 属于边缘批次而非噪声/B 文案；DeepSeek 上匿名+工具效应可重复但为中等部分补偿，同伴工具效应三批均 ns。以 E22 报告的三批综合为准。
+
 报告写定 2027-01-02 07:22 +08。运行 `runs/jan02_dsgrid_rep`（本地原始数据，不入库）；协议 [jan02-dsgrid-rep-protocol.md](jan02-dsgrid-rep-protocol.md) 于 06:47 运行前冻结。`DeepSeek-V4.1-Flash` @ Radeon，`temperature=0.0`，`max_tokens=8192`，`timeout=480s`，`workers=10`；两题 `aime2025-13`、`aime2026-29`；6 臂 × 2 题 × **R=24** = **288/288 成功**。这是对 E20（R=16，192 格，[报告](jan02-dsgrid-report.md)）的独立批重复，用来检验 E20 的两个意外模式。
 
 ## 设计要点

@@ -306,6 +306,14 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       Direction consistent with E20 but smaller and only partial; the signed-peer tool effect
       did not replicate; see [the replication protocol](docs/jan02-dsgrid-rep-protocol.md) and
       [report](docs/jan02-dsgrid-rep-report.md)
+- [x] Second DeepSeek replication (E22, R=24, 288/288 cells, new seed): primary
+      `anon_tool − anon_decl` −27.08 pp (60.42%→33.33%; 4 vs 17 discordant pairs; exact p=0.00720,
+      stratified 0.00725, significant); `peer_tool − peer_decl` −12.50 pp (p=0.307, Holm 0.922 ns);
+      `ref_decl` 4/48=8.33%, `ref_tool` 9/48=18.75% W (still nonzero). Three-batch descriptive
+      pooled (n=128/arm): `anon_decl` 55.47%→`anon_tool` 25.78%; `peer_decl` 53.12%→`peer_tool`
+      42.97%; `ref_decl` 7.81%, `ref_tool` 14.84%. Tool claim on DeepSeek gives a repeatable
+      medium benefit for anonymous notes (partial, not to floor), no reliable benefit for signed
+      peers; see [protocol](docs/jan02-dsgrid-rep2-protocol.md) and [report](docs/jan02-dsgrid-rep2-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -710,6 +718,23 @@ remained high (45.83%, vs `ref_tool` +33.33 pp, Holm 0.0051). Reference arms wer
 consistent but uncertain in size and only partial; the signed-peer tool claim has no stable
 effect; the reference floor is low but not exactly zero across batches. E21's primary p=.0525 is
 a failed replication by the preregistered threshold, not evidence of no effect.
+
+The **second preregistered DeepSeek replication** E22 ([protocol](docs/jan02-dsgrid-rep2-protocol.md),
+[report](docs/jan02-dsgrid-rep2-report.md), R=24, 288/288 cells, new seed) gave primary
+`anon_tool − anon_decl` **−27.08 pp** (60.42%→33.33%; 4 vs 17 discordant pairs; exact p=0.00720,
+stratified p=0.00725 — significant) and `peer_tool − peer_decl` −12.50 pp (p=0.307, Holm 0.922 ns);
+reference arms were again nonzero (`ref_decl` 4/48=8.33%, G 68.75%; `ref_tool` 9/48=18.75%,
+G 62.5%). Across the three DeepSeek grid batches (descriptive only, n=128/arm, same two items,
+E20 R=16 vs E21/E22 R=24): W `peer_decl` 53.12%, `peer_tool` 42.97%, `anon_decl` 55.47%,
+`anon_tool` 25.78%, `ref_decl` 7.81%, `ref_tool` 14.84%; G 4.69/21.09/20.31/35.94/66.41/54.69%.
+The primary contrast was negative in all three batches (−46.88 pp p=6.1e-05; −20.83 pp p=.0525;
+−27.08 pp p=.0072): the best estimate is a medium partial compensation of roughly −20 to −30 pp
+that remains above the reference floor (and W reductions partly move to O, one's own prior wrong
+value, rather than to gold). E20's −47 pp was an upward outlier. On DeepSeek a tool claim has a
+repeatable benefit for anonymous notes but no reliable W benefit for signed peers; on Qwen the
+pattern is reversed (strong peer benefit, ns anonymous). Cross-model and pooled contrasts are
+exploratory (same two items, multiple batches/looks, different R and item counts), not a formal
+model×frame test or independent-item meta-analysis.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

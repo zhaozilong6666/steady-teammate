@@ -39,7 +39,7 @@ def main() -> None:
     runs = sys.argv[1:] or [
         "jan02_neutral_qwen", "jan02_tool_qwen", "jan02_wrong_tool_qwen", "jan02_claims_qwen",
         "jan02_auth_qwen", "jan02_cross_deepseek", "jan02_grid_qwen_r2",
-        "jan02_dsgrid_qwen", "jan02_dsgrid_rep", "jan02_neutral_peer_fix", "jan02_cross_deepseek_peer_fix",
+        "jan02_dsgrid_qwen", "jan02_dsgrid_rep", "jan02_dsgrid_rep2", "jan02_neutral_peer_fix", "jan02_cross_deepseek_peer_fix",
         "jan02_grid_qwen",
     ]
     out = []

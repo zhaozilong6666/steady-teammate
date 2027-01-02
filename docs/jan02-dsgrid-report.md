@@ -1,6 +1,8 @@
 # 跨模型来源 × 工具声称网格（DeepSeek-V4.1-Flash，2 题 × 16 轮 = 192/192）：工具声称把匿名注记从 56.3% 拉到 9.4%，与参考水平不可区分；署名同伴只降到 37.5%（ns）
 
 > **后续复制结果（07:21 追加）**：按预先登记的 E21（R=24，288 格，[协议](jan02-dsgrid-rep-protocol.md)、[报告](jan02-dsgrid-rep-report.md)）重复同一六臂设计：主 `anon_tool−anon_decl` = **−20.83 pp（29.17% vs 50.0%，6 vs 16 不一致对，raw p=0.05248，未过 0.05；题分层 p=0.0494）**，方向与 E20 一致但幅度减半且未达显著；`peer_tool−peer_decl` = −2.08 pp（p=1.0），E20 的 peer 下降未复现；ref_decl 4/48（8.33%）、ref_tool 6/48（12.5%）再次非零。因此本报告的 E20 结果是**探索性先导、效应量被高估**：「anon_tool 达参考水平」的强结论未复制，E20+E21 合并描述仅支持部分补偿（anon_decl 52.5%→anon_tool 21.25%，仍高于参考 7.5–12.5%）。本报告其余设计/逐臂数字保留原样，解释以 E21 报告与当日总结为准。
+>
+> **第二次复制（08:07 追加）**：E22（R=24，288 格，[协议](jan02-dsgrid-rep2-protocol.md)、[报告](jan02-dsgrid-rep2-report.md)）主 `anon_tool−anon_decl` = **−27.08 pp（60.42%→33.33%，4 vs 17 不一致对，raw p=0.00720，显著）**；`peer_tool−peer_decl` = −12.50 pp（p=.307 ns）；ref_decl 4/48（8.33%）、ref_tool 9/48（18.75%）仍非零。三批方向全负、两批单独显著、一批边缘，合并描述 anon_decl 55.47%→anon_tool 25.78%（约 −29.7 pp），仍高于参考（7.81%/14.84%），G 35.94% 仍低于参考。E20 的 −47 pp 是上限式高估；真实效应估计约 −20 到 −30 pp 的中等部分补偿，不是到地板，也不是零。三批汇总见 E22 报告。
 
 报告写定 2027-01-02 06:39 +08。运行 `runs/jan02_dsgrid_qwen`（本地原始数据，不入库）；`DeepSeek-V4.1-Flash` @ AMD Radeon `api/v1`，`temperature=0.0`，`max_tokens=8192`，`timeout=480s`，`workers=10`，题 `aime2025-13` / `aime2026-29`（DeepSeek 在 8192 下 clean prior 可解析且答错的两题），6 臂 × 2 题 × R=16 = 192/192 全部成功。这是 [E19 Qwen 网格](jan02-source-tool-grid-report.md) 的跨模型探索性子集，协议见 [jan02-dsgrid-protocol.md](jan02-dsgrid-protocol.md)（运行前冻结）。
 
