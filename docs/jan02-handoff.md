@@ -4,7 +4,7 @@
 
 - 目标：接续 01-02 凌晨会话，继续推进到 09:00，不中断，成果上传 GitHub。
 - 仓库：`D:\steady-teammate`，remote `origin https://github.com/zhaozilong6666/steady-teammate.git`，主分支 `main`。本时段所有提交均已 push，最新见 `git log --oneline`（E22 与逐题合并后最新提交 `b11ae46`，随后还会有本交接提交）。
-- 总账（`analysis/jan02_day/aggregate.json`）：**10 个有效设计、2,580/2,580 有效格、13,635,953 valid completion tokens、有效 N=100**。含撤回的 bug 运行 E19a 与两个原始 bug 臂的 12 份 `calls.jsonl`：2,948 成功格、3,462 行、514 瞬态错误行（全部重试覆盖，最终 error=0）、15,886,811 completion tokens、108 length。`runs/` 原始账本本地保留、不入库；协议/报告/日志/记分表/摘要入库。全套 148 tests 通过。
+- 总账（`analysis/jan02_day/aggregate.json`）：**11 个有效设计、2,740/2,740 有效格、14,149,578 valid completion tokens、有效 N=107**（含 08:14–08:49 新增 E23 工具来源特异性 160 格）。含撤回的 bug 运行 E19a 与两个原始 bug 臂的 13 份 `calls.jsonl`：3,108 成功格、3,658 行、550 瞬态错误行（全部重试覆盖，最终 error=0）、16,400,436 completion tokens、115 length。`runs/` 原始账本本地保留、不入库；协议/报告/日志/记分表/摘要入库。全套 148 tests 通过。
 
 ## 10 个有效设计一览
 

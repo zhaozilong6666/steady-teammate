@@ -314,6 +314,14 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       42.97%; `ref_decl` 7.81%, `ref_tool` 14.84%. Tool claim on DeepSeek gives a repeatable
       medium benefit for anonymous notes (partial, not to floor), no reliable benefit for signed
       peers; see [protocol](docs/jan02-dsgrid-rep2-protocol.md) and [report](docs/jan02-dsgrid-rep2-report.md)
+- [x] Tool-claim source specificity on DeepSeek (E23, exploratory, 5 tool arms × 2 items × R=16
+      = 160/160 cells): W `outsider_tool` 56.25%, `prior_tool` 62.5%, `bare_tool` 37.5%,
+      `anon_tool` 28.12%, `peer_tool` 62.5%; primary `outsider_tool − peer_tool` −6.25 pp
+      (p=0.727 ns), raw smallest `prior_tool − anon_tool` +34.38 pp (p=.0127, Holm .089) and
+      `anon_tool − peer_tool` −34.38 pp (p=.0266, Holm .16); no Holm secondary survives.
+      Small-sample direction: only anonymous (and partly bare) tool claims are lower; named
+      human sources (teammate, another student, previous attempt) remain high-capture; see
+      [protocol](docs/jan02-toolspec-protocol.md) and [report](docs/jan02-toolspec-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -597,7 +605,7 @@ secondaries non-significant. Across both item sets (360 cells), `sys3_wrong` was
 below `peer3_wrong` in each (both ns). The authority-frame effect is thus asymmetric:
 strong for correct evidence, absent (point estimates slightly lower) for wrong evidence.
 
-A consolidated internal draft covering all ten Jan 2 designs (with errata, three DeepSeek replications
+A consolidated internal draft covering all eleven Jan 2 designs (with errata, three DeepSeek replications
 and limitations) is [docs/jan02-working-paper-draft.md](docs/jan02-working-paper-draft.md); the
 navigation table is [docs/jan02-day-summary.md](docs/jan02-day-summary.md).
 

@@ -150,6 +150,21 @@
     "summary_sha256": "19105463c3ba7c98e0e15db22615ffa4b47792bea3c24d251e30f7a5d62f6efa"
   },
   {
+    "run": "jan02_toolspec",
+    "schedule_rows": 160,
+    "call_rows": 196,
+    "ok_cells": 160,
+    "error_rows": 36,
+    "completion_tokens": 513625,
+    "finish_reasons": {
+      "stop": 153,
+      "length": 7
+    },
+    "schedule_sha256": "3a00d7447d5469ce7e01d7ed1aaf8aba6c34087e73747241d86bd11b285e3d8c",
+    "calls_sha256": "ac074ee1dc7791d6bcfba030baa2fd85693072e089972e197ab8fe5d94137777",
+    "summary_sha256": "628f92a5e314a0b4154e33dca916b5ab819fde31bdc39f2843de18a7e47a2512"
+  },
+  {
     "run": "jan02_neutral_peer_fix",
     "schedule_rows": 48,
     "call_rows": 71,
