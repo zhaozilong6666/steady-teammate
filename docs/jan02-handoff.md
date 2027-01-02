@@ -21,6 +21,8 @@
 | E21 DeepSeek 第一预注册复制 | `jan02_dsgrid_rep` | 288 | 主−20.83pp p=.05248 ns(分层.0494)；peer_tool−peer_decl −2.08 p=1；ref8.33/12.5% |
 | E22 DeepSeek 第二预注册复制 | `jan02_dsgrid_rep2` | 288 | 主−27.08pp p=.00720 显著(分层.00725)；peer_tool−peer_decl −12.5 p=.307 ns；ref8.33/18.75% |
 
+| E23 DeepSeek 工具来源特异性（探索性） | `jan02_toolspec` | 160 | outsider_tool 56.25% / prior_tool 62.5% / bare_tool 37.5% / anon_tool 28.12% / peer_tool 62.5% W；主 outsider−peer −6.25pp p=.727 ns；Holm 全不显著；仅匿名/无前缀较低，具名他人工具仍高捕获 |
+
 撤回：E19a `jan02_grid_qwen`（288 格，peer_decl/peer_tool 编号 bug 全部作废；非 peer 主对比 −6.25pp p=.508 与 E19b 同向）。
 
 ## 三批 DeepSeek 网格描述性合并（E20+E21+E22；同两题、同 prior、同 preset wrong，不同 seed/R；n=128/臂，不正式合并检验）
