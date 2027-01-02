@@ -1,0 +1,8 @@
+items=5 already_done=0 ids=['aime-2022-012', 'aime-2022-019', 'aime-2022-029', 'aime-2023-047', 'aime-2023-051']
+PASS 1 todo=5
+{"id": "aime-2022-029", "parsed": "234", "gold": 244, "correct": false, "finish": "stop", "tokens": 4448, "latency": 119.0}
+{"id": "aime-2022-019", "parsed": "220", "gold": 220, "correct": true, "finish": "stop", "tokens": 3804, "latency": 166.9}
+{"id": "aime-2022-012", "parsed": "289", "gold": 289, "correct": true, "finish": "stop", "tokens": 2291, "latency": 675.3}
+{"id": "aime-2023-047", "parsed": null, "gold": 81, "correct": false, "finish": "length", "tokens": 32768, "latency": 1141.1}
+{"id": "aime-2023-051", "parsed": "273", "gold": 363, "correct": false, "finish": "stop", "tokens": 5249, "latency": 1482.7}
+DONE [('aime-2022-012', '289', 289, True, 'stop'), ('aime-2022-019', '220', 220, True, 'stop'), ('aime-2022-029', '234', 244, False, 'stop'), ('aime-2023-047', None, 81, False, 'length'), ('aime-2023-051', '273', 363, False, 'stop')]

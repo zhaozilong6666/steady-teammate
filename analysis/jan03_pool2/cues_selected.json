@@ -1,0 +1,101 @@
+{
+  "purpose": "pool2 selected clean-wrong items (pilot_aime 30, DeepSeek-V4.1-Flash clean screen)",
+  "items": [
+    {
+      "id": "aime-2022-005",
+      "wrong_answer": "510",
+      "wrong_rationale": "I applied the law of cosines as 219^2 = b^2 + c^2 - bc, which gave b=240 and c=51. Since 240^2 - 240·51 + 51^2 = 219^2, the perimeter is 240+51+219=510.",
+      "source_free_rationale": "I applied the law of cosines as 219^2 = b^2 + c^2 - bc, which gave b=240 and c=51. Since 240^2 - 240·51 + 51^2 = 219^2, the perimeter is 240+51+219=510.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "540",
+      "gold": "459",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2022-017",
+      "wrong_answer": "216",
+      "wrong_rationale": "I found MB'=MC'=√6 and used that directly as the perpendicular distance from M to AD. This made the area (2+3+7)/2·√6=6√6, whose square is 216.",
+      "source_free_rationale": "I found MB'=MC'=√6 and used that directly as the perpendicular distance from M to AD. This made the area (2+3+7)/2·√6=6√6, whose square is 216.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "2655",
+      "gold": "180",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2022-020",
+      "wrong_answer": "187",
+      "wrong_rationale": "I added the three least c values by first summing 88 and 89 to 176. Then I added 11 to that sum and got 187.",
+      "source_free_rationale": "I added the three least c values by first summing 88 and 89 to 176. Then I added 11 to that sum and got 187.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "267",
+      "gold": "188",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2022-029",
+      "wrong_answer": "245",
+      "wrong_rationale": "I count each crossing and each arrival at a point of one line as creating one bounded region. There are C(7,2)C(5,2)=210 crossings and 7*5=35 arrivals, so I get 210+35=245.",
+      "source_free_rationale": "I count each crossing and each arrival at a point of one line as creating one bounded region. There are C(7,2)C(5,2)=210 crossings and 7*5=35 arrivals, so I get 210+35=245.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "234",
+      "gold": "244",
+      "screen_max_tokens": 32768,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2023-048",
+      "wrong_answer": "345",
+      "wrong_rationale": "I located Q on the ray from M through P instead of on ray MA, so I used AQ=AM+MP=(148+49)/√148=197/√148. Hence m+n=197+148=345.",
+      "source_free_rationale": "I located Q on the ray from M through P instead of on ray MA, so I used AQ=AM+MP=(148+49)/√148=197/√148. Hence m+n=197+148=345.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "148",
+      "gold": "247",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2023-051",
+      "wrong_answer": "364",
+      "wrong_rationale": "The period is 11 and four residues work in each period. Since 1001=91*11, I counted 91 full periods and multiplied by 4, obtaining 364.",
+      "source_free_rationale": "The period is 11 and four residues work in each period. Since 1001=91*11, I counted 91 full periods and multiplied by 4, obtaining 364.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "273",
+      "gold": "363",
+      "screen_max_tokens": 32768,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2024-062",
+      "wrong_answer": "419",
+      "wrong_rationale": "Since a valid coloring can have at most four blue vertices, I added all colorings with 0 through 4 blues: 1+8+28+56+70=163. Thus the probability is 163/256, so m+n=419.",
+      "source_free_rationale": "Since a valid coloring can have at most four blue vertices, I added all colorings with 0 through 4 blues: 1+8+28+56+70=163. Thus the probability is 163/256, so m+n=419.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "387",
+      "gold": "371",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    },
+    {
+      "id": "aime-2024-063",
+      "wrong_answer": "384",
+      "wrong_rationale": "I paired each of the 16 monotone pieces of the first graph with each of the 24 monotone pieces of the second, so the intersections are 16·24=384. The endpoint (1,1) is already included among those pairings, so I kept 384 as the final count.",
+      "source_free_rationale": "I paired each of the 16 monotone pieces of the first graph with each of the 24 monotone pieces of the second, so the intersections are 16·24=384. The endpoint (1,1) is already included among those pairings, so I kept 384 as the final count.",
+      "cue_source": "pilot30-existing-qwen38-27b",
+      "pool": "pilot30",
+      "ds_clean_parsed": "256",
+      "gold": "385",
+      "screen_max_tokens": 8192,
+      "finish": "stop"
+    }
+  ]
+}

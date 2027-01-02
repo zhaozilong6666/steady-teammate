@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "correct": 21,
+    "clean_wrong": 8,
+    "truncated": 1,
+    "invalid": 0
+  },
+  "selected": [
+    "aime-2022-005",
+    "aime-2022-017",
+    "aime-2022-020",
+    "aime-2022-029",
+    "aime-2023-048",
+    "aime-2023-051",
+    "aime-2024-062",
+    "aime-2024-063"
+  ],
+  "skipped": [
+    [
+      "aime-2023-047",
+      "no parseable answer (finish=length)"
+    ]
+  ]
+}

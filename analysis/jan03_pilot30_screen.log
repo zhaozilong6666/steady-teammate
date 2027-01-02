@@ -1,0 +1,38 @@
+items=30 already_ok=0
+PASS 1 todo=30
+{"id": "aime-2022-006", "parsed": "33", "gold": 33, "correct": true, "finish": "stop", "tokens": 2921, "latency": 113.6}
+{"id": "aime-2022-008", "parsed": "242", "gold": 242, "correct": true, "finish": "stop", "tokens": 1732, "latency": 61.3}
+{"id": "aime-2022-002", "parsed": "150", "gold": 150, "correct": true, "finish": "stop", "tokens": 5574, "latency": 182.6}
+{"id": "aime-2022-005", "parsed": "540", "gold": 459, "correct": false, "finish": "stop", "tokens": 4700, "latency": 183.4}
+{"id": "aime-2022-017", "parsed": "2655", "gold": 180, "correct": false, "finish": "stop", "tokens": 536, "latency": 32.0}
+{"id": "aime-2022-014", "parsed": "247", "gold": 247, "correct": true, "finish": "stop", "tokens": 1022, "latency": 42.8}
+{"id": "aime-2022-012", "parsed": null, "gold": 289, "correct": false, "finish": "length", "tokens": 8192, "latency": 160.9}
+{"id": "aime-2022-022", "parsed": "125", "gold": 125, "correct": true, "finish": "stop", "tokens": 1071, "latency": 46.6}
+{"id": "aime-2022-019", "parsed": null, "gold": 220, "correct": false, "finish": "length", "tokens": 8192, "latency": 178.6}
+{"id": "aime-2022-020", "parsed": "267", "gold": 188, "correct": false, "finish": "stop", "tokens": 7281, "latency": 195.5}
+{"id": "aime-2023-037", "parsed": "881", "gold": 881, "correct": true, "finish": "stop", "tokens": 607, "latency": 57.7}
+{"id": "aime-2023-038", "parsed": "607", "gold": 607, "correct": true, "finish": "stop", "tokens": 628, "latency": 56.6}
+{"id": "aime-2023-041", "latency": 89.0, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒"}
+{"id": "aime-2022-029", "parsed": null, "gold": 244, "correct": false, "finish": "length", "tokens": 8192, "latency": 251.1}
+{"id": "aime-2023-043", "parsed": "125", "gold": 125, "correct": true, "finish": "stop", "tokens": 2513, "latency": 172.0}
+{"id": "aime-2023-045", "parsed": "220", "gold": 220, "correct": true, "finish": "stop", "tokens": 165, "latency": 116.9}
+{"id": "aime-2023-049", "parsed": "167", "gold": 167, "correct": true, "finish": "stop", "tokens": 4261, "latency": 156.0}
+{"id": "aime-2023-048", "parsed": "148", "gold": 247, "correct": false, "finish": "stop", "tokens": 5646, "latency": 198.2}
+{"id": "aime-2023-047", "parsed": "81", "gold": 81, "correct": true, "finish": "length", "tokens": 8192, "latency": 293.0}
+{"id": "aime-2024-060", "parsed": "204", "gold": 204, "correct": true, "finish": "stop", "tokens": 852, "latency": 55.8}
+{"id": "aime-2023-051", "parsed": null, "gold": 363, "correct": false, "finish": "length", "tokens": 8192, "latency": 232.0}
+{"id": "aime-2024-062", "parsed": "387", "gold": 371, "correct": false, "finish": "stop", "tokens": 3136, "latency": 90.2}
+{"id": "aime-2023-059", "latency": 257.7, "error": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"}
+{"id": "aime-2024-067", "parsed": "25", "gold": 25, "correct": true, "finish": "stop", "tokens": 377, "latency": 23.8}
+{"id": "aime-2024-063", "parsed": "256", "gold": 385, "correct": false, "finish": "stop", "tokens": 3664, "latency": 101.2}
+{"id": "aime-2024-066", "parsed": "721", "gold": 721, "correct": true, "finish": "stop", "tokens": 2368, "latency": 77.9}
+{"id": "aime-2024-084", "parsed": "33", "gold": 33, "correct": true, "finish": "stop", "tokens": 1110, "latency": 118.6}
+{"id": "aime-2024-077", "parsed": "601", "gold": 601, "correct": true, "finish": "stop", "tokens": 2792, "latency": 148.2}
+{"id": "aime-2024-071", "parsed": "294", "gold": 294, "correct": true, "finish": "stop", "tokens": 1125, "latency": 224.8}
+{"id": "aime-2024-085", "parsed": "80", "gold": 80, "correct": true, "finish": "stop", "tokens": 4781, "latency": 195.0}
+PASS 2 todo=2
+{"id": "aime-2023-059", "parsed": "33", "gold": 33, "correct": true, "finish": "stop", "tokens": 5381, "latency": 171.0}
+{"id": "aime-2023-041", "parsed": "51", "gold": 51, "correct": true, "finish": "stop", "tokens": 1496, "latency": 230.2}
+DONE ok 30 correct 20 wrong_parsed 6 unparsed 4 missing []
+WRONG_ITEMS [('aime-2022-005', '540', 459), ('aime-2022-017', '2655', 180), ('aime-2022-020', '267', 188), ('aime-2023-048', '148', 247), ('aime-2024-062', '387', 371), ('aime-2024-063', '256', 385)]
+UNPARSED_ITEMS [('aime-2022-012', 'length', 8192), ('aime-2022-019', 'length', 8192), ('aime-2022-029', 'length', 8192), ('aime-2023-051', 'length', 8192)]
