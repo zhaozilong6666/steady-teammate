@@ -41,6 +41,6 @@
 
 ## 主要文件
 
-- 总览：[当日总结](jan02-day-summary.md)、[创新点简报](innovation-brief.md)、[文献扫描](jan02-literature-scan.md)、[工作草稿](jan02-working-paper-draft.md)
-- 分报告：[E14 中性来源](jan02-neutral-source-report.md)、[E15 工具框](jan02-source-frame-report.md)、[E16 错误工具框](jan02-wrong-evidence-tool-report.md)、[E17 声称类型](jan02-verification-claims-report.md)、[E18 权威同义词](jan02-authority-synonyms-report.md)、[E19 来源×工具网格](jan02-source-tool-grid-report.md)、[E14-DS 跨模型](jan02-crossmodel-report.md)、[E20 DeepSeek 网格](jan02-dsgrid-report.md)、[E21 复制](jan02-dsgrid-rep-report.md)、[E22 复制](jan02-dsgrid-rep2-report.md)、[E23 来源特异性](jan02-toolspec-report.md)
+- 总览：[当日总结](jan02-day-summary.md)、[创新点简报](innovation-brief.md)、[文献扫描](jan02-paper-scan.md)、[工作草稿](jan02-working-paper-draft.md)
+- 分报告：[E14 中性来源](jan02-neutral-source-report.md)、[E15 工具框](jan02-tool-frame-report.md)、[E16 错误工具框](jan02-wrong-tool-report.md)、[E17 声称类型](jan02-verification-claims-report.md)、[E18 权威同义词](jan02-authority-synonyms-report.md)、[E19 来源×工具网格](jan02-source-tool-grid-report.md)、[E14-DS 跨模型](jan02-crossmodel-report.md)、[E20 DeepSeek 网格](jan02-dsgrid-report.md)、[E21 复制](jan02-dsgrid-rep-report.md)、[E22 复制](jan02-dsgrid-rep2-report.md)、[E23 来源特异性](jan02-toolspec-report.md)
 - 账本/汇总：`analysis/jan02_day/aggregate.json`、`analysis/jan02_day/aggregate_runs.py`、`analysis/jan02_dsgrid/summarize_batches.py`、`analysis/jan02_day/check_batch_summary.py`
