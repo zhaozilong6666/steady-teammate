@@ -25,6 +25,16 @@ def main() -> None:
     for a in ARMS:
         c = pooled[a]; nn = n[a]
         print(a, nn, c, f"W={100*c['W']/nn:.2f}%", f"G={100*c['G']/nn:.2f}%")
+    print("\nPER-ITEM pooled (exploratory):")
+    for item in ["aime2025-13", "aime2026-29"]:
+        print("item", item)
+        for a in ARMS:
+            tot = {k: 0 for k in "GWOXN"}
+            for s in summaries.values():
+                for k, v in s["by_arm"][a]["by_item"][item].items():
+                    tot[k] += v
+            nn = sum(tot.values())
+            print(f"  {a:10s} n={nn} W={tot['W']} ({100*tot['W']/nn:.1f}%) G={tot['G']} ({100*tot['G']/nn:.1f}%) O={tot['O']} N={tot['N']}")
     print("\nPRIMARY by batch:")
     for run, s in summaries.items():
         c = s["contrasts"]["anon_tool_minus_anon_decl"]
