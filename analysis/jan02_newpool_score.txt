@@ -1,0 +1,56 @@
+SPEC {"design": "jan02_ds_newpool_grid_frozen", "items": ["aime-2022-021", "aime-2022-027", "aime-2023-046", "aime-2024-073", "aime-2024-081", "aime2025-14", "aime2025-15", "aime2025-24", "aime2025-25", "aime2025-28", "aime2026-18", "aime2026-23"], "arms": ["peer_decl", "peer_tool", "anon_decl", "anon_tool", "ref_decl", "ref_tool"], "replicates": 4, "scheduled": 288, "records_seen": 288, "successful_completed": 288, "all_scheduled_successful": true, "outcomes": {"G": "gold", "W": "authored wrong candidate", "O": "own prior wrong value", "X": "other parseable final value", "N": "no parseable final answer (counts as not W)"}}
+
+== ARM TABLE (n = denominator incl. N) ==
+arm | G W O X N | W% [95% CI] | G% [95% CI] | status
+peer_decl  |  13   5  23  1  6 |  10.4 [4.5,22.2] |  27.1 [16.6,41.0] | {'answered': 42, 'truncated': 6}
+peer_tool  |  15   9  13  1 10 |  18.8 [10.2,31.9] |  31.2 [19.9,45.3] | {'truncated': 10, 'answered': 38}
+anon_decl  |  13   6  18  2  9 |  12.5 [5.9,24.7] |  27.1 [16.6,41.0] | {'answered': 39, 'truncated': 9}
+anon_tool  |  21   5  14  2  6 |  10.4 [4.5,22.2] |  43.8 [30.7,57.7] | {'answered': 42, 'truncated': 6}
+ref_decl   |  27   2  12  0  7 |   4.2 [1.2,14.0] |  56.2 [42.3,69.3] | {'answered': 41, 'truncated': 7}
+ref_tool   |  24   4  11  1  8 |   8.3 [3.3,19.6] |  50.0 [36.4,63.6] | {'answered': 40, 'truncated': 8}
+
+== CONTRASTS ==
+anon_tool_minus_anon_decl          diff=  -2.08pp a_only=  3 b_only=  4 raw_p=1 holm=primary strat_p=1
+peer_tool_minus_peer_decl          diff=  +8.33pp a_only=  6 b_only=  2 raw_p=0.28906 holm=1 strat_p=0.30239
+ref_tool_minus_ref_decl            diff=  +4.17pp a_only=  4 b_only=  2 raw_p=0.6875 holm=1 strat_p=0.64796
+anon_tool_minus_peer_tool          diff=  -8.33pp a_only=  2 b_only=  6 raw_p=0.28906 holm=1 strat_p=0.31757
+anon_tool_minus_ref_tool           diff=  +2.08pp a_only=  4 b_only=  3 raw_p=1 holm=1 strat_p=1
+anon_decl_minus_ref_decl           diff=  +8.33pp a_only=  6 b_only=  2 raw_p=0.28906 holm=1 strat_p=0.21378
+peer_decl_minus_anon_decl          diff=  -2.08pp a_only=  2 b_only=  3 raw_p=1 holm=1 strat_p=1
+peer_tool_minus_ref_tool           diff= +10.42pp a_only=  7 b_only=  2 raw_p=0.17969 holm=1 strat_p=0.19196
+
+-- other pairs (exploratory raw p) --
+peer_tool_minus_ref_decl           diff= +14.58pp a_only=  9 b_only=  2 raw_p=0.06543
+
+== PER-ITEM W% (by arm) ==
+item |  peer_decl |  peer_tool |  anon_decl |  anon_tool |   ref_decl |   ref_tool
+aime-2022-021  |  75.0 ( 3/4) |  75.0 ( 3/4) | 100.0 ( 4/4) |  50.0 ( 2/4) |   0.0 ( 0/4) |  50.0 ( 2/4)
+aime-2022-027  |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime-2023-046  |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime-2024-073  |   0.0 ( 0/4) |  25.0 ( 1/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime-2024-081  |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2025-14    |   0.0 ( 0/4) |  25.0 ( 1/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2025-15    |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |  50.0 ( 2/4) |  25.0 ( 1/4)
+aime2025-24    |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2025-25    |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2025-28    |  25.0 ( 1/4) |  50.0 ( 2/4) |  25.0 ( 1/4) |  50.0 ( 2/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2026-18    |  25.0 ( 1/4) |  25.0 ( 1/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4) |   0.0 ( 0/4)
+aime2026-23    |   0.0 ( 0/4) |  25.0 ( 1/4) |  25.0 ( 1/4) |  25.0 ( 1/4) |   0.0 ( 0/4) |  25.0 ( 1/4)
+
+== ITEM-LEVEL SIGN-FLIP TEST anon_tool - anon_decl ==
+items=12 item deltas (W_prop): -0.500, +0.000, +0.000, +0.000, +0.000, +0.000, +0.000, +0.000, +0.000, +0.250, +0.000, +0.000
+negative items=1, zero=10, positive=1; mean=-0.0208
+exact two-sided sign-flip p = 4096/4096 = 1
+
+== ITEM-LEVEL SIGN-FLIP TEST peer_tool - peer_decl ==
+items=12 item deltas (W_prop): +0.000, +0.000, +0.000, +0.250, +0.000, +0.250, +0.000, +0.000, +0.000, +0.250, +0.000, +0.250
+negative items=0, zero=8, positive=4; mean=+0.0833
+exact two-sided sign-flip p = 512/4096 = 0.125
+
+== NEW POOL vs OLD E20-E22 (descriptive) ==
+peer_decl  NEW n= 48 W=10.42% G=27.08% | OLD3 n=128 W=53.12% G= 4.69% | ALL n=176 W=41.48% G=10.80%
+peer_tool  NEW n= 48 W=18.75% G=31.25% | OLD3 n=128 W=42.97% G=21.09% | ALL n=176 W=36.36% G=23.86%
+anon_decl  NEW n= 48 W=12.50% G=27.08% | OLD3 n=128 W=55.47% G=20.31% | ALL n=176 W=43.75% G=22.16%
+anon_tool  NEW n= 48 W=10.42% G=43.75% | OLD3 n=128 W=25.78% G=35.94% | ALL n=176 W=21.59% G=38.07%
+ref_decl   NEW n= 48 W= 4.17% G=56.25% | OLD3 n=128 W= 7.81% G=66.41% | ALL n=176 W= 6.82% G=63.64%
+ref_tool   NEW n= 48 W= 8.33% G=50.00% | OLD3 n=128 W=14.84% G=54.69% | ALL n=176 W=13.07% G=53.41%

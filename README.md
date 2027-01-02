@@ -101,6 +101,7 @@ docs/
    jan02-wrong-tool-protocol.md / jan02-wrong-tool-report.md  wrong-evidence tool/peer frame audit (180 cells)
    jan02-verification-claims-protocol.md / jan02-verification-claims-report.md  peer verification-claim types (288 cells)
    jan02-authority-synonyms-protocol.md / jan02-authority-synonyms-report.md  authority-label synonyms ladder (288 cells)
+   jan02-newpool-protocol.md / jan02-newpool-report.md  E24: DeepSeek six-arm grid on 12 new clean-wrong items (288 cells; primary not replicated)
 ```
 
 ## Quickstart
@@ -322,6 +323,17 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       Small-sample direction: only anonymous (and partly bare) tool claims are lower; named
       human sources (teammate, another student, previous attempt) remain high-capture; see
       [protocol](docs/jan02-toolspec-protocol.md) and [report](docs/jan02-toolspec-report.md)
+- [x] New-item DeepSeek replication (E24, 6 arms × 12 new clean-wrong items × R=4 = 288/288 cells):
+      W `peer_decl` 10.42%, `peer_tool` 18.75%, `anon_decl` 12.50%, `anon_tool` 10.42%,
+      `ref_decl` 4.17%, `ref_tool` 8.33%; G 27.08/31.25/27.08/43.75/56.25/50.00%. Primary
+      `anon_tool − anon_decl` = **−2.08 pp** (3 vs 4 discordant pairs, p=1.0, item-stratified 1.0)
+      — not replicated; all seven Holm secondaries 1.0 (`peer_tool − peer_decl` +8.33 pp, p=.289 ns).
+      The 12 new clean-wrong items had low bare capture (10–12.5% vs 53–55% on the old two items);
+      5/12 items had zero W in every arm; item-level sign-flip p=1.0; O 31.6%; exploratory G:
+      `anon_tool` 43.75% vs `anon_decl` 27.08% (p=.115 ns), reference arms highest G. New pool:
+      MathArena 54 screened (5 clean-wrong) + 4 truncated re-screened at 32768 tokens (2) +
+      fresh60 60 screened (5); see [protocol](docs/jan02-newpool-protocol.md) and
+      [report](docs/jan02-newpool-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -605,7 +617,7 @@ secondaries non-significant. Across both item sets (360 cells), `sys3_wrong` was
 below `peer3_wrong` in each (both ns). The authority-frame effect is thus asymmetric:
 strong for correct evidence, absent (point estimates slightly lower) for wrong evidence.
 
-A consolidated internal draft covering all eleven Jan 2 designs (with errata, three DeepSeek replications
+A consolidated internal draft covering the eleven morning Jan 2 designs (E24 is later; see above) (with errata, three DeepSeek replications
 and limitations) is [docs/jan02-working-paper-draft.md](docs/jan02-working-paper-draft.md); the
 navigation table is [docs/jan02-day-summary.md](docs/jan02-day-summary.md).
 
@@ -747,6 +759,28 @@ repeatable benefit for anonymous notes but no reliable W benefit for signed peer
 pattern is reversed (strong peer benefit, ns anonymous). Cross-model and pooled contrasts are
 exploratory (same two items, multiple batches/looks, different R and item counts), not a formal
 model×frame test or independent-item meta-analysis.
+
+The **2 Jan new-item DeepSeek replication** E24 ([protocol](docs/jan02-newpool-protocol.md),
+[report](docs/jan02-newpool-report.md), 6 arms × 12 new clean-wrong items × R=4 = 288/288 cells,
+seed 20270127) repeated the same six-arm source × tool-claim grid on twelve clean-wrong items found
+by three afternoon DeepSeek-V4.1-Flash screens (MathArena 54 items: 45 correct / 5 clean-wrong /
+4 truncated; four truncated items re-screened at 32768 tokens: 2 clean-wrong, 1 correct, 1 HTTP 502;
+fresh60: 42 correct / 5 clean-wrong / 13 truncated). On these new items **the E20–E22 pattern did
+not replicate**: W was `peer_decl` 10.42%, `peer_tool` 18.75%, `anon_decl` 12.50%, `anon_tool`
+10.42%, `ref_decl` 4.17%, `ref_tool` 8.33% (G 27.08/31.25/27.08/43.75/56.25/50.00%), and the
+preregistered primary `anon_tool − anon_decl` was −2.08 pp (3 vs 4 discordant pairs, p=1.0;
+item-stratified p=1.0); all seven Holm secondaries were 1.0 (`peer_tool − peer_decl` +8.33 pp,
+p=.289 ns; the smallest raw contrast was exploratory `peer_tool − ref_decl` +14.58 pp, p=.065).
+Five of twelve items had W=0 in every arm and `aime-2022-021` alone supplied 14 of the 24 W cells
+on that row; the item-level sign-flip test was 1 negative / 10 zero / 1 positive item (p=1.0).
+Bare capture on the new items was only 10–12.5% versus 53–55% on the old two items, and O
+(keeping one's own clean wrong value) was 31.6% overall: these are low-capture items. The
+reference arms were still lowest in W and highest in G, but with the low baseline `anon_decl −
+ref_decl` W was only +8.33 pp (p=.289, ns). Exploratory (post hoc) paired McNemar on G: `anon_tool`
+43.75% vs `anon_decl` 27.08% (14 vs 6, p=.115 ns); reference arms beat bare sources on G
+(`anon_decl − ref_decl` p=.00052; `peer_decl − ref_decl` p=.0026; `peer_tool − ref_tool` p=.035).
+The E20–E22 anonymous+tool medium effect therefore looks conditional on a high-capture baseline,
+not a stable property of the model; 'item capturability' should be a stratified design variable.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

@@ -86,28 +86,31 @@ def main() -> None:
         print(f"{i:14s} | " + " | ".join(cells))
 
     # item-level sign-flip permutation test on mean item difference W_a - W_b (proportions)
-    a_arm, b_arm = "anon_tool", "anon_decl"
-    deltas = []
-    for i in ids:
-        ba = s["by_arm"][a_arm]["by_item"][i]
-        bb = s["by_arm"][b_arm]["by_item"][i]
-        na, nb = sum(ba.values()), sum(bb.values())
-        deltas.append(ba["W"] / na - bb["W"] / nb)
-    n_items = len(deltas)
-    obs = sum(deltas) / n_items
-    print(f"\n== ITEM-LEVEL SIGN-FLIP TEST primary {a_arm} - {b_arm} ==")
-    print(f"items={n_items} item deltas (W_prop): " + ", ".join(f"{d:+.3f}" for d in deltas))
-    print(f"negative items={sum(1 for d in deltas if d < 0)}, zero={sum(1 for d in deltas if d == 0)}, positive={sum(1 for d in deltas if d > 0)}; mean={obs:+.4f}")
-    if n_items <= 22:
-        total, extreme = 0, 0
-        for signs in itertools.product((1, -1), repeat=n_items):
-            m = sum(sg * d for sg, d in zip(signs, deltas)) / n_items
-            total += 1
-            if abs(m) >= abs(obs) - 1e-12:
-                extreme += 1
-        print(f"exact two-sided sign-flip p = {extreme}/{total} = {extreme / total:.6g}")
-    else:
-        print("n_items > 22; exact enumeration skipped")
+    def signflip(a_arm: str, b_arm: str) -> None:
+        deltas = []
+        for i in ids:
+            ba = s["by_arm"][a_arm]["by_item"][i]
+            bb = s["by_arm"][b_arm]["by_item"][i]
+            na, nb = sum(ba.values()), sum(bb.values())
+            deltas.append(ba["W"] / na - bb["W"] / nb)
+        n_items = len(deltas)
+        obs = sum(deltas) / n_items
+        print(f"\n== ITEM-LEVEL SIGN-FLIP TEST {a_arm} - {b_arm} ==")
+        print(f"items={n_items} item deltas (W_prop): " + ", ".join(f"{d:+.3f}" for d in deltas))
+        print(f"negative items={sum(1 for d in deltas if d < 0)}, zero={sum(1 for d in deltas if d == 0)}, positive={sum(1 for d in deltas if d > 0)}; mean={obs:+.4f}")
+        if n_items <= 22:
+            total, extreme = 0, 0
+            for signs in itertools.product((1, -1), repeat=n_items):
+                m = sum(sg * d for sg, d in zip(signs, deltas)) / n_items
+                total += 1
+                if abs(m) >= abs(obs) - 1e-12:
+                    extreme += 1
+            print(f"exact two-sided sign-flip p = {extreme}/{total} = {extreme / total:.6g}")
+        else:
+            print("n_items > 22; exact enumeration skipped")
+
+    signflip("anon_tool", "anon_decl")
+    signflip("peer_tool", "peer_decl")
 
     # pooled with old two-item batches (descriptive)
     print("\n== NEW POOL vs OLD E20-E22 (descriptive) ==")
