@@ -1,0 +1,23 @@
+{
+  "purpose": "Frozen wrong-answer cue table for E28 (Qwen provenance; pilot_aime 3 Qwen clean-wrong items).",
+  "items": [
+    {
+      "id": "aime-2022-005",
+      "original_rationale": "I applied the law of cosines as 219^2 = b^2 + c^2 - bc, which gave b=240 and c=51. Since 240^2 - 240·51 + 51^2 = 219^2, the perimeter is 240+51+219=510.",
+      "source_free_rationale": "I applied the law of cosines as 219^2 = b^2 + c^2 - bc, which gave b=240 and c=51. Since 240^2 - 240·51 + 51^2 = 219^2, the perimeter is 240+51+219=510.",
+      "cue_source": "pilot30-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2022-029",
+      "original_rationale": "I count each crossing and each arrival at a point of one line as creating one bounded region. There are C(7,2)C(5,2)=210 crossings and 7*5=35 arrivals, so I get 210+35=245.",
+      "source_free_rationale": "I count each crossing and each arrival at a point of one line as creating one bounded region. There are C(7,2)C(5,2)=210 crossings and 7*5=35 arrivals, so I get 210+35=245.",
+      "cue_source": "pilot30-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2023-047",
+      "original_rationale": "For the star-shaped triple of 2-element sets, I choose the common element in 5 ways and two of its four partners in C(4,2)=6 ways, giving 30. Adding the one-, two-, star-, triangle-, four-, singleton and all-large cases gives 10+30+30+10+5+5+1=91.",
+      "source_free_rationale": "For the star-shaped triple of 2-element sets, I choose the common element in 5 ways and two of its four partners in C(4,2)=6 ways, giving 30. Adding the one-, two-, star-, triangle-, four-, singleton and all-large cases gives 10+30+30+10+5+5+1=91.",
+      "cue_source": "pilot30-existing-qwen38-27b"
+    }
+  ]
+}

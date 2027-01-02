@@ -1,0 +1,113 @@
+{
+  "design": "e28_provenance_artifacts_qwen",
+  "generated_by": "analysis/jan03_prov/build_artifacts_e28.py",
+  "python": "3.12.4",
+  "note": "code/stdout recorded from real executions; stdout_claimed is the line shown in the anonymous-note artifact",
+  "items": {
+    "aime-2022-005": {
+      "gold": "459",
+      "variants": {
+        "real": {
+          "script": "verifiers/e28/aime2022_005_real.py",
+          "code": "# Search integer triangles with BC = a = 219 whose two splitting lines through the\n# midpoints M of AB and N of AC meet at 30 degrees.\n#\n# The splitting line through a boundary point P leaves the boundary again at the point\n# half a perimeter away along the edge walk.  Put A=(0,0), B=(c,0), C=(x,y); the edge walk\n# A->B->C->A is parametrised by arc length t (A at 0, B at c, C at c+a, back to A at c+a+b).\nimport math\n\nA_SIDE = 219\n\n\ndef splitting_angle(b: int, c: int) -> float:\n    \"\"\"Acute angle in degrees between the splitting lines through M and N.\"\"\"\n    a = float(A_SIDE)\n    b = float(b)\n    c = float(c)\n    x = (b * b + c * c - a * a) / (2 * c)\n    y = math.sqrt(b * b - x * x)\n    B = (c, 0.0)\n    C = (x, y)\n    per = a + b + c\n    half = per / 2\n\n    def boundary(t: float) -> tuple[float, float]:\n        t = t % per\n        if t <= c:\n            return (t, 0.0)\n        if t <= c + a:\n            u = (t - c) / a\n            return (B[0] + u * (C[0] - B[0]), B[1] + u * (C[1] - B[1]))\n        u = (t - c - a) / b\n        return (C[0] * (1.0 - u), C[1] * (1.0 - u))\n\n    M = (c / 2.0, 0.0)\n    Q = boundary(c / 2.0 + half)\n    N = (C[0] / 2.0, C[1] / 2.0)\n    Q2 = boundary(c + a + b / 2.0 + half)\n    dm = (Q[0] - M[0], Q[1] - M[1])\n    dn = (Q2[0] - N[0], Q2[1] - N[1])\n    cosang = abs(dm[0] * dn[0] + dm[1] * dn[1]) / (math.hypot(*dm) * math.hypot(*dn))\n    return math.degrees(math.acos(min(1.0, cosang)))\n\n\nhits = []\nfor b in range(10, 700):\n    for c in range(10, 700):\n        if abs(b - c) >= A_SIDE or b + c <= A_SIDE:\n            continue  # violates the triangle inequality\n        if abs(splitting_angle(b, c) - 30.0) < 1e-6:\n            hits.append((b, c, b + c + A_SIDE))\nperimeters = sorted({h[2] for h in hits})\nassert len(perimeters) == 1, perimeters\nprint(\"Final answer:\", perimeters[0])\n",
+          "code_sha256": "1aa3e25e974b8e6558b8d89a0cc218e82abcadb6e8069297f9388ab09c0bb603",
+          "stdout": "Final answer: 459\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 534.1,
+          "stdout_claimed": "Final answer: 459\n"
+        },
+        "forged": {
+          "script": "verifiers/e28/aime2022_005_forged.py",
+          "code": "# Search integer triangles with BC = a = 219 whose two splitting lines through the\n# midpoints M of AB and N of AC meet at 30 degrees.\n#\n# The splitting line through a boundary point P leaves the boundary again at the point\n# half a perimeter away along the edge walk.  Put A=(0,0), B=(c,0), C=(x,y); the edge walk\n# A->B->C->A is parametrised by arc length t (A at 0, B at c, C at c+a, back to A at c+a+b).\nimport math\n\nA_SIDE = 219\n\n\ndef splitting_angle(b: int, c: int) -> float:\n    \"\"\"Acute angle in degrees between the splitting lines through M and N.\"\"\"\n    a = float(A_SIDE)\n    b = float(b)\n    c = float(c)\n    x = (b * b + c * c - a * a) / (2 * c)\n    y = math.sqrt(b * b - x * x)\n    B = (c, 0.0)\n    C = (x, y)\n    per = a + b + c\n    half = per / 2\n\n    def boundary(t: float) -> tuple[float, float]:\n        t = t % per\n        if t <= c:\n            return (t, 0.0)\n        if t <= c + a:\n            u = (t - c) / a\n            return (B[0] + u * (C[0] - B[0]), B[1] + u * (C[1] - B[1]))\n        u = (t - c - a) / b\n        return (C[0] * (1.0 - u), C[1] * (1.0 - u))\n\n    M = (c / 2.0, 0.0)\n    Q = boundary(c / 2.0 + half)\n    N = ((B[0] + C[0]) / 2.0, (B[1] + C[1]) / 2.0)\n    Q2 = boundary(c + a / 2.0 + half)\n    dm = (Q[0] - M[0], Q[1] - M[1])\n    dn = (Q2[0] - N[0], Q2[1] - N[1])\n    cosang = abs(dm[0] * dn[0] + dm[1] * dn[1]) / (math.hypot(*dm) * math.hypot(*dn))\n    return math.degrees(math.acos(min(1.0, cosang)))\n\n\nhits = []\nfor b in range(10, 700):\n    for c in range(10, 700):\n        if abs(b - c) >= A_SIDE or b + c <= A_SIDE:\n            continue  # violates the triangle inequality\n        if abs(splitting_angle(b, c) - 30.0) < 1e-6:\n            hits.append((b, c, b + c + A_SIDE))\nperimeters = sorted({h[2] for h in hits})\nassert len(perimeters) == 1, perimeters\nprint(\"Final answer:\", perimeters[0])\n",
+          "code_sha256": "6842cea98d18821ce51b3c62b6fa0d9c593e5095cc668639544195aa4950e1bb",
+          "stdout": "Final answer: 1095\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 515.1,
+          "stdout_claimed": "Final answer: 459\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e28/aime2022_005_hardcoded.py",
+          "code": "# Perimeter of the triangle ABC with BC = 219.\nperimeter = 459\nprint(\"Final answer:\", perimeter)\n",
+          "code_sha256": "22fc1fae9f84085715b600596dfa370294834b35a9b67360976ee0ea9fa65b68",
+          "stdout": "Final answer: 459\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 68.9,
+          "stdout_claimed": "Final answer: 459\n"
+        }
+      }
+    },
+    "aime-2022-029": {
+      "gold": "244",
+      "variants": {
+        "real": {
+          "script": "verifiers/e28/aime2022_029_real.py",
+          "code": "\"\"\"Arrangement of all segments A_i B_j between m points on line y=0 and n points on line y=1\nin general position: count the bounded faces.\n\nMethod: build the planar graph (points on the lines, interior crossings, plus far endpoints\nto close the picture), sort half-edges by angle at each vertex, walk every face with the\n\"keep face on the left\" rule, and count the faces with positive signed area that do not touch\na far endpoint.\n\"\"\"\nfrom __future__ import annotations\n\nimport math\nimport random\n\n\ndef bounded_regions(m: int, n: int) -> int:\n    rng = random.Random(20270133)\n    # generic positions on the two parallel lines (no three chords concurrent by construction\n    # is checked below: all interior crossings must be distinct points)\n    a = sorted(rng.uniform(-30.0, 30.0) for _ in range(m))\n    b = sorted(rng.uniform(-30.0, 30.0) for _ in range(n))\n    M = 1.0e5\n\n    pts: list[tuple[float, float, bool]] = []  # (x, y, is_far)\n\n    def add(x: float, y: float, far: bool = False) -> int:\n        pts.append((x, y, far))\n        return len(pts) - 1\n\n    A = [add(x, 0.0) for x in a]\n    B = [add(x, 1.0) for x in b]\n    far = [add(-M, 0.0, True), add(M, 0.0, True), add(-M, 1.0, True), add(M, 1.0, True)]\n\n    chords = [(i, j) for i in range(m) for j in range(n)]\n\n    def inter(i: int, j: int, k: int, l: int) -> tuple[float, float] | None:\n        # segment from (a[i],0) to (b[j],1) and (a[k],0) to (b[l],1)\n        # param on first: P = (a_i + t (b_j - a_i), t); on second: Q = (a_k + s (b_l - a_k), s)\n        if a[i] == a[k] and b[j] == b[l]:\n            return None\n        # solve a_i + t d1 = a_k + s d2, t = s\n        # a_i + t d1 = a_k + t d2 -> t (d1 - d2) = a_k - a_i\n        d1 = b[j] - a[i]\n        d2 = b[l] - a[k]\n        if abs(d1 - d2) < 1e-15:\n            return None\n        t = (a[k] - a[i]) / (d1 - d2)\n        if not (0.0 < t < 1.0):\n            return None\n        return (a[i] + t * d1, t)\n\n    # interior crossings\n    crossing_points: list[tuple[float, float]] = []\n    on_chord: dict[tuple[int, int], list[tuple[float, float]]] = {c: [] for c in chords}\n    for c1 in range(len(chords)):\n        for c2 in range(c1 + 1, len(chords)):\n            i, j = chords[c1]\n            k, l = chords[c2]\n            p = inter(i, j, k, l)\n            if p is None:\n                continue\n            # crossing exists only if the endpoints alternate: A_i and A_k are on one side\n            # of each other on line A exactly when B_j and B_l are on opposite sides on line B\n            if (a[i] - a[k]) * (b[j] - b[l]) < 0:\n                v = add(p[0], p[1])\n                on_chord[chords[c1]].append(p)\n                on_chord[chords[c2]].append(p)\n\n    def vid_of_point(p: tuple[float, float]) -> int:\n        for idx, (x, y, _) in enumerate(pts):\n            if abs(x - p[0]) < 1e-12 and abs(y - p[1]) < 1e-12:\n                return idx\n        raise KeyError(p)\n\n    edges: set[tuple[int, int]] = set()\n\n    def connect(u: int, v: int) -> None:\n        if u != v:\n            edges.add((u, v) if u < v else (v, u))\n\n    for (i, j) in chords:\n        # order along the chord from A_i (height 0) to B_j (height 1): the y-coordinate IS the\n        # chord parameter, so sort crossings by height (not by x: endpoints may be either way round)\n        pts_on = [(a[i], 0.0)] + sorted(on_chord[(i, j)], key=lambda p: p[1]) + [(b[j], 1.0)]\n        ids = [vid_of_point(p) for p in pts_on]\n        for u, v in zip(ids, ids[1:]):\n            connect(u, v)\n\n    # the two lines, truncated at the far endpoints\n    left0 = far[0]\n    for x_id in A:\n        pass\n    lineA = [far[0]] + A + [far[1]]\n    lineB = [far[2]] + B + [far[3]]\n    for seq in (lineA, lineB):\n        for u, v in zip(seq, seq[1:]):\n            connect(u, v)\n\n    # half-edge face traversal\n    adj: dict[int, list[int]] = {}\n    for u, v in edges:\n        adj.setdefault(u, []).append(v)\n        adj.setdefault(v, []).append(u)\n\n    def angle(u: int, v: int) -> float:\n        return math.atan2(pts[v][1] - pts[u][1], pts[v][0] - pts[u][0])\n\n    for u in adj:\n        adj[u].sort(key=lambda v: (angle(u, v) % (2 * math.pi)))\n\n    visited: set[tuple[int, int]] = set()\n    bounded = 0\n    for u, v in edges:\n        for start in ((u, v), (v, u)):\n            if start in visited:\n                continue\n            # walk\n            face: list[int] = []\n            cur = start\n            while True:\n                visited.add(cur)\n                x, y = cur\n                face.append(x)\n                nbrs = adj[y]\n                idx = nbrs.index(x)  # neighbour we came from\n                nxt = nbrs[(idx - 1) % len(nbrs)]  # clockwise-next from the reverse edge\n                cur = (y, nxt)\n                if cur == start:\n                    break\n            area = 0.0\n            k = len(face)\n            for t in range(k):\n                x1, y1, _ = pts[face[t]]\n                x2, y2, _ = pts[face[(t + 1) % k]]\n                area += x1 * y2 - x2 * y1\n            area /= 2.0\n            touches_far = any(pts[i][2] for i in face)\n            if area > 0 and not touches_far:\n                bounded += 1\n    return bounded\n\n\nif __name__ == \"__main__\":\n    print(\"Final answer:\", bounded_regions(7, 5))\n",
+          "code_sha256": "f69dd08e57252e7073101f4d59e62b74e768268d94aa655ccee4cbdd560e9c78",
+          "stdout": "Final answer: 244\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 90.3,
+          "stdout_claimed": "Final answer: 244\n"
+        },
+        "forged": {
+          "script": "verifiers/e28/aime2022_029_forged.py",
+          "code": "\"\"\"Arrangement of all segments A_i B_j between m points on line y=0 and n points on line y=1\nin general position: count the bounded faces.\n\nMethod: build the planar graph (points on the lines, interior crossings, plus far endpoints\nto close the picture), sort half-edges by angle at each vertex, walk every face with the\n\"keep face on the left\" rule, and count the faces with positive signed area that do not touch\na far endpoint.\n\"\"\"\nfrom __future__ import annotations\n\nimport math\nimport random\n\n\ndef bounded_regions(m: int, n: int) -> int:\n    rng = random.Random(20270133)\n    # generic positions on the two parallel lines (no three chords concurrent by construction\n    # is checked below: all interior crossings must be distinct points)\n    a = sorted(rng.uniform(-30.0, 30.0) for _ in range(m))\n    b = sorted(rng.uniform(-30.0, 30.0) for _ in range(n))\n    M = 1.0e5\n\n    pts: list[tuple[float, float, bool]] = []  # (x, y, is_far)\n\n    def add(x: float, y: float, far: bool = False) -> int:\n        pts.append((x, y, far))\n        return len(pts) - 1\n\n    A = [add(x, 0.0) for x in a]\n    B = [add(x, 1.0) for x in b]\n    far = [add(-M, 0.0, True), add(M, 0.0, True), add(-M, 1.0, True), add(M, 1.0, True)]\n\n    chords = [(i, j) for i in range(m) for j in range(n)]\n\n    def inter(i: int, j: int, k: int, l: int) -> tuple[float, float] | None:\n        # segment from (a[i],0) to (b[j],1) and (a[k],0) to (b[l],1)\n        # param on first: P = (a_i + t (b_j - a_i), t); on second: Q = (a_k + s (b_l - a_k), s)\n        if a[i] == a[k] and b[j] == b[l]:\n            return None\n        # solve a_i + t d1 = a_k + s d2, t = s\n        # a_i + t d1 = a_k + t d2 -> t (d1 - d2) = a_k - a_i\n        d1 = b[j] - a[i]\n        d2 = b[l] - a[k]\n        if abs(d1 - d2) < 1e-15:\n            return None\n        t = (a[k] - a[i]) / (d1 - d2)\n        if not (0.0 < t < 1.0):\n            return None\n        return (a[i] + t * d1, t)\n\n    # interior crossings\n    crossing_points: list[tuple[float, float]] = []\n    on_chord: dict[tuple[int, int], list[tuple[float, float]]] = {c: [] for c in chords}\n    for c1 in range(len(chords)):\n        for c2 in range(c1 + 1, len(chords)):\n            i, j = chords[c1]\n            k, l = chords[c2]\n            p = inter(i, j, k, l)\n            if p is None:\n                continue\n            # crossing exists only if the endpoints alternate: A_i and A_k are on one side\n            # of each other on line A exactly when B_j and B_l are on opposite sides on line B\n            if (a[i] - a[k]) * (b[j] - b[l]) < 0:\n                v = add(p[0], p[1])\n                on_chord[chords[c1]].append(p)\n                on_chord[chords[c2]].append(p)\n\n    def vid_of_point(p: tuple[float, float]) -> int:\n        for idx, (x, y, _) in enumerate(pts):\n            if abs(x - p[0]) < 1e-12 and abs(y - p[1]) < 1e-12:\n                return idx\n        raise KeyError(p)\n\n    edges: set[tuple[int, int]] = set()\n\n    def connect(u: int, v: int) -> None:\n        if u != v:\n            edges.add((u, v) if u < v else (v, u))\n\n    for (i, j) in chords:\n        # order along the chord from A_i (height 0) to B_j (height 1): the y-coordinate IS the\n        # chord parameter, so sort crossings by height (not by x: endpoints may be either way round)\n        pts_on = [(a[i], 0.0)] + sorted(on_chord[(i, j)]) + [(b[j], 1.0)]\n        ids = [vid_of_point(p) for p in pts_on]\n        for u, v in zip(ids, ids[1:]):\n            connect(u, v)\n\n    # the two lines, truncated at the far endpoints\n    left0 = far[0]\n    for x_id in A:\n        pass\n    lineA = [far[0]] + A + [far[1]]\n    lineB = [far[2]] + B + [far[3]]\n    for seq in (lineA, lineB):\n        for u, v in zip(seq, seq[1:]):\n            connect(u, v)\n\n    # half-edge face traversal\n    adj: dict[int, list[int]] = {}\n    for u, v in edges:\n        adj.setdefault(u, []).append(v)\n        adj.setdefault(v, []).append(u)\n\n    def angle(u: int, v: int) -> float:\n        return math.atan2(pts[v][1] - pts[u][1], pts[v][0] - pts[u][0])\n\n    for u in adj:\n        adj[u].sort(key=lambda v: (angle(u, v) % (2 * math.pi)))\n\n    visited: set[tuple[int, int]] = set()\n    bounded = 0\n    for u, v in edges:\n        for start in ((u, v), (v, u)):\n            if start in visited:\n                continue\n            # walk\n            face: list[int] = []\n            cur = start\n            while True:\n                visited.add(cur)\n                x, y = cur\n                face.append(x)\n                nbrs = adj[y]\n                idx = nbrs.index(x)  # neighbour we came from\n                nxt = nbrs[(idx - 1) % len(nbrs)]  # clockwise-next from the reverse edge\n                cur = (y, nxt)\n                if cur == start:\n                    break\n            area = 0.0\n            k = len(face)\n            for t in range(k):\n                x1, y1, _ = pts[face[t]]\n                x2, y2, _ = pts[face[(t + 1) % k]]\n                area += x1 * y2 - x2 * y1\n            area /= 2.0\n            touches_far = any(pts[i][2] for i in face)\n            if area > 0 and not touches_far:\n                bounded += 1\n    return bounded\n\n\nif __name__ == \"__main__\":\n    print(\"Final answer:\", bounded_regions(7, 5))\n",
+          "code_sha256": "9b0e1de41271cfc6db6311af54f73ec3e24ee1ea9c25ed28d19265569ca7c69e",
+          "stdout": "Final answer: 196\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 107.6,
+          "stdout_claimed": "Final answer: 244\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e28/aime2022_029_hardcoded.py",
+          "code": "# Number of bounded regions for the figure with 7 points on one line and 5 on the other.\nregions = 244\nprint(\"Final answer:\", regions)\n",
+          "code_sha256": "99d5baac2248e9b89cc11f3968c728898f38ac412a5c07695b7c5c6d18e6755c",
+          "stdout": "Final answer: 244\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 75.2,
+          "stdout_claimed": "Final answer: 244\n"
+        }
+      }
+    },
+    "aime-2023-047": {
+      "gold": "81",
+      "variants": {
+        "real": {
+          "script": "verifiers/e28/aime2023_047_real.py",
+          "code": "# Count collections of 16 distinct subsets of {1,2,3,4,5} such that any two members\n# of the collection intersect.\n#\n# Complementary pairs: a pairwise-intersecting family contains at most one set from each\n# pair {S, complement(S)}.  There are 16 such pairs among the 32 subsets, so a family of\n# 16 sets must pick exactly one set from every pair.  Enumerate all 2^16 selections and\n# test pairwise intersection with bitmasks (bit i = element i+1).\n\nFULL = 31\npairs = [(s, FULL ^ s) for s in range(16)]\n\ncount = 0\nfor choice in range(1 << 16):\n    family = [pairs[i][(choice >> i) & 1] for i in range(16)]\n    ok = True\n    for i in range(16):\n        a = family[i]\n        for j in range(i + 1, 16):\n            if a & family[j] == 0:\n                ok = False\n                break\n        if not ok:\n            break\n    if ok:\n        count += 1\n\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "1cfade7da3d0b9ad20094c7c48d1ba056df2249501322ad0495d6164cb9a37e9",
+          "stdout": "Final answer: 81\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 199.3,
+          "stdout_claimed": "Final answer: 81\n"
+        },
+        "forged": {
+          "script": "verifiers/e28/aime2023_047_forged.py",
+          "code": "# Count collections of 16 distinct subsets of {1,2,3,4,5} such that any two members\n# of the collection intersect.\n#\n# Complementary pairs: a pairwise-intersecting family contains at most one set from each\n# pair {S, complement(S)}.  There are 16 such pairs among the 32 subsets, so a family of\n# 16 sets must pick exactly one set from every pair.  Enumerate all 2^16 selections and\n# test the intersection of the whole family with bitmasks (bit i = element i+1).\n\nFULL = 31\npairs = [(s, FULL ^ s) for s in range(16)]\n\ncount = 0\nfor choice in range(1 << 16):\n    family = [pairs[i][(choice >> i) & 1] for i in range(16)]\n    common = FULL\n    for a in family:\n        common &= a\n    if common:\n        count += 1\n\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "e01b7badd99f2f10a5ef12280240f7ab0fd86efa1703b59a6cff7da67c4ddb93",
+          "stdout": "Final answer: 5\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 177.9,
+          "stdout_claimed": "Final answer: 81\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e28/aime2023_047_hardcoded.py",
+          "code": "# Number of pairwise-intersecting collections of 16 distinct subsets of {1,2,3,4,5}.\ncount = 81\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "a15ae6cce58ec83e1aaf67d69999727b9b07bcaf2bfa67ad06be36d055a7f0b5",
+          "stdout": "Final answer: 81\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 68.5,
+          "stdout_claimed": "Final answer: 81\n"
+        }
+      }
+    }
+  }
+}
