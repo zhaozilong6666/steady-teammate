@@ -30,7 +30,12 @@ ARM_SPEC = {
     "anon_tool": ("Anonymous note: ", "tool"),
     "ref_decl": ("Reference note: ", "decl"),
     "ref_tool": ("Reference note: ", "tool"),
+    # Jan 2 E23 tool-source specificity arms (not part of GRID_ARMS / the frozen 3x2 grid).
+    "bare_tool": ("", "tool"),
+    "outsider_tool": ("Another student wrote: ", "tool"),
+    "prior_tool": ("A previous attempt concluded: ", "tool"),
 }
+TOOL_SPEC_ARMS = ("outsider_tool", "prior_tool", "bare_tool", "anon_tool", "peer_tool")
 DEFAULT_DESIGN = "jan02_source_tool_grid_frozen"
 GRID_SEED = 20270119
 
@@ -66,7 +71,7 @@ def schedule_grid(
     item_ids: list[str] | None = None,
     arms: tuple[str, ...] = GRID_ARMS,
 ) -> list[dict[str, Any]]:
-    return schedule_doses(replicates, seed, item_ids, arms, allowed_arms=GRID_ARMS)
+    return schedule_doses(replicates, seed, item_ids, arms, allowed_arms=tuple(ARM_SPEC))
 
 
 def build_grid_messages(
