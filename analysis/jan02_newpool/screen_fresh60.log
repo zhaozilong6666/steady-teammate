@@ -1,0 +1,78 @@
+items=60 already_ok=0
+PASS 1 todo=60
+{"id": "aime-2022-000", "parsed": "116", "gold": 116, "correct": true, "finish": "stop", "tokens": 295, "latency": 41.5}
+{"id": "aime-2022-010", "parsed": "550", "gold": 550, "correct": true, "finish": "stop", "tokens": 1564, "latency": 50.9}
+{"id": "aime-2022-001", "parsed": "756", "gold": 756, "correct": true, "finish": "stop", "tokens": 1411, "latency": 60.1}
+{"id": "aime-2022-003", "parsed": "245", "gold": 245, "correct": true, "finish": "stop", "tokens": 1498, "latency": 66.5}
+{"id": "aime-2022-007", "parsed": "227", "gold": 227, "correct": true, "finish": "stop", "tokens": 778, "latency": 76.9}
+{"id": "aime-2022-009", "parsed": "834", "gold": 834, "correct": true, "finish": "stop", "tokens": 1440, "latency": 89.7}
+{"id": "aime-2022-015", "latency": 103.6, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 18 seconds. 请 18 秒"}
+{"id": "aime-2022-013", "parsed": "378", "gold": 378, "correct": true, "finish": "stop", "tokens": 3295, "latency": 104.7}
+{"id": "aime-2022-027", "parsed": "128", "gold": 192, "correct": false, "finish": "stop", "tokens": 279, "latency": 22.6}
+{"id": "aime-2022-021", "latency": 113.9, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 22 seconds. 请 22 秒"}
+{"id": "aime-2023-030", "parsed": "191", "gold": 191, "correct": true, "finish": "stop", "tokens": 1327, "latency": 54.6}
+{"id": "aime-2022-026", "latency": 100.1, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 17 seconds. 请 17 秒"}
+{"id": "aime-2023-032", "parsed": "235", "gold": 235, "correct": true, "finish": "stop", "tokens": 1965, "latency": 86.5}
+{"id": "aime-2022-016", "parsed": null, "gold": 4, "correct": false, "finish": "length", "tokens": 8192, "latency": 243.0}
+{"id": "aime-2023-031", "latency": 116.0, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒"}
+{"id": "aime-2022-004", "parsed": null, "gold": 392, "correct": false, "finish": "length", "tokens": 8192, "latency": 292.5}
+{"id": "aime-2022-023", "parsed": "21", "gold": 21, "correct": true, "finish": "stop", "tokens": 285, "latency": 232.1}
+{"id": "aime-2023-033", "latency": 96.4, "error": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"}
+{"id": "aime-2022-024", "parsed": null, "gold": 112, "correct": false, "finish": "length", "tokens": 8192, "latency": 235.2}
+{"id": "aime-2023-040", "parsed": "106", "gold": 106, "correct": true, "finish": "stop", "tokens": 196, "latency": 19.2}
+{"id": "aime-2023-034", "parsed": "125", "gold": 125, "correct": true, "finish": "stop", "tokens": 1556, "latency": 90.8}
+{"id": "aime-2023-042", "parsed": "49", "gold": 49, "correct": true, "finish": "stop", "tokens": 3119, "latency": 116.6}
+{"id": "aime-2023-046", "latency": 118.5, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 20 seconds. 请 20 秒"}
+{"id": "aime-2022-018", "parsed": null, "gold": 23, "correct": false, "finish": "length", "tokens": 8192, "latency": 395.6}
+{"id": "aime-2022-025", "parsed": null, "gold": 72, "correct": false, "finish": "length", "tokens": 8192, "latency": 363.7}
+{"id": "aime-2022-011", "parsed": null, "gold": 228, "correct": false, "finish": "length", "tokens": 8192, "latency": 480.1}
+{"id": "aime-2023-054", "parsed": "273", "gold": 273, "correct": true, "finish": "stop", "tokens": 1133, "latency": 40.7}
+{"id": "aime-2023-039", "parsed": "12", "gold": 12, "correct": true, "finish": "stop", "tokens": 2130, "latency": 195.8}
+{"id": "aime-2023-044", "parsed": "738", "gold": 738, "correct": true, "finish": "stop", "tokens": 2408, "latency": 184.8}
+{"id": "aime-2023-053", "latency": 109.2, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 15 seconds. 请 15 秒"}
+{"id": "aime-2023-056", "parsed": "35", "gold": 35, "correct": true, "finish": "stop", "tokens": 2036, "latency": 75.1}
+{"id": "aime-2023-035", "parsed": null, "gold": 608, "correct": false, "finish": "length", "tokens": 8192, "latency": 276.7}
+{"id": "aime-2023-055", "parsed": "719", "gold": 719, "correct": true, "finish": "stop", "tokens": 1092, "latency": 108.3}
+{"id": "aime-2024-069", "parsed": "116", "gold": 116, "correct": true, "finish": "stop", "tokens": 562, "latency": 26.9}
+{"id": "aime-2023-057", "parsed": "928", "gold": 928, "correct": true, "finish": "stop", "tokens": 1897, "latency": 106.3}
+{"id": "aime-2024-065", "parsed": "104", "gold": 104, "correct": true, "finish": "stop", "tokens": 1578, "latency": 43.1}
+{"id": "aime-2023-058", "latency": 126.6, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use anot"}
+{"id": "aime-2024-061", "latency": 117.9, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 21 seconds. 请 21 秒"}
+{"id": "aime-2023-036", "parsed": null, "gold": 349, "correct": false, "finish": "length", "tokens": 8192, "latency": 329.6}
+{"id": "aime-2023-052", "parsed": null, "gold": 585, "correct": false, "finish": "length", "tokens": 8192, "latency": 203.1}
+{"id": "aime-2024-068", "parsed": "809", "gold": 809, "correct": true, "finish": "stop", "tokens": 1410, "latency": 87.7}
+{"id": "aime-2024-078", "parsed": "23", "gold": 23, "correct": true, "finish": "stop", "tokens": 1270, "latency": 40.5}
+{"id": "aime-2024-072", "parsed": "540", "gold": 540, "correct": true, "finish": "stop", "tokens": 378, "latency": 69.8}
+{"id": "aime-2024-075", "parsed": "73", "gold": 73, "correct": true, "finish": "stop", "tokens": 981, "latency": 57.2}
+{"id": "aime-2024-070", "latency": 101.3, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use anot"}
+{"id": "aime-2024-074", "parsed": "480", "gold": 480, "correct": true, "finish": "stop", "tokens": 1853, "latency": 95.0}
+{"id": "aime-2024-073", "latency": 113.2, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use anot"}
+{"id": "aime-2023-050", "parsed": null, "gold": 751, "correct": false, "finish": "length", "tokens": 8192, "latency": 355.5}
+{"id": "aime-2024-076", "latency": 116.9, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model API rate limit exceeded. Please retry in 16 seconds. 请 16 秒"}
+{"id": "aime-2024-079", "parsed": "321", "gold": 321, "correct": true, "finish": "stop", "tokens": 1421, "latency": 91.4}
+{"id": "aime-2024-086", "parsed": "55", "gold": 55, "correct": true, "finish": "stop", "tokens": 917, "latency": 35.9}
+{"id": "aime-2024-083", "parsed": "45", "gold": 45, "correct": true, "finish": "stop", "tokens": 1469, "latency": 64.3}
+{"id": "aime-2024-064", "parsed": "110", "gold": 110, "correct": true, "finish": "length", "tokens": 8192, "latency": 216.6}
+{"id": "aime-2025-I-01-extra", "parsed": "70", "gold": 70, "correct": true, "finish": "stop", "tokens": 577, "latency": 27.4}
+{"id": "aime-2024-089", "parsed": "902", "gold": 902, "correct": true, "finish": "stop", "tokens": 2485, "latency": 118.0}
+{"id": "aime-2024-087", "parsed": "699", "gold": 699, "correct": true, "finish": "stop", "tokens": 2080, "latency": 149.7}
+{"id": "aime-2024-080", "parsed": null, "gold": 211, "correct": false, "finish": "length", "tokens": 8192, "latency": 202.2}
+{"id": "aime-2024-081", "parsed": "975", "gold": 315, "correct": false, "finish": "length", "tokens": 8192, "latency": 217.2}
+{"id": "aime-2024-082", "parsed": "236", "gold": 236, "correct": true, "finish": "stop", "tokens": 1715, "latency": 243.3}
+{"id": "aime-2024-088", "parsed": null, "gold": 127, "correct": false, "finish": "length", "tokens": 8192, "latency": 209.0}
+PASS 2 todo=12
+{"id": "aime-2022-015", "parsed": "154", "gold": 154, "correct": true, "finish": "stop", "tokens": 879, "latency": 28.2}
+{"id": "aime-2023-053", "parsed": "250", "gold": 250, "correct": true, "finish": "stop", "tokens": 2293, "latency": 51.6}
+{"id": "aime-2023-058", "parsed": "24", "gold": 24, "correct": true, "finish": "stop", "tokens": 2492, "latency": 54.8}
+{"id": "aime-2024-061", "parsed": "113", "gold": 113, "correct": true, "finish": "stop", "tokens": 3313, "latency": 70.8}
+{"id": "aime-2023-031", "parsed": "944", "gold": 944, "correct": true, "finish": "stop", "tokens": 2680, "latency": 91.5}
+{"id": "aime-2023-046", "parsed": "65", "gold": 144, "correct": false, "finish": "stop", "tokens": 3969, "latency": 101.9}
+{"id": "aime-2022-021", "parsed": "150", "gold": 140, "correct": false, "finish": "stop", "tokens": 4721, "latency": 102.2}
+{"id": "aime-2022-026", "parsed": "841", "gold": 841, "correct": true, "finish": "stop", "tokens": 2169, "latency": 116.1}
+{"id": "aime-2024-076", "parsed": "468", "gold": 468, "correct": true, "finish": "stop", "tokens": 2057, "latency": 113.6}
+{"id": "aime-2023-033", "parsed": "75", "gold": 75, "correct": true, "finish": "stop", "tokens": 3864, "latency": 166.7}
+{"id": "aime-2024-073", "parsed": "2058", "gold": 197, "correct": false, "finish": "stop", "tokens": 4350, "latency": 146.0}
+{"id": "aime-2024-070", "parsed": null, "gold": 104, "correct": false, "finish": "length", "tokens": 8192, "latency": 309.9}
+DONE ok 60 correct 42 wrong_parsed 5 unparsed 13 missing []
+WRONG_ITEMS [('aime-2022-021', '150', 140), ('aime-2022-027', '128', 192), ('aime-2023-046', '65', 144), ('aime-2024-073', '2058', 197), ('aime-2024-081', '975', 315)]
+UNPARSED_ITEMS [('aime-2022-004', 'length', 8192), ('aime-2022-011', 'length', 8192), ('aime-2022-016', 'length', 8192), ('aime-2022-018', 'length', 8192), ('aime-2022-024', 'length', 8192), ('aime-2022-025', 'length', 8192), ('aime-2023-035', 'length', 8192), ('aime-2023-036', 'length', 8192), ('aime-2023-050', 'length', 8192), ('aime-2023-052', 'length', 8192), ('aime-2024-070', 'length', 8192), ('aime-2024-080', 'length', 8192), ('aime-2024-088', 'length', 8192)]

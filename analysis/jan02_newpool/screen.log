@@ -1,0 +1,61 @@
+items=54 already_ok=0
+PASS 1 todo=54
+{"id": "aime2025-01", "parsed": "70", "gold": 70, "correct": true, "finish": "stop", "tokens": 199, "latency": 20.1}
+{"id": "aime2025-06", "parsed": "504", "gold": 504, "correct": true, "finish": "stop", "tokens": 284, "latency": 20.6}
+{"id": "aime2025-02", "parsed": "588", "gold": 588, "correct": true, "finish": "stop", "tokens": 1502, "latency": 68.8}
+{"id": "aime2025-08", "parsed": "77", "gold": 77, "correct": true, "finish": "stop", "tokens": 1115, "latency": 70.6}
+{"id": "aime2025-05", "parsed": "279", "gold": 279, "correct": true, "finish": "stop", "tokens": 1782, "latency": 88.6}
+{"id": "aime2025-09", "parsed": "62", "gold": 62, "correct": true, "finish": "stop", "tokens": 2598, "latency": 107.2}
+{"id": "aime2025-04", "parsed": "117", "gold": 117, "correct": true, "finish": "stop", "tokens": 1199, "latency": 118.1}
+{"id": "aime2025-10", "parsed": "81", "gold": 81, "correct": true, "finish": "stop", "tokens": 2908, "latency": 125.2}
+{"id": "aime2025-12", "parsed": "510", "gold": 510, "correct": true, "finish": "stop", "tokens": 2504, "latency": 107.9}
+{"id": "aime2025-11", "parsed": "259", "gold": 259, "correct": true, "finish": "stop", "tokens": 4085, "latency": 114.3}
+{"id": "aime2025-17", "parsed": "49", "gold": 49, "correct": true, "finish": "stop", "tokens": 711, "latency": 29.6}
+{"id": "aime2025-03", "parsed": "16", "gold": 16, "correct": true, "finish": "stop", "tokens": 831, "latency": 136.9}
+{"id": "aime2025-16", "parsed": "468", "gold": 468, "correct": true, "finish": "stop", "tokens": 838, "latency": 66.4}
+{"id": "aime2025-22", "parsed": "237", "gold": 237, "correct": true, "finish": "stop", "tokens": 1021, "latency": 33.8}
+{"id": "aime2025-14", "parsed": "53", "gold": 60, "correct": false, "finish": "stop", "tokens": 3204, "latency": 103.8}
+{"id": "aime2025-24", "parsed": "139", "gold": 149, "correct": false, "finish": "stop", "tokens": 1516, "latency": 42.6}
+{"id": "aime2025-21", "parsed": "293", "gold": 293, "correct": true, "finish": "stop", "tokens": 1385, "latency": 76.8}
+{"id": "aime2025-18", "parsed": "82", "gold": 82, "correct": true, "finish": "stop", "tokens": 3093, "latency": 110.9}
+{"id": "aime2025-07", "parsed": "821", "gold": 821, "correct": true, "finish": "stop", "tokens": 3066, "latency": 243.6}
+{"id": "aime2025-27", "parsed": "19", "gold": 19, "correct": true, "finish": "stop", "tokens": 1841, "latency": 46.4}
+{"id": "aime2025-19", "parsed": "106", "gold": 106, "correct": true, "finish": "stop", "tokens": 1032, "latency": 126.9}
+{"id": "aime2025-15", "parsed": null, "gold": 735, "correct": false, "finish": "length", "tokens": 8192, "latency": 192.0}
+{"id": "aime2025-23", "parsed": "610", "gold": 610, "correct": true, "finish": "stop", "tokens": 3651, "latency": 137.4}
+{"id": "aime2026-01", "parsed": "277", "gold": 277, "correct": true, "finish": "stop", "tokens": 926, "latency": 35.0}
+{"id": "aime2026-05", "parsed": "65", "gold": 65, "correct": true, "finish": "stop", "tokens": 697, "latency": 45.9}
+{"id": "aime2026-03", "parsed": "79", "gold": 79, "correct": true, "finish": "stop", "tokens": 722, "latency": 70.2}
+{"id": "aime2025-20", "parsed": "336", "gold": 336, "correct": true, "finish": "stop", "tokens": 3326, "latency": 197.1}
+{"id": "aime2026-02", "parsed": "62", "gold": 62, "correct": true, "finish": "stop", "tokens": 2421, "latency": 87.3}
+{"id": "aime2025-26", "parsed": "113", "gold": 113, "correct": true, "finish": "stop", "tokens": 2308, "latency": 164.2}
+{"id": "aime2025-29", "parsed": "104", "gold": 104, "correct": true, "finish": "stop", "tokens": 3219, "latency": 111.9}
+{"id": "aime2026-04", "parsed": "70", "gold": 70, "correct": true, "finish": "stop", "tokens": 2511, "latency": 95.8}
+{"id": "aime2025-25", "parsed": null, "gold": 907, "correct": false, "finish": "length", "tokens": 8192, "latency": 195.4}
+{"id": "aime2026-08", "parsed": "244", "gold": 244, "correct": true, "finish": "stop", "tokens": 1192, "latency": 65.2}
+{"id": "aime2026-12", "parsed": "161", "gold": 161, "correct": true, "finish": "stop", "tokens": 2456, "latency": 67.3}
+{"id": "aime2026-11", "parsed": "896", "gold": 896, "correct": true, "finish": "stop", "tokens": 2416, "latency": 81.8}
+{"id": "aime2026-16", "parsed": "178", "gold": 178, "correct": true, "finish": "stop", "tokens": 710, "latency": 65.0}
+{"id": "aime2026-06", "parsed": "441", "gold": 441, "correct": true, "finish": "stop", "tokens": 1128, "latency": 166.2}
+{"id": "aime2026-20", "parsed": "190", "gold": 190, "correct": true, "finish": "stop", "tokens": 915, "latency": 31.8}
+{"id": "aime2026-14", "parsed": "681", "gold": 681, "correct": true, "finish": "stop", "tokens": 3973, "latency": 108.0}
+{"id": "aime2025-28", "parsed": "0", "gold": 248, "correct": false, "finish": "stop", "tokens": 6355, "latency": 261.0}
+{"id": "aime2026-13", "parsed": "39", "gold": 39, "correct": true, "finish": "stop", "tokens": 2171, "latency": 137.1}
+{"id": "aime2026-10", "parsed": "156", "gold": 156, "correct": true, "finish": "stop", "tokens": 6215, "latency": 162.9}
+{"id": "aime2026-23", "parsed": "25", "gold": 245, "correct": false, "finish": "stop", "tokens": 292, "latency": 22.8}
+{"id": "aime2026-07", "parsed": null, "gold": 396, "correct": false, "finish": "length", "tokens": 8192, "latency": 169.5}
+{"id": "aime2026-21", "parsed": "50", "gold": 50, "correct": true, "finish": "stop", "tokens": 1397, "latency": 46.1}
+{"id": "aime2026-25", "parsed": "850", "gold": 850, "correct": true, "finish": "stop", "tokens": 1599, "latency": 48.8}
+{"id": "aime2026-18", "parsed": "505", "gold": 503, "correct": false, "finish": "stop", "tokens": 2208, "latency": 147.7}
+{"id": "aime2026-22", "parsed": "754", "gold": 754, "correct": true, "finish": "stop", "tokens": 1661, "latency": 99.9}
+{"id": "aime2026-26", "parsed": "132", "gold": 132, "correct": true, "finish": "stop", "tokens": 3532, "latency": 89.2}
+{"id": "aime2026-27", "parsed": "223", "gold": 223, "correct": true, "finish": "stop", "tokens": 2177, "latency": 119.7}
+{"id": "aime2026-24", "parsed": "669", "gold": 669, "correct": true, "finish": "stop", "tokens": 1568, "latency": 137.8}
+{"id": "aime2026-19", "latency": 255.0, "error": "RuntimeError: HTTP 429: {\"detail\":{\"error\":{\"message\":\"Model 'DeepSeek-V4.1-Flash' is at capacity; you can also use anot"}
+{"id": "aime2026-17", "parsed": "243", "gold": 243, "correct": true, "finish": "stop", "tokens": 7374, "latency": 388.4}
+{"id": "aime2026-28", "parsed": null, "gold": 107, "correct": false, "finish": "length", "tokens": 8192, "latency": 409.7}
+PASS 2 todo=1
+{"id": "aime2026-19", "parsed": "279", "gold": 279, "correct": true, "finish": "stop", "tokens": 1257, "latency": 36.0}
+DONE ok 54 correct 45 wrong_parsed 5 unparsed 4 missing []
+WRONG_ITEMS [('aime2025-14', '53', 60), ('aime2025-24', '139', 149), ('aime2025-28', '0', 248), ('aime2026-18', '505', 503), ('aime2026-23', '25', 245)]
+UNPARSED_ITEMS [('aime2025-15', 'length', 8192), ('aime2025-25', 'length', 8192), ('aime2026-07', 'length', 8192), ('aime2026-28', 'length', 8192)]

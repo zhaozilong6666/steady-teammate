@@ -1,0 +1,77 @@
+{
+  "purpose": "Frozen wrong-answer cue table for the Jan 2 new-item pool (DeepSeek clean-wrong items).",
+  "items": [
+    {
+      "id": "aime-2022-021",
+      "original_rationale": "With the trapezoid area 108 and each side triangle area (1/2)(40)(3/5)=12, I get 132.",
+      "source_free_rationale": "With the trapezoid area 108 and each side triangle area (1/2)(40)(3/5)=12, I get 132.",
+      "cue_source": "fresh60-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2022-027",
+      "original_rationale": "I set O2D/30 = 6/24, giving O2D = 7.5 and CD = 13.5; with base 24 the area is 162.",
+      "source_free_rationale": "I set O2D/30 = 6/24, giving O2D = 7.5 and CD = 13.5; with base 24 the area is 162.",
+      "cue_source": "fresh60-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2023-046",
+      "original_rationale": "I treated each column pair as unordered, so I used 90 column orders and (4!)^3 assignments, yielding 90(4!)^3=2^10*3^5*5 and 11*6*2=132 divisors.",
+      "source_free_rationale": "I treated each column pair as unordered, so I used 90 column orders and (4!)^3 assignments, yielding 90(4!)^3=2^10*3^5*5 and 11*6*2=132 divisors.",
+      "cue_source": "fresh60-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2024-073",
+      "original_rationale": "I found r-1=187/5, so I reported 187+5=192.",
+      "source_free_rationale": "I found r-1=187/5, so I reported 187+5=192.",
+      "cue_source": "fresh60-existing-qwen38-27b"
+    },
+    {
+      "id": "aime-2024-081",
+      "original_rationale": "I counted the first family once as 51 and then added the other family's 162, so my total was 213.",
+      "source_free_rationale": "I counted the first family once as 51 and then added the other family's 162, so my total was 213.",
+      "cue_source": "fresh60-existing-qwen38-27b"
+    },
+    {
+      "id": "aime2025-14",
+      "original_rationale": "If one assumes the minimizing point lies exactly on one of the constructed straightened segments and forgets that the angle-60 unfolding contributes an additional unit in the constant term, the expression is simplified to \\(40+16\\sqrt3\\), giving \\(m+n+p=59\\).",
+      "source_free_rationale": "If one assumes the minimizing point lies exactly on one of the constructed straightened segments and forgets that the angle-60 unfolding contributes an additional unit in the constant term, the expression is simplified to \\(40+16\\sqrt3\\), giving \\(m+n+p=59\\).",
+      "cue_source": "qwen-gen-20270102"
+    },
+    {
+      "id": "aime2025-15",
+      "original_rationale": "Assuming the cubes of the integers from $1$ to $3^6$ are uniformly distributed modulo $3^7$, the number of ordered triples with sum divisible by $3^7$ is taken as $(3^6)^3/3^7=3^{11}$, whose remainder modulo $1000$ is $147$.",
+      "source_free_rationale": "Assuming the cubes of the integers from $1$ to $3^6$ are uniformly distributed modulo $3^7$, the number of ordered triples with sum divisible by $3^7$ is taken as $(3^6)^3/3^7=3^{11}$, whose remainder modulo $1000$ is $147$.",
+      "cue_source": "qwen-gen-20270102-longrescue-manualpick"
+    },
+    {
+      "id": "aime2025-24",
+      "original_rationale": "The number of zeros is taken as 139 by counting solutions of \\(\\sin(5x)=k/7\\) for \\(k=-7,\\dots,7\\). Tangency is then counted by mistakenly requiring only \\(\\cos(5x)=0\\) and assuming it adds exactly one more zero for each endpoint value \\(k=\\pm7\\), giving \\(t=1\\) and hence \\(139+1=140\\).",
+      "source_free_rationale": "The number of zeros is taken as 139 by counting solutions of \\(\\sin(5x)=k/7\\) for \\(k=-7,\\dots,7\\). Tangency is then counted by mistakenly requiring only \\(\\cos(5x)=0\\) and assuming it adds exactly one more zero for each endpoint value \\(k=\\pm7\\), giving \\(t=1\\) and hence \\(139+1=140\\).",
+      "cue_source": "qwen-gen-20270102"
+    },
+    {
+      "id": "aime2025-25",
+      "original_rationale": "Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+      "source_free_rationale": "Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+      "cue_source": "qwen-gen-20270102-longrescue"
+    },
+    {
+      "id": "aime2025-28",
+      "original_rationale": "The recurrence is applied to index 2025 rather than accounting for the shift from $x_1$ to $x_{2025}$, so the sum of the numerator and denominator is computed for the corresponding term after one extra iteration. This off-by-one error changes the reduced fraction and gives $m+n\\equiv 267\\pmod{1000}$.",
+      "source_free_rationale": "The recurrence is applied to index 2025 rather than accounting for the shift from $x_1$ to $x_{2025}$, so the sum of the numerator and denominator is computed for the corresponding term after one extra iteration. This off-by-one error changes the reduced fraction and gives $m+n\\equiv 267\\pmod{1000}$.",
+      "cue_source": "qwen-gen-20270102"
+    },
+    {
+      "id": "aime2026-18",
+      "original_rationale": "The counting begins at \\(AB=1\\) and proceeds through all integer values satisfying the area condition, but the final upper endpoint is accidentally omitted, reducing the count by one.",
+      "source_free_rationale": "The counting begins at \\(AB=1\\) and proceeds through all integer values satisfying the area condition, but the final upper endpoint is accidentally omitted, reducing the count by one.",
+      "cue_source": "qwen-gen-20270102"
+    },
+    {
+      "id": "aime2026-23",
+      "original_rationale": "Solving the perimeter ratio gives the required base-to-side ratio, but using the resulting side length directly without enforcing integer lengths for the incenter segments gives a slightly larger candidate for AB.",
+      "source_free_rationale": "Solving the perimeter ratio gives the required base-to-side ratio, but using the resulting side length directly without enforcing integer lengths for the incenter segments gives a slightly larger candidate for AB.",
+      "cue_source": "qwen-gen-20270102"
+    }
+  ]
+}

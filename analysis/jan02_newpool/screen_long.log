@@ -1,0 +1,6 @@
+PASS 1 todo ['aime2025-15', 'aime2025-25', 'aime2026-07', 'aime2026-28']
+{"id": "aime2026-07", "parsed": "396", "gold": 396, "correct": true, "finish": "stop", "tokens": 1033, "latency": 147.6}
+{"id": "aime2025-25", "parsed": "955", "gold": 907, "correct": false, "finish": "stop", "tokens": 6306, "latency": 205.2}
+{"id": "aime2025-15", "parsed": "441", "gold": 735, "correct": false, "finish": "stop", "tokens": 10995, "latency": 294.0}
+{"id": "aime2026-28", "latency": 711.4, "error": "RuntimeError: HTTP 502: {\"detail\":\"Model gateway is unavailable\"}"}
+PASS 2 todo ['aime2026-28']

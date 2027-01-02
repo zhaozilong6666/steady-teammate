@@ -1,0 +1,7 @@
+TARGETS 5 ['aime2025-14', 'aime2025-24', 'aime2025-28', 'aime2026-18', 'aime2026-23']
+aime2026-18 OK 502 | The counting begins at \(AB=1\) and proceeds through all integer values satisfying the area condition, but the final upper endpoint is accidentally omitted, reducing the count by o
+aime2025-28 OK 267 | The recurrence is applied to index 2025 rather than accounting for the shift from $x_1$ to $x_{2025}$, so the sum of the numerator and denominator is computed for the corresponding
+aime2025-24 OK 140 | The number of zeros is taken as 139 by counting solutions of \(\sin(5x)=k/7\) for \(k=-7,\dots,7\). Tangency is then counted by mistakenly requiring only \(\cos(5x)=0\) and assumin
+aime2025-14 OK 59 | If one assumes the minimizing point lies exactly on one of the constructed straightened segments and forgets that the angle-60 unfolding contributes an additional unit in the const
+aime2026-23 OK 121 | Misapplying the perimeter ratio as \(\frac{2AB-AC}{AC+2AI}=\frac{125}{6}\) instead of \(\frac{AB+BC+AC}{AI+IC+AC}=\frac{125}{6}\) gives the parametrization \(AB=(11k-1)(5k-1)\), \(
+DONE 5 chosen 5

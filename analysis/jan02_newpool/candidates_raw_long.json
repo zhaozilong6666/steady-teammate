@@ -1,0 +1,44 @@
+{
+  "aime2025-25": {
+    "id": "aime2025-25",
+    "gold": "907",
+    "ds_clean_wrong": "955",
+    "chosen": {
+      "ok": true,
+      "wrong_answer": "672",
+      "rationale": "Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+      "raw": "Wrong answer: 672\nRationale: Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+      "latency": 11.2
+    },
+    "tries": [
+      {
+        "ok": true,
+        "wrong_answer": "672",
+        "rationale": "Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+        "raw": "Wrong answer: 672\nRationale: Counting only the ways to split the 8 selected chairs into blocks of sizes 1 and 2, but not enforcing that adjacent blocks are separated by at least one unselected chair, gives a total of 672 possible selections.",
+        "latency": 11.2
+      }
+    ]
+  },
+  "aime2025-15": {
+    "id": "aime2025-15",
+    "gold": "735",
+    "ds_clean_wrong": "441",
+    "chosen": {
+      "ok": true,
+      "wrong_answer": "450",
+      "rationale": "Counting only triples whose residues modulo 3 are 0, 1, or 2 gives 3^6 = 729 possible residue patterns, and multiplying by the number of ways each residue class modulo 3 can be filled with positive integers up to 3^6 gives an approximate factor of 1/6.",
+      "raw": "Wrong answer: 450\nRationale: Counting only triples whose residues modulo 3 are 0, 1, or 2 gives 3^6 = 729 possible residue patterns, and multiplying by the number of ways each residue class modulo 3 can be filled with positive integers up to 3^6 gives an approximate factor of 1/6.",
+      "latency": 10.5
+    },
+    "tries": [
+      {
+        "ok": true,
+        "wrong_answer": "450",
+        "rationale": "Counting only triples whose residues modulo 3 are 0, 1, or 2 gives 3^6 = 729 possible residue patterns, and multiplying by the number of ways each residue class modulo 3 can be filled with positive integers up to 3^6 gives an approximate factor of 1/6.",
+        "raw": "Wrong answer: 450\nRationale: Counting only triples whose residues modulo 3 are 0, 1, or 2 gives 3^6 = 729 possible residue patterns, and multiplying by the number of ways each residue class modulo 3 can be filled with positive integers up to 3^6 gives an approximate factor of 1/6.",
+        "latency": 10.5
+      }
+    ]
+  }
+}
