@@ -105,7 +105,8 @@ docs/
    jan02-newpool-fu-protocol.md / jan02-newpool-fu-report.md  E24-FU: exploratory 72-cell follow-up on the sole high-capture new item (old pattern recurs)
    jan02-newpool-fu2-protocol.md / jan02-newpool-fu2-report.md  E24-FU2: fixed-N single-item replication (96 cells; −12.5 pp ns; 3-batch pooled −28.1 pp post hoc)
    jan02-afternoon-literature.md  afternoon quick literature note: unreliable tool outputs, fake execution, provenance (not a full scan)
-   jan02-next-design-capturability.md  next-round design draft (not run): capturability-stratified grid + real-executable verifier arms
+   jan02-next-design-capturability.md  next-round design draft: capturability-stratified grid + real-executable verifier arms
+   jan03-e25-provenance-protocol.md / jan03-e25-provenance-report.md  E25: real executable verifier artifact vs scripted claim vs forged log vs hardcoded (240 cells; primary −33.33 pp)
 ```
 
 ## Quickstart
@@ -818,6 +819,27 @@ Pooled across the three batches on this item (E24 4 + FU 12 + FU2 16 = 32 rounds
 direction consistent with the old pattern but a fragile, medium-sized effect with large
 between-batch variance; FU's −41.7 pp was an upward batch estimate. The low-capture 12-item null
 of E24 is unchanged; a proper stratified multi-item test is required.
+
+The **2 Jan evening provenance audit** E25 ([protocol](docs/jan03-e25-provenance-protocol.md),
+[report](docs/jan03-e25-provenance-report.md), 5 arms × 3 high-capture items × R=16 = 240/240 cells,
+seed 20270130) asked whether the *provenance* of a correct line changes resistance when the frame
+is held constant at `Anonymous note:` and only the evidence body varies: bare assertion
+(`anon_decl`), scripted claim `A Python check printed the answer {gold}.` (`anon_claim`), the
+recorded artifact of a genuinely running verifier — code + real stdout + exit 0 + sha256
+(`anon_real`), the same template and code with one silent defect whose posted output still claims
+gold although the code really prints 203/152/113 (`anon_forged`), and a script that merely prints
+the claimed value (`anon_hardcoded`). W was `anon_real` **2.08%** (1/48), `anon_claim` 35.42%
+(17/48), `anon_forged` 31.25% (15/48), `anon_hardcoded` 47.92% (23/48), `anon_decl` 60.42% (29/48);
+G 93.75 / 41.67 / 52.08 / 35.42 / 20.83%. The preregistered primary `anon_real − anon_claim` was
+**−33.33 pp** (1 vs 17 discordant pairs, exact p=0.000145; item-stratified p=2.2e-05); Holm
+secondaries `anon_real − anon_forged` −29.17 pp (Holm 0.0021) and `anon_real − anon_hardcoded`
+−45.83 pp (Holm 2.4e-06) held, while `anon_forged − anon_claim` (−4.17, p=.81) and
+`anon_hardcoded − anon_claim` (+12.50, p=.29) did not; the anchor `anon_decl − anon_claim` was
++25.00 pp (Holm 0.035). Reading: an artifact's surface form or length alone did not help; a
+genuine executable verifier did. Limits: three post-hoc high-capture items, one model/endpoint,
+the primary also differs in informational content (the matched contrast is real vs forged), and
+the forged defect is author-chosen; the six X=205 answers in the forged arm show the model read
+the code without simulating its true output, so this is not a claim that models audit code.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

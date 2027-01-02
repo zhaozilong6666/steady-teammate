@@ -121,3 +121,7 @@ sha256(check.py) = <sha256 of the exact code shown>
 - 本协议；数据 `data/jan03_e25_benchmark.jsonl`、`data/jan03_e25_cues.json`、`data/jan03_e25_artifacts.json`、prior `runs/jan03_e25_prior/`（本地）。
 - 工件代码 `verifiers/e25/*.py`（9 个）；录制脚本 `analysis/jan03_prov/build_artifacts.py`；数据组装 `analysis/jan03_prov/build_dataset.py`；运行 `analysis/jan03_prov/run_e25.py`。
 - 模块 `src/steady_teammate/verifier_provenance.py`；测试 `tests/test_verifier_provenance.py`。
+
+## 运行记录附注（事后补记，不改协议正文）
+
+- 实际运行命令：`python analysis/jan03_prov/run_e25.py --workers 8`（18:10–19:16 +08）；协议「运行规格」写的 workers=10，实际因同日服务端 429/at capacity 限流用了 8 并发，其余参数（模型、temperature、max_tokens、timeout、seed、R=16、5 臂、3 题）与协议一致。240/240 成功；结果见 [报告](jan03-e25-provenance-report.md)。
