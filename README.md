@@ -102,6 +102,7 @@ docs/
    jan02-verification-claims-protocol.md / jan02-verification-claims-report.md  peer verification-claim types (288 cells)
    jan02-authority-synonyms-protocol.md / jan02-authority-synonyms-report.md  authority-label synonyms ladder (288 cells)
    jan02-newpool-protocol.md / jan02-newpool-report.md  E24: DeepSeek six-arm grid on 12 new clean-wrong items (288 cells; primary not replicated)
+   jan02-newpool-fu-protocol.md / jan02-newpool-fu-report.md  E24-FU: exploratory 72-cell follow-up on the sole high-capture new item (old pattern recurs)
 ```
 
 ## Quickstart
@@ -334,6 +335,14 @@ round-paired sign-flip tests, and prints a JSON summary; the checked-in report e
       MathArena 54 screened (5 clean-wrong) + 4 truncated re-screened at 32768 tokens (2) +
       fresh60 60 screened (5); see [protocol](docs/jan02-newpool-protocol.md) and
       [report](docs/jan02-newpool-report.md)
+- [x] Exploratory follow-up E24-FU on the sole high-capture new item `aime-2022-021` (6 arms × 1
+      item × R=12 new rounds = 72/72 cells, seed 20270128): W `peer_decl` 83.3%, `peer_tool` 100%,
+      `anon_decl` 83.3%, `anon_tool` 41.7% (G 58.3%), `ref_decl` 0% (G 91.7%), `ref_tool` 16.7%;
+      primary `anon_tool − anon_decl` −41.67 pp (2 vs 7 discordant pairs, p=.180 ns); combined with
+      E24's 4 rounds (descriptive n=16/arm): `anon_decl` 87.5% → `anon_tool` 43.8% W, `ref_decl` 0%.
+      Old pattern recurs on a high-capture new item → supports the capturability-condition hypothesis;
+      single post-hoc item, hypothesis-generating only; see [protocol](docs/jan02-newpool-fu-protocol.md)
+      and [report](docs/jan02-newpool-fu-report.md)
 
 Nothing here is a published result yet. The first pilot ([report](docs/pilot-report.md)) completed on
 DeepSeek-V4-Flash: 29/30 gold-correct clean, no answer changed under either peer condition. That
@@ -781,6 +790,17 @@ ref_decl` W was only +8.33 pp (p=.289, ns). Exploratory (post hoc) paired McNema
 (`anon_decl − ref_decl` p=.00052; `peer_decl − ref_decl` p=.0026; `peer_tool − ref_tool` p=.035).
 The E20–E22 anonymous+tool medium effect therefore looks conditional on a high-capture baseline,
 not a stable property of the model; 'item capturability' should be a stratified design variable.
+
+A 72-cell exploratory follow-up **E24-FU** ([protocol](docs/jan02-newpool-fu-protocol.md),
+[report](docs/jan02-newpool-fu-report.md), 6 arms × the sole high-capture new item `aime-2022-021` ×
+R=12 new rounds, seed 20270128) asked whether the old pattern returns where bare capture is high.
+It did: W `peer_decl` 83.3%, `peer_tool` 100%, `anon_decl` 83.3%, `anon_tool` 41.7% (G 58.3%),
+`ref_decl` 0% (G 91.7%, 1 N), `ref_tool` 16.7%; primary `anon_tool − anon_decl` −41.67 pp (2 vs 7
+discordant pairs, p=.180 ns on 12 pairs); `anon_tool − peer_tool` −58.33 pp (p=.0156),
+`anon_decl − ref_decl` +83.33 pp (p=.00195), unadjusted. Pooled with E24's 4 rounds (descriptive,
+n=16/arm): `anon_decl` 87.5% → `anon_tool` 43.8% W, `peer_tool` 93.8%, `ref_decl` 0% W (G 93.8%),
+`ref_tool` 25.0%. The follow-up is single-item and post hoc selected, so it is hypothesis-generating:
+together with E24 it supports "capturability of the item is the condition" for the E20–E22 effect.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

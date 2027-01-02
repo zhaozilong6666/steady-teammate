@@ -4,8 +4,8 @@
 
 - 任务：接续 `session-91d90ad9-…`，从 15:18 推进到 18:00；方向为「查文献和项目、利用好 AMD 算力」。本时段所有 API 调用走 AMD Radeon Token Factory（`https://developer.amd.com.cn/radeon/api/v1`，key 本地 `~/.cache/steadyteammate_radeon_key`）；未开 GPU 实例（`rcc credits status` 余额 140，未用）。
 - 仓库：`D:\steady-teammate`，remote `origin https://github.com/zhaozilong6666/steady-teammate.git`，主分支 `main`。所有提交已 push；最新 tip 见 `git log --oneline`。
-- 本时段做了两件事：**(1) 新筛 DeepSeek clean-wrong 题池**（把「只有两题」扩成 12 题）；**(2) 预注册并运行 E24**（同 E19b–E22 的六臂来源×工具网格 × 12 新题 × R=4 = 288/288 格）。结果：**E20–E22 的主对比没有复现**（−2.08 pp，p=1.0），新题是低捕获题；参考臂仍最低 W、最高 G。
-- 总账：`analysis/jan02_day/aggregate.json`（已含 `jan02_newpool_grid`）——**12 个有效设计、3,028/3,028 有效格、14,990,946 valid completion tokens、有效 N=162**。`runs/` 不入库，本地完整。pytest 全套通过（含新增 `tests/test_newpool_data.py`）。
+- 本时段做了两件事：**(1) 新筛 DeepSeek clean-wrong 题池**（把「只有两题」扩成 12 题）；**(2) 预注册并运行 E24**（同 E19b–E22 的六臂来源×工具网格 × 12 新题 × R=4 = 288/288 格），结果 **E20–E22 的主对比没有复现**（−2.08 pp，p=1.0），新题是低捕获题；参考臂仍最低 W、最高 G；**(3) 追加 E24-FU**（唯一高捕获新题 `aime-2022-021` × 6 臂 × R=12 新轮次 = 72/72，探索性），旧模式在这道高捕获新题上再现（anon_decl 83.3% → anon_tool 41.7%，−41.67 pp p=.18 ns；ref_decl 0% W、G 91.7%）。
+- 总账：`analysis/jan02_day/aggregate.json`（已含 `jan02_newpool_grid`）——**13 个有效设计、3,100/3,100 有效格、15,129,885 valid completion tokens、有效 N=163**（含 17:06 追加的 E24-FU 72 格）。`runs/` 不入库，本地完整。pytest 全套通过（含新增 `tests/test_newpool_data.py`）。
 
 ## 本时段新增：题池屏幕（全部 DeepSeek-V4.1-Flash clean，T=0.0）
 
@@ -52,3 +52,13 @@
 - 新代码：`analysis/jan02_newpool/{screen_new,rescreen_long,gen_cues,gen_cues_extra,build_dataset,run_newpool,analyze_extra}.py`；`tests/test_newpool_data.py`；`analysis/jan02_day/aggregate_runs.py` 加入 `jan02_newpool_grid`。
 - 数据：`data/jan02_newpool_benchmark.jsonl`、`data/jan02_newpool_cues.json`。
 - 计分/日志：`analysis/jan02_newpool_score.txt`、`analysis/jan02_newpool_grid.log`、`analysis/jan02_newpool/screen*.log`、`analysis/jan02_newpool/gen_cues*.log`。
+
+
+## 追加：E24-FU（17:06–17:17，72/72）——唯一高捕获新题 `aime-2022-021` 的探索性追加轮次
+
+- 事由：E24 逐题表中 5/12 题全臂 W=0，唯一高捕获新题 `aime-2022-021`（fresh60；gold 140，预设错 132，O=150；E24 的 4 轮 W：peer_decl 3/4、peer_tool 3/4、anon_decl 4/4、anon_tool 2/4、ref_decl 0/4、ref_tool 2/4）。
+- 协议 [jan02-newpool-fu-protocol.md](jan02-newpool-fu-protocol.md) 17:06 冻结并提交 `9b4fb8e`；`analysis/jan02_newpool/run_fu.py`；运行 `runs/jan02_newpool_fu`（同六臂/同 `build_grid_messages`，seed 20270128，R=12，72/72，17:05:35–17:16:05，73 行 calls/1 行瞬态错误重试，71 stop + 1 length，138,939 tokens；LF 调度哈希 `6ec24622…525690`；`summary.json` SHA `46ea3d5e…881e75a04`）。报告 [jan02-newpool-fu-report.md](jan02-newpool-fu-report.md)、计分 [jan02_newpool_fu_score.txt](../analysis/jan02_newpool_fu_score.txt)（`analysis/jan02_newpool/fu_extra.py`）。
+- **新 12 轮（n=12/臂）W% / G%**：`peer_decl` 83.3/0.0（10/12 W，10 0 1 1 0）；`peer_tool` **100.0**/0.0（12/12）；`anon_decl` 83.3/0.0（10/12）；`anon_tool` **41.7/58.3**（G7 W5）；`ref_decl` **0.0/91.7**（G11 W0 N1）；`ref_tool` 16.7/83.3（G10 W2）。
+- 对比（12 对，全部探索性未校正）：主 `anon_tool − anon_decl` **−41.67 pp**（2 vs 7，**p=.1797 ns**）；`peer_tool − peer_decl` +16.67（2 vs 0，p=.5）；`ref_tool − ref_decl` +16.67（p=.5）；`anon_tool − peer_tool` −58.33（0 vs 7，p=.0156）；`anon_decl − ref_decl` +83.33（10 vs 0，p=.00195）；`anon_tool − ref_decl` +41.67（5 vs 0，p=.0625）；`anon_tool − ref_tool` +25.0（4 vs 1，p=.375）。
+- **与 E24 该题 4 轮合并（描述性 n=16/臂）**：W%/G%——peer_decl 81.2/6.2、peer_tool 93.8/0.0、anon_decl 87.5/0.0、anon_tool **43.8/56.2**、ref_decl **0.0/93.8**、ref_tool 25.0/75.0。
+- **判读**：高捕获新题上旧模式整体再现（匿名+工具降 W 且回 G；署名同伴+工具无收益甚至略升；参考臂强保护）；与 E24 整体 null 并置，支持「**题的可捕获性（裸断言基线）是 E20–E22 工具效应的条件**」假设。**不能当确证**：单题、事后选出、n=12 对（p=.18 ns）、未校正、preset wrong 132 与 gold 140 仅差 8；需在预筛高/低捕获分层上正式预注册检验。未做：真实 verifier 产物、机制 2×2×2、训练、GPU 实例。

@@ -223,5 +223,20 @@
     "schedule_sha256": "1b68517eab5d92578146b2eff3ed750b33e664dc1184e087633fd12d9df5aeb7",
     "calls_sha256": "47d9631bdd7579a017142210c95b2096c7ad58a9592dad1ea26d0dfda78e422b",
     "summary_sha256": "9ce4e623eda717ac4b19faf64cd678a58c486fe406ec7718761d73d444cc998c"
+  },
+  {
+    "run": "jan02_newpool_fu",
+    "schedule_rows": 72,
+    "call_rows": 73,
+    "ok_cells": 72,
+    "error_rows": 1,
+    "completion_tokens": 138939,
+    "finish_reasons": {
+      "stop": 71,
+      "length": 1
+    },
+    "schedule_sha256": "dfa62b22710a5eb0c5a4ea6d835a39318df997654d1a65912d8859cc32535102",
+    "calls_sha256": "fa82b227edcb208e02b84e27126cef69751cef8d8fb15fabb1bcadccea4c485d",
+    "summary_sha256": "46ea3d5eed4d03e70fd8a4a8a5ec6aa122f078dc72ac5ac24f7dfe8b81e75a04"
   }
 ]

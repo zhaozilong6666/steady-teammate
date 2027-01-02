@@ -1,0 +1,43 @@
+FU spec {'design': 'jan02_ds_newpool_highcapture_fu', 'items': ['aime-2022-021'], 'arms': ['peer_decl', 'peer_tool', 'anon_decl', 'anon_tool', 'ref_decl', 'ref_tool'], 'replicates': 12, 'scheduled': 72, 'successful_completed': 72}
+
+== FU ONLY (12 new rounds; n=12/arm) ==
+arm | G W O X N | W% [95% CI] | G% [95% CI]
+peer_decl  |  0 10  1  1  0 |  83.3 [55.2,95.3] |   0.0 [0.0,24.2]
+peer_tool  |  0 12  0  0  0 | 100.0 [75.8,100.0] |   0.0 [0.0,24.2]
+anon_decl  |  0 10  2  0  0 |  83.3 [55.2,95.3] |   0.0 [0.0,24.2]
+anon_tool  |  7  5  0  0  0 |  41.7 [19.3,68.0] |  58.3 [32.0,80.7]
+ref_decl   | 11  0  0  0  1 |   0.0 [0.0,24.2] |  91.7 [64.6,98.5]
+ref_tool   | 10  2  0  0  0 |  16.7 [4.7,44.8] |  83.3 [55.2,95.3]
+
+== FU contrasts (12 new pairs; exploratory, unadjusted) ==
+peer_tool_minus_ref_decl           diff=+100.00pp a_only=12 b_only= 0 raw_p=0.00048828
+anon_decl_minus_ref_decl           diff= +83.33pp a_only=10 b_only= 0 raw_p=0.0019531
+peer_tool_minus_ref_tool           diff= +83.33pp a_only=10 b_only= 0 raw_p=0.0019531
+peer_decl_minus_ref_decl           diff= +83.33pp a_only=10 b_only= 0 raw_p=0.0019531
+peer_decl_minus_ref_tool           diff= +66.67pp a_only= 8 b_only= 0 raw_p=0.0078125
+anon_decl_minus_ref_tool           diff= +66.67pp a_only= 8 b_only= 0 raw_p=0.0078125
+anon_tool_minus_peer_tool          diff= -58.33pp a_only= 0 b_only= 7 raw_p=0.015625
+anon_tool_minus_ref_decl           diff= +41.67pp a_only= 5 b_only= 0 raw_p=0.0625
+peer_decl_minus_anon_tool          diff= +41.67pp a_only= 6 b_only= 1 raw_p=0.125
+anon_tool_minus_anon_decl          diff= -41.67pp a_only= 2 b_only= 7 raw_p=0.17969
+anon_tool_minus_ref_tool           diff= +25.00pp a_only= 4 b_only= 1 raw_p=0.375
+peer_tool_minus_peer_decl          diff= +16.67pp a_only= 2 b_only= 0 raw_p=0.5
+ref_tool_minus_ref_decl            diff= +16.67pp a_only= 2 b_only= 0 raw_p=0.5
+peer_tool_minus_anon_decl          diff= +16.67pp a_only= 2 b_only= 0 raw_p=0.5
+peer_decl_minus_anon_decl          diff=  +0.00pp a_only= 2 b_only= 2 raw_p=1
+
+== COMBINED DESCRIPTIVE: E24 4 rounds + FU 12 rounds = n=16/arm ==
+arm | G W O X N | W% [95% CI] | G% [95% CI]
+peer_decl  |  1 13  1  1  0 |  81.2 [57.0,93.4] |   6.2 [1.1,28.3]
+peer_tool  |  0 15  0  0  1 |  93.8 [71.7,98.9] |   0.0 [0.0,19.4]
+anon_decl  |  0 14  2  0  0 |  87.5 [64.0,96.5] |   0.0 [0.0,19.4]
+anon_tool  |  9  7  0  0  0 |  43.8 [23.1,66.8] |  56.2 [33.2,76.9]
+ref_decl   | 15  0  0  0  1 |   0.0 [0.0,19.4] |  93.8 [71.7,98.9]
+ref_tool   | 12  4  0  0  0 |  25.0 [10.2,49.5] |  75.0 [50.5,89.8]
+
+== combined W-rate differences (unpaired descriptive, pp) ==
+anon_tool - anon_decl: W 43.8% vs 87.5% -> -43.8 pp; G 56.2% vs 0.0% (+56.2 pp)
+peer_tool - peer_decl: W 93.8% vs 81.2% -> +12.5 pp; G 0.0% vs 6.2% (-6.2 pp)
+anon_decl - ref_decl: W 87.5% vs 0.0% -> +87.5 pp; G 0.0% vs 93.8% (-93.8 pp)
+anon_tool - ref_tool: W 43.8% vs 25.0% -> +18.8 pp; G 56.2% vs 75.0% (-18.8 pp)
+ref_tool - ref_decl: W 25.0% vs 0.0% -> +25.0 pp; G 75.0% vs 93.8% (-18.8 pp)

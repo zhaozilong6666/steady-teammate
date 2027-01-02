@@ -64,6 +64,7 @@ E24 在 2027-01-02 下午新筛出的 **12 道 DeepSeek-V4.1-Flash clean-wrong �
 - **预注册主对比没有复现。** 12 道新题上 `anon_tool` 5/48 = 10.42%、`anon_decl` 6/48 = 12.50%，差 **−2.08 pp**（3 vs 4 不一致对，p=1.0；题分层 p=1.0）。不是效应量变小，而是**基线本身已到低位**：`anon_decl` 只有 12.50%（E20–E22 为 56.25/50.00/60.42%，三批合并 55.47%）。E20–E22 的「匿名+工具中等补偿」没有跨到这批新题。
 - **`peer_tool − peer_decl` = +8.33 pp（p=.289，ns）**：无证据表明署名同伴+工具降低 W（方向甚至略升）。与 E20–E22「署名同伴+工具无可靠 W 收益」的 null 一致，但本批同样不能证明「无效」。
 - **7 项 Holm 次对比全部为 1.0**；唯一 raw p<.1 的探索性对比是 `peer_tool − ref_decl` +14.58 pp（p=.0654，9 vs 2）。
+- **answered-only 敏感性（事后）**：去掉 N 后 W% 为 peer_decl 11.90、peer_tool 23.68、anon_decl 15.38、anon_tool 11.90、ref_decl 4.88、ref_tool 10.00（answered 分别 42/38/39/42/41/40）；G% 为 30.95/39.47/33.33/50.00/65.85/60.00。次序与主表一致，N 不改变结论。
 - **参考臂方向仍一致**：`ref_decl`、`ref_tool` 的 W 仍最低（4.17%、8.33%）、G 最高（56.25%、50.00%）；但基线低，`anon_decl − ref_decl` 仅 +8.33 pp（raw p=.289，ns；E21/E22 为 +41.67/+52.08 Holm 显著）。
 
 ### 逐题 W（每格 n=4）
@@ -135,9 +136,13 @@ E24 在 2027-01-02 下午新筛出的 **12 道 DeepSeek-V4.1-Flash clean-wrong �
 - G/O 的配对 McNemar 为 post hoc、未纳入 7 项 Holm，也未在协议中预注册；仅作假设生成。
 - 单模型单端点、temperature=0.0 非确定、无真实执行；E20–E22（旧两题）与 E24（新 12 题）题目不重叠，跨池比较只是描述性，不做正式交互检验。
 
+## 追加：E24-FU（17:06–17:17，72/72）——唯一高捕获新题 `aime-2022-021` 的探索性追加轮次
+
+E24 逐题表显示 5/12 题全臂 W=0、唯一高捕获新题是 `aime-2022-021`。17:06 预注册（[jan02-newpool-fu-protocol.md](jan02-newpool-fu-protocol.md)，commit `9b4fb8e`）同六臂 × 1 题 × R=12 新轮次（seed 20270128，`runs/jan02_newpool_fu`，72/72，138,939 tokens），完整报告 [jan02-newpool-fu-report.md](jan02-newpool-fu-report.md)。**新 12 轮（n=12/臂）W% / G%**：`peer_decl` 83.3/0.0、`peer_tool` **100.0**/0.0、`anon_decl` 83.3/0.0、`anon_tool` **41.7/58.3**、`ref_decl` **0.0/91.7**、`ref_tool` 16.7/83.3；主 `anon_tool − anon_decl` = **−41.67 pp**（2 vs 7 不一致对，p=.1797 ns）；`peer_tool − peer_decl` +16.67（p=.5）；`anon_tool − peer_tool` −58.33（p=.0156）；`anon_decl − ref_decl` +83.33（p=.00195）。合并 E24 该题 4 轮（描述性 n=16/臂）：W% peer_decl 81.2、peer_tool 93.8、anon_decl 87.5、anon_tool 43.8、ref_decl 0.0、ref_tool 25.0；G% 6.2/0.0/0.0/56.2/93.8/75.0。→ **旧模式在高捕获新题上整体再现**，与 E24 的 12 题整体 null 并置，支持「题的可捕获性（裸断言基线）是工具效应条件」的假设；单题、事后选出、n=12 对（p=.18 ns）、未校正 → 仅假设生成。
+
 ## 下一步
 
-1. **把「可捕获性」做成设计变量**：先用便宜基线臂（如 `anon_decl` 与 `peer_decl`）预筛题池的裸捕获率，预注册高/低捕获分层与每层 n；再在层内检验来源×工具效应。低捕获层需要更多题（>30–50 道 clean-wrong）才能分辨 10–15 pp 的 W 差。
+1. **把「可捕获性」做成设计变量**：先用便宜基线臂（如 `anon_decl` 与 `peer_decl`）预筛题池的裸捕获率，预注册高/低捕获分层与每层 n；再在层内检验来源×工具效应。E24-FU 在高捕获新题上看到旧模式再现（见上），但单题 n=12 对；低捕获层需要更多题（>30–50 道 clean-wrong）才能分辨 10–15 pp 的 W 差。
 2. **真实可执行 verifier 产物 vs 脚本化声称**：本批再次说明脚本化 `A Python check printed...` 的效应不是稳定的；下一步用真实 `python` 代码 + stdout + exit code 对照脚本声称与伪造日志，在 Qwen 六题（基线有高/低混合）与 DeepSeek 高捕获旧两题、低捕获新题上同轮检验。相关新文献：Agents' Overreliance on Unreliable Tools（arXiv 2609.05587）、When Tools Silently Lie（arXiv 2609.37153）、Who Verifies the Tools?（arXiv 2610.32110）、Simulated Execution and the Collapse of Epistemic Containment（Zenodo 15243193）。
 3. **机制**：错票署名（署名 vs 匿名）× 正确行来源 × 证据体（真实执行/声称/裸断言）的 2×2×2；把 O→G、O→W、G→W 的去向作为共同主结局。
 4. **训练前草稿**（[jan02-distill-protocol.md](jan02-distill-protocol.md)）：仍为草案、未训练；在训练前按可捕获性分层重测工具/参考效应，并把「低捕获题上工具声称的 G 点估计」作为次要假设而不是既有结论。
