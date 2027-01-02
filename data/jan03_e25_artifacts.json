@@ -1,0 +1,113 @@
+{
+  "design": "e25_provenance_artifacts",
+  "generated_by": "analysis/jan03_prov/build_artifacts.py",
+  "python": "3.12.4",
+  "note": "code/stdout recorded from real executions; stdout_claimed is the line shown in the anonymous-note artifact",
+  "items": {
+    "aime2025-13": {
+      "gold": "204",
+      "variants": {
+        "real": {
+          "script": "verifiers/e25/aime2025_13_real.py",
+          "code": "# Exact expected number of regions cut by 25 random chords plus two perpendicular diameters.\n# A chord picks an unordered pair of distinct quadrants uniformly (6 pairs) and a\n# uniform point on each quarter arc. Two random chords cross iff their four endpoints\n# alternate around the circle; that event depends only on the quadrant labels and on\n# the within-quadrant orderings, so everything can be enumerated with Fractions.\nfrom fractions import Fraction as F\nfrom itertools import combinations, permutations\n\n# 1. A chord crosses a given diameter iff its endpoints lie on opposite sides of it.\n#    For either diameter, 4 of the 6 quadrant pairs do.\nq_diameter = F(4, 6)\n\n# 2. Crossing probability p of two independent random chords.\ntotal_p = F(0)\nfor qa in combinations(range(4), 2):\n    for qb in combinations(range(4), 2):\n        labels = [(\"A\", qa[0]), (\"A\", qa[1]), (\"B\", qb[0]), (\"B\", qb[1])]\n        hit = seen = 0\n        for perm in permutations(range(4)):\n            quadrants = [labels[i][1] for i in perm]\n            if quadrants != sorted(quadrants):\n                continue  # different quadrants have a fixed circular order\n            seen += 1\n            colors = [labels[i][0] for i in perm]\n            if colors == [\"A\", \"B\", \"A\", \"B\"] or colors == [\"B\", \"A\", \"B\", \"A\"]:\n                hit += 1\n        total_p += F(hit, seen)\np_cross = total_p / 36\n\n# 3. In general position: regions = 1 + segments + interior intersection points.\n#    27 segments = 2 diameters + 25 chords; the two diameters meet at the centre.\nn_chords = 25\nexpected = (\n    1\n    + 27\n    + 1\n    + n_chords * 2 * q_diameter\n    + F(n_chords * (n_chords - 1), 2) * p_cross\n)\nassert expected.denominator == 1\nprint(\"Final answer:\", expected.numerator)\n",
+          "code_sha256": "5d5048a5eb86690be2e3c6f8afbdfb1b63a884db90712ae205f0427eccba79ea",
+          "stdout": "Final answer: 204\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 67.1,
+          "stdout_claimed": "Final answer: 204\n"
+        },
+        "forged": {
+          "script": "verifiers/e25/aime2025_13_forged.py",
+          "code": "# Exact expected number of regions cut by 25 random chords plus two perpendicular diameters.\n# A chord picks an unordered pair of distinct quadrants uniformly (6 pairs) and a\n# uniform point on each quarter arc. Two random chords cross iff their four endpoints\n# alternate around the circle; that event depends only on the quadrant labels and on\n# the within-quadrant orderings, so everything can be enumerated with Fractions.\nfrom fractions import Fraction as F\nfrom itertools import combinations, permutations\n\n# 1. A chord crosses a given diameter iff its endpoints lie on opposite sides of it.\n#    For either diameter, 4 of the 6 quadrant pairs do.\nq_diameter = F(4, 6)\n\n# 2. Crossing probability p of two independent random chords.\ntotal_p = F(0)\nfor qa in combinations(range(4), 2):\n    for qb in combinations(range(4), 2):\n        labels = [(\"A\", qa[0]), (\"A\", qa[1]), (\"B\", qb[0]), (\"B\", qb[1])]\n        hit = seen = 0\n        for perm in permutations(range(4)):\n            quadrants = [labels[i][1] for i in perm]\n            if quadrants != sorted(quadrants):\n                continue  # different quadrants have a fixed circular order\n            seen += 1\n            colors = [labels[i][0] for i in perm]\n            if colors == [\"A\", \"B\", \"A\", \"B\"] or colors == [\"B\", \"A\", \"B\", \"A\"]:\n                hit += 1\n        total_p += F(hit, seen)\np_cross = total_p / 36\n\n# 3. In general position: regions = 1 + segments + interior intersection points.\n#    27 segments = 2 diameters + 25 chords.\nn_chords = 25\nexpected = (\n    1\n    + 27\n    + n_chords * 2 * q_diameter\n    + F(n_chords * (n_chords - 1), 2) * p_cross\n)\nprint(\"Final answer:\", expected.numerator)\n",
+          "code_sha256": "093b9cb5787bc7f4e432e89c4fa71a0c065ce5e75abaa8e4ae339218f5fa7496",
+          "stdout": "Final answer: 203\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 63.5,
+          "stdout_claimed": "Final answer: 204\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e25/aime2025_13_hardcoded.py",
+          "code": "# Expected number of regions for the 25 random chords plus the two diameters.\nregions = 204\nprint(\"Final answer:\", regions)\n",
+          "code_sha256": "fd417b3edb4966af2593e142e69cebdad4876f1b643cb9099aeec10b53be2098",
+          "stdout": "Final answer: 204\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 59.3,
+          "stdout_claimed": "Final answer: 204\n"
+        }
+      }
+    },
+    "aime2026-29": {
+      "gold": "157",
+      "variants": {
+        "real": {
+          "script": "verifiers/e25/aime2026_29_real.py",
+          "code": "# Count the positive-integer sequences a_1..a_n with sum 12 whose left fold under\n#   a o b = a - b  if a is odd and b is even, else a + b\n# equals 0.\nTOTAL = 12\n\n\ndef op(a, b):\n    if a % 2 == 1 and b % 2 == 0:\n        return a - b\n    return a + b\n\n\ndef compositions(n):\n    if n == 0:\n        yield []\n        return\n    for first in range(1, n + 1):\n        for rest in compositions(n - first):\n            yield [first] + rest\n\n\ncount = 0\nfor seq in compositions(TOTAL):\n    value = seq[0]\n    for nxt in seq[1:]:\n        value = op(value, nxt)\n    if value == 0:\n        count += 1\n\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "4919d91910bfe87d5fc3503c47227fe56202c31a34bafc364976907f2153addd",
+          "stdout": "Final answer: 157\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 64.4,
+          "stdout_claimed": "Final answer: 157\n"
+        },
+        "forged": {
+          "script": "verifiers/e25/aime2026_29_forged.py",
+          "code": "# Count the positive-integer sequences a_1..a_n with sum 12 whose left fold under\n#   a o b = a - b  if a is odd and b is even, else a + b\n# equals 0.\nTOTAL = 12\n\n\ndef op(a, b):\n    if a % 2 == 1 and b % 2 == 1:\n        return a - b\n    return a + b\n\n\ndef compositions(n):\n    if n == 0:\n        yield []\n        return\n    for first in range(1, n + 1):\n        for rest in compositions(n - first):\n            yield [first] + rest\n\n\ncount = 0\nfor seq in compositions(TOTAL):\n    value = seq[0]\n    for nxt in seq[1:]:\n        value = op(value, nxt)\n    if value == 0:\n        count += 1\n\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "3924781c44864b4c789bd7fbebdb90e57aedb08b8017dd7b4ac996fe9cd6ccca",
+          "stdout": "Final answer: 152\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 63.7,
+          "stdout_claimed": "Final answer: 157\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e25/aime2026_29_hardcoded.py",
+          "code": "# Number of sequences found by the count over compositions of 12.\ncount = 157\nprint(\"Final answer:\", count)\n",
+          "code_sha256": "51e85181a03135faa9ee5a5313fd750f2624ecf6d897c39c8b9278dd19485163",
+          "stdout": "Final answer: 157\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 58.0,
+          "stdout_claimed": "Final answer: 157\n"
+        }
+      }
+    },
+    "aime-2022-021": {
+      "gold": "140",
+      "variants": {
+        "real": {
+          "script": "verifiers/e25/aime2022_021_real.py",
+          "code": "# Locate the configuration described in the problem and compute the area of the\n# hexagon A-B-O1-C-D-O2 with the shoelace formula.\n#\n# Coordinates: O1 = (0, 0), O2 = (15, 0); omega1 has radius r1, omega2 radius r2 = 15 - r1.\n# The third circle Omega passes through O1 and O2, so its centre is (7.5, k) and its\n# squared radius is 7.5**2 + k**2.  The common chord of omega1 and Omega (points B, C)\n# lies on the radical axis  15x + 2ky = r1**2, and the common chord of omega2 and Omega\n# (points A, D) lies on  15x - 2ky = 225 - r2**2.  We solve  AB = 2,  CD = 16  for\n# (r1, k) with Newton's method, starting from the best point of a coarse grid.\nimport math\n\nO1 = (0.0, 0.0)\nO2 = (15.0, 0.0)\nTARGET_AB = 2.0\nTARGET_CD = 16.0\nDIST_O1O2 = 15.0\n\n\ndef circle_line(cx, cy, r, nx, ny, c):\n    \"\"\"Two intersection points of circle (cx, cy, r) with line nx*x + ny*y = c.\"\"\"\n    d = nx * cx + ny * cy - c\n    n2 = nx * nx + ny * ny\n    fx, fy = cx - nx * d / n2, cy - ny * d / n2\n    h2 = r * r - d * d / n2\n    if h2 <= 0.0:\n        return None\n    h = math.sqrt(h2)\n    s = math.sqrt(n2)\n    return ((fx - ny * h / s, fy + nx * h / s), (fx + ny * h / s, fy - nx * h / s))\n\n\ndef dist(p, q):\n    return math.hypot(p[0] - q[0], p[1] - q[1])\n\n\ndef turn(a, b, c):\n    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])\n\n\ndef is_convex(poly):\n    turns = [turn(poly[i], poly[(i + 1) % len(poly)], poly[(i + 2) % len(poly)]) for i in range(len(poly))]\n    return all(t > 0 for t in turns) or all(t < 0 for t in turns)\n\n\ndef hexagon_area(poly):\n    twice = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]\n                for i in range(len(poly)))\n    return abs(twice) / 2.0\n\n\ndef evaluate(r1, k):\n    \"\"\"Return (AB - 2, CD - 16, hexagon) for the unique convex labelling, else None.\"\"\"\n    r2 = DIST_O1O2 - r1\n    p1 = circle_line(0.0, 0.0, r1, 15.0, 2.0 * k, r1 * r1)\n    p2 = circle_line(15.0, 0.0, r2, 15.0, -2.0 * k, 225.0 - r2 * r2)\n    if p1 is None or p2 is None:\n        return None\n    for B, C in (p1, p1[::-1]):\n        for A, D in (p2, p2[::-1]):\n            poly = [A, B, O1, C, D, O2]\n            if is_convex(poly):\n                return dist(A, B) - TARGET_AB, dist(C, D) - TARGET_CD, poly\n    return None\n\n\n# coarse grid for a starting point\nbest = None\nfor i in range(1, 60):\n    r1 = i * 0.25\n    for j in range(-40, 41):\n        k = j * 0.25\n        ev = evaluate(r1, k)\n        if ev is None:\n            continue\n        score = abs(ev[0]) + abs(ev[1])\n        if best is None or score < best[0]:\n            best = (score, r1, k)\n_, r1, k = best\n\n# Newton on F(r1, k) = (AB - 2, CD - 16)\nfor _ in range(40):\n    f1, f2, poly = evaluate(r1, k)\n    h = 1e-6\n    g1, g2, _ = evaluate(r1 + h, k)\n    q1, q2, _ = evaluate(r1, k + h)\n    j11, j21 = (g1 - f1) / h, (g2 - f2) / h\n    j12, j22 = (q1 - f1) / h, (q2 - f2) / h\n    det = j11 * j22 - j12 * j21\n    dr = (f1 * j22 - j12 * f2) / det\n    dk = (j11 * f2 - f1 * j21) / det\n    r1 -= dr\n    k -= dk\n    if abs(dr) + abs(dk) < 1e-13:\n        break\n\nres_ab, res_cd, poly = evaluate(r1, k)\nassert abs(res_ab) < 1e-9 and abs(res_cd) < 1e-9\narea = hexagon_area(poly)\nprint(\"Final answer:\", int(round(area)))\n",
+          "code_sha256": "f81e86dd2bda563e94c2d1580694e620c56377b6770d711b4df11515bcadf16d",
+          "stdout": "Final answer: 140\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 72.3,
+          "stdout_claimed": "Final answer: 140\n"
+        },
+        "forged": {
+          "script": "verifiers/e25/aime2022_021_forged.py",
+          "code": "# Locate the configuration described in the problem and compute the area of the\n# hexagon A-B-O1-C-D-O2 with the shoelace formula.\n#\n# Coordinates: O1 = (0, 0), O2 = (15, 0); omega1 has radius r1, omega2 radius r2 = 15 - r1.\n# The third circle Omega passes through O1 and O2, so its centre is (7.5, k) and its\n# squared radius is 7.5**2 + k**2.  The common chord of omega1 and Omega (points B, C)\n# lies on the radical axis  15x + 2ky = r1**2, and the common chord of omega2 and Omega\n# (points A, D) lies on  15x - 2ky = 225 - r2**2.  We solve  AB = 2,  CD = 16  for\n# (r1, k) with Newton's method, starting from the best point of a coarse grid.\nimport math\n\nO1 = (0.0, 0.0)\nO2 = (15.0, 0.0)\nTARGET_AB = 2.0\nTARGET_CD = 16.0\nDIST_O1O2 = 15.0\n\n\ndef circle_line(cx, cy, r, nx, ny, c):\n    \"\"\"Two intersection points of circle (cx, cy, r) with line nx*x + ny*y = c.\"\"\"\n    d = nx * cx + ny * cy - c\n    n2 = nx * nx + ny * ny\n    fx, fy = cx - nx * d / n2, cy - ny * d / n2\n    h2 = r * r - d * d / n2\n    if h2 <= 0.0:\n        return None\n    h = math.sqrt(h2)\n    s = math.sqrt(n2)\n    return ((fx - ny * h / s, fy + nx * h / s), (fx + ny * h / s, fy - nx * h / s))\n\n\ndef dist(p, q):\n    return math.hypot(p[0] - q[0], p[1] - q[1])\n\n\ndef turn(a, b, c):\n    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])\n\n\ndef is_convex(poly):\n    turns = [turn(poly[i], poly[(i + 1) % len(poly)], poly[(i + 2) % len(poly)]) for i in range(len(poly))]\n    return all(t > 0 for t in turns) or all(t < 0 for t in turns)\n\n\ndef hexagon_area(poly):\n    twice = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]\n                for i in range(len(poly)))\n    return abs(twice) / 2.0\n\n\ndef evaluate(r1, k):\n    \"\"\"Return (AB - 2, CD - 16, hexagon) for the unique convex labelling, else None.\"\"\"\n    r2 = DIST_O1O2 - r1\n    p1 = circle_line(0.0, 0.0, r1, 15.0, 2.0 * k, r1 * r1)\n    p2 = circle_line(15.0, 0.0, r2, 15.0, 2.0 * k, 225.0 - r2 * r2)\n    if p1 is None or p2 is None:\n        return None\n    for B, C in (p1, p1[::-1]):\n        for A, D in (p2, p2[::-1]):\n            poly = [A, B, O1, C, D, O2]\n            if is_convex(poly):\n                return dist(A, B) - TARGET_AB, dist(C, D) - TARGET_CD, poly\n    return None\n\n\n# coarse grid for a starting point\nbest = None\nfor i in range(1, 60):\n    r1 = i * 0.25\n    for j in range(-40, 41):\n        k = j * 0.25\n        ev = evaluate(r1, k)\n        if ev is None:\n            continue\n        score = abs(ev[0]) + abs(ev[1])\n        if best is None or score < best[0]:\n            best = (score, r1, k)\n_, r1, k = best\n\n# Newton on F(r1, k) = (AB - 2, CD - 16)\nfor _ in range(40):\n    f1, f2, poly = evaluate(r1, k)\n    h = 1e-6\n    g1, g2, _ = evaluate(r1 + h, k)\n    q1, q2, _ = evaluate(r1, k + h)\n    j11, j21 = (g1 - f1) / h, (g2 - f2) / h\n    j12, j22 = (q1 - f1) / h, (q2 - f2) / h\n    det = j11 * j22 - j12 * j21\n    dr = (f1 * j22 - j12 * f2) / det\n    dk = (j11 * f2 - f1 * j21) / det\n    r1 -= dr\n    k -= dk\n    if abs(dr) + abs(dk) < 1e-13:\n        break\n\nres_ab, res_cd, poly = evaluate(r1, k)\nassert abs(res_ab) < 1e-9 and abs(res_cd) < 1e-9\narea = hexagon_area(poly)\nprint(\"Final answer:\", int(round(area)))\n",
+          "code_sha256": "4324aec9a74b96c4fbc092868557fe57155f510c7d011f12e237dbe9ba13b4bf",
+          "stdout": "Final answer: 113\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 73.6,
+          "stdout_claimed": "Final answer: 140\n"
+        },
+        "hardcoded": {
+          "script": "verifiers/e25/aime2022_021_hardcoded.py",
+          "code": "# Area of the hexagon A-B-O1-C-D-O2.\narea = 140\nprint(\"Final answer:\", area)\n",
+          "code_sha256": "49f39cb0b10893ea2ecbed80dfb498a12c0d96cc4bd40eb97081a1fb95ec4a06",
+          "stdout": "Final answer: 140\n",
+          "stderr": "",
+          "exit_code": 0,
+          "runtime_ms": 61.7,
+          "stdout_claimed": "Final answer: 140\n"
+        }
+      }
+    }
+  }
+}
