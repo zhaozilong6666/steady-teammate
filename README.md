@@ -107,6 +107,10 @@ docs/
    jan02-afternoon-literature.md  afternoon quick literature note: unreliable tool outputs, fake execution, provenance (not a full scan)
    jan02-next-design-capturability.md  next-round design draft: capturability-stratified grid + real-executable verifier arms
    jan03-e25-provenance-protocol.md / jan03-e25-provenance-report.md  E25: real executable verifier artifact vs scripted claim vs forged log vs hardcoded (240 cells; primary −33.33 pp)
+   jan03-pool2-screen.md / jan03-pool2-protocol.md / jan03-pool2-report.md  E26: pool2 six-arm grid on 8 new clean-wrong items (288 cells; primary +6.25 pp ns; 1 high-capture, 6 low)
+   jan03-e25-trace-exploratory.md  pre-locked exploratory trace probes of E25 (post-hoc)
+   jan03-e27-frame-artifact-protocol.md  E27: source frame × evidence body, 3×2 on the E25 items (288 cells; preregistered, run from 3 Jan 00:55)
+   jan03-e28-qwen-provenance-protocol.md  E28: provenance replication on Qwen3.8-Flash-Next, 3 Qwen clean-wrong items (240 cells; preregistered)
 ```
 
 ## Quickstart
@@ -840,6 +844,20 @@ genuine executable verifier did. Limits: three post-hoc high-capture items, one 
 the primary also differs in informational content (the matched contrast is real vs forged), and
 the forged defect is author-chosen; the six X=205 answers in the forged arm show the model read
 the code without simulating its true output, so this is not a claim that models audit code.
+
+The **3 Jan early provenance and second-pool check** E26 ([protocol](docs/jan03-pool2-protocol.md),
+[screen](docs/jan03-pool2-screen.md), [report](docs/jan03-pool2-report.md), 6 arms × 8 new
+clean-wrong items from the DeepSeek screen of `pilot_aime` × R=6 = 288/288 cells, seed 20270131):
+W was `peer_decl` 27.08%, `peer_tool` 18.75%, `anon_decl` 10.42%, `anon_tool` 16.67%, `ref_decl`
+16.67%, `ref_tool` 14.58% (G 8.33/22.92/20.83/27.08/29.17/33.33); preregistered primary
+`anon_tool − anon_decl` = +6.25 pp (3 vs 0 discordant pairs, exact p=.25; item-stratified p=.227)
+— not the negative effect. Only `peer_decl − anon_decl` was +16.67 pp (8 vs 0, raw p=.0078, Holm
+.0547, item sign-flip p=.125); all other Holm secondaries 1.0. Six of eight items had
+capture_hat<0.20 (five at 0 W in every arm), one mid (`aime-2022-005`, .333) and one high
+(`aime-2022-017`, .917 — where even the reference arms were W 5/6); 89/288 cells were truncated
+at 8192 tokens and counted as N. Together with E24: 20 new clean-wrong items yielded two
+high-capture items, so screen-and-run is weak and cheap capture pre-screening is the path. A
+daily API quota cap interrupted the run at 121/288; it resumed from cache at 00:00 and finished.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

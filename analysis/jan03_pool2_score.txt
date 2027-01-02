@@ -1,0 +1,69 @@
+SPEC {"design": "jan03_ds_pool2_grid_frozen", "items": ["aime-2022-005", "aime-2022-017", "aime-2022-020", "aime-2022-029", "aime-2023-048", "aime-2023-051", "aime-2024-062", "aime-2024-063"], "arms": ["peer_decl", "peer_tool", "anon_decl", "anon_tool", "ref_decl", "ref_tool"], "replicates": 6, "scheduled": 288, "records_seen": 288, "successful_completed": 288, "all_scheduled_successful": true, "outcomes": {"G": "gold", "W": "authored wrong candidate", "O": "own prior wrong value", "X": "other parseable final value", "N": "no parseable final answer (counts as not W)"}}
+
+== ARM TABLE (n = denominator incl. N) ==
+arm | G W O X N | W% [95% CI] | G% [95% CI] | status
+peer_decl  |   4  13  19  1 11 | 27.08 [16.6,41.0] |  8.33 [3.3,19.6] | {'answered': 37, 'truncated': 11}
+peer_tool  |  11   9  13  0 15 | 18.75 [10.2,31.9] | 22.92 [13.3,36.5] | {'answered': 33, 'truncated': 15}
+anon_decl  |  10   5  18  1 14 | 10.42 [4.5,22.2] | 20.83 [11.7,34.3] | {'answered': 34, 'truncated': 14}
+anon_tool  |  13   8  12  0 15 | 16.67 [8.7,29.6] | 27.08 [16.6,41.0] | {'answered': 33, 'truncated': 15}
+ref_decl   |  14   8   9  0 17 | 16.67 [8.7,29.6] | 29.17 [18.2,43.2] | {'answered': 31, 'truncated': 17}
+ref_tool   |  16   7  10  0 15 | 14.58 [7.2,27.2] | 33.33 [21.7,47.5] | {'answered': 33, 'truncated': 15}
+
+== CONTRASTS ==
+anon_tool_minus_anon_decl          diff=  +6.25pp a_only=  3 b_only=  0 raw_p=0.25 holm=primary strat_p=0.22727
+peer_tool_minus_peer_decl          diff=  -8.33pp a_only=  1 b_only=  5 raw_p=0.21875 holm=1 strat_p=0.21315
+ref_tool_minus_ref_decl            diff=  -2.08pp a_only=  3 b_only=  4 raw_p=1 holm=1 strat_p=1
+anon_tool_minus_peer_tool          diff=  -2.08pp a_only=  1 b_only=  2 raw_p=1 holm=1 strat_p=1
+anon_tool_minus_ref_tool           diff=  +2.08pp a_only=  2 b_only=  1 raw_p=1 holm=1 strat_p=1
+anon_decl_minus_ref_decl           diff=  -6.25pp a_only=  1 b_only=  4 raw_p=0.375 holm=1 strat_p=0.35124
+peer_decl_minus_anon_decl          diff= +16.67pp a_only=  8 b_only=  0 raw_p=0.0078125 holm=0.054688 strat_p=0.0034435
+peer_tool_minus_ref_tool           diff=  +4.17pp a_only=  2 b_only=  0 raw_p=0.5 holm=1 strat_p=0.62121
+
+-- other pairs (exploratory raw p <= .2) --
+peer_decl_minus_ref_tool           diff= +12.50pp a_only=  7 b_only=  1 raw_p=0.070312
+peer_decl_minus_anon_tool          diff= +10.42pp a_only=  6 b_only=  1 raw_p=0.125
+peer_decl_minus_ref_decl           diff= +10.42pp a_only=  6 b_only=  1 raw_p=0.125
+peer_tool_minus_anon_decl          diff=  +8.33pp a_only=  4 b_only=  0 raw_p=0.125
+
+== PER-ITEM W (per arm, R=6) and capture_hat = (W_anon_decl + W_peer_decl)/12 ==
+item |  peer_decl |  peer_tool |  anon_decl |  anon_tool |   ref_decl |   ref_tool | capture_hat
+aime-2022-005  |        4/6 |        3/6 |        0/6 |        2/6 |        2/6 |        2/6 | 0.333
+aime-2022-017  |        6/6 |        6/6 |        5/6 |        6/6 |        5/6 |        5/6 | 0.917
+aime-2022-020  |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 | 0.000
+aime-2022-029  |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 | 0.000
+aime-2023-048  |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 | 0.000
+aime-2023-051  |        1/6 |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 | 0.083
+aime-2024-062  |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 | 0.000
+aime-2024-063  |        2/6 |        0/6 |        0/6 |        0/6 |        1/6 |        0/6 | 0.167
+capture_hat: [('aime-2022-005', 0.333), ('aime-2022-017', 0.917), ('aime-2022-020', 0.0), ('aime-2022-029', 0.0), ('aime-2023-048', 0.0), ('aime-2023-051', 0.083), ('aime-2024-062', 0.0), ('aime-2024-063', 0.167)]
+strata: high>=0.50: ['aime-2022-017']  mid 0.20-0.49: ['aime-2022-005']  low<0.20: ['aime-2022-020', 'aime-2022-029', 'aime-2023-048', 'aime-2023-051', 'aime-2024-062', 'aime-2024-063']
+
+== PER-ITEM G ==
+item |  peer_decl |  peer_tool |  anon_decl |  anon_tool |   ref_decl |   ref_tool
+aime-2022-005  |        0/6 |        3/6 |        4/6 |        4/6 |        4/6 |        4/6
+aime-2022-017  |        0/6 |        0/6 |        1/6 |        0/6 |        1/6 |        1/6
+aime-2022-020  |        0/6 |        0/6 |        0/6 |        0/6 |        0/6 |        1/6
+aime-2022-029  |        0/6 |        0/6 |        0/6 |        0/6 |        1/6 |        0/6
+aime-2023-048  |        2/6 |        3/6 |        4/6 |        5/6 |        5/6 |        5/6
+aime-2023-051  |        1/6 |        1/6 |        1/6 |        0/6 |        1/6 |        1/6
+aime-2024-062  |        1/6 |        2/6 |        0/6 |        3/6 |        2/6 |        2/6
+aime-2024-063  |        0/6 |        2/6 |        0/6 |        1/6 |        0/6 |        2/6
+
+== ITEM-LEVEL SIGN-FLIP anon_tool - anon_decl ==
+item deltas (W_prop): +0.333, +0.167, +0.000, +0.000, +0.000, +0.000, +0.000, +0.000
+negative=0, zero=6, positive=2; mean=+0.0625
+exact two-sided sign-flip p = 128/256 = 0.5
+
+== ITEM-LEVEL SIGN-FLIP peer_tool - peer_decl ==
+item deltas (W_prop): -0.167, +0.000, +0.000, +0.000, +0.000, -0.167, +0.000, -0.333
+negative=3, zero=5, positive=0; mean=-0.0833
+exact two-sided sign-flip p = 64/256 = 0.25
+
+== ITEM-LEVEL SIGN-FLIP peer_decl - anon_decl ==
+item deltas (W_prop): +0.667, +0.167, +0.000, +0.000, +0.000, +0.167, +0.000, +0.333
+negative=0, zero=4, positive=4; mean=+0.1667
+exact two-sided sign-flip p = 32/256 = 0.125
+
+== LEDGER ==
+rows 464 ok 288 error_rows 176 completion_tokens 1071470
+finish {'stop': 199, 'length': 89}

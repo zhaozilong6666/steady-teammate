@@ -15,3 +15,9 @@
 - `docs/jan03-e25-provenance-report.md` 补逐题不一致对 0:2 / 0:7 / 1:8（`6efb36c`）；`docs/innovation-brief.md` §20（`49cd4da`）。
 - E28 预注册（`0be9627`）：Qwen 上的 provenance 复制（3 道 Qwen clean-wrong 题 `aime-2022-005`/`aime-2022-029`/`aime-2023-047`，各自写了真可执行 verifier 459/244/81；forged 真跑 1095/196/5），5 臂 × R=16 = 240 格，seed 20270201，模型 `Qwen3.8-Flash-Next`，调度哈希 `71a132d6…f24588`。
 - 队列：00:00 后 ① E26 剩余 167 格（自动续跑）→ 报告；② E27（288 格）；③ E28（240 格，视额度）。
+
+## 00:54–00:55 E26 完成 + E27 启动
+
+- E26 于 00:54:13 跑完 **288/288**（00:00:20 续跑成功；此前缓存 121，本轮补 167；464 行 ledger = 288 成功 + 176 瞬态错误行）。结果：W% `peer_decl` 27.08、`peer_tool` 18.75、`anon_decl` 10.42、`anon_tool` 16.67、`ref_decl` 16.67、`ref_tool` 14.58；**主对比 `anon_tool − anon_decl` = +6.25 pp（3:0），p=.25，ns**；`peer_decl − anon_decl` +16.67 pp（Holm .0547 边缘）；capture_hat 高 1（`aime-2022-017` 0.917，参考臂也 W 5/6）、中 1（`aime-2022-005` .333）、低 6；N=89/288（30.9% 截断）。报告 `docs/jan03-pool2-report.md`、分 `analysis/jan03_pool2_score.txt`。
+- 00:54:45 启动 **E27**（来源框 × 证据体 3×2，288 格，seed 20270132，`run_e27_frame.py --workers 10` → `analysis/jan03_e27_frame.log`）。
+- 队列：① E27 → 计分 → 报告 → commit；② E28（Qwen provenance，240 格，`run_e28.py`）；③ 视额度决定其它；④ 早晨总结（`docs/jan03-morning-snapshot.md`）+ README/创新简报/日志收尾，全部 push。
