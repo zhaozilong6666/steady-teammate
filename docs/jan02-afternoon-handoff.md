@@ -47,6 +47,7 @@
 
 ## 文件
 
+- 一页式索引：`docs/jan02-afternoon-final-snapshot.md`。
 - 新报告：`docs/jan02-newpool-report.md`；协议：`docs/jan02-newpool-protocol.md`；E24-FU 协议/报告：`docs/jan02-newpool-fu-protocol.md`、`docs/jan02-newpool-fu-report.md`；下午文献速记：`docs/jan02-afternoon-literature.md`（3 篇读到摘要原文 + 搜索片段清单，未并入 literature.md）；下一轮设计草案：`docs/jan02-next-design-capturability.md`（可捕获性分层 + 真实执行产物，未运行）；本交接：`docs/jan02-afternoon-handoff.md`。
 - 更新：`docs/jan02-day-summary.md`（标题/规模/第 12 行/文末新节）、`docs/innovation-brief.md` §19、`README.md`（清单 E24 bullet、docs 列表、叙述段、draft 说明）。
 - 新代码：`analysis/jan02_newpool/{screen_new,rescreen_long,gen_cues,gen_cues_extra,build_dataset,run_newpool,analyze_extra}.py`；`tests/test_newpool_data.py`；`analysis/jan02_day/aggregate_runs.py` 加入 `jan02_newpool_grid`。
