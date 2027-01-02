@@ -103,6 +103,8 @@ docs/
    jan02-authority-synonyms-protocol.md / jan02-authority-synonyms-report.md  authority-label synonyms ladder (288 cells)
    jan02-newpool-protocol.md / jan02-newpool-report.md  E24: DeepSeek six-arm grid on 12 new clean-wrong items (288 cells; primary not replicated)
    jan02-newpool-fu-protocol.md / jan02-newpool-fu-report.md  E24-FU: exploratory 72-cell follow-up on the sole high-capture new item (old pattern recurs)
+   jan02-afternoon-literature.md  afternoon quick literature note: unreliable tool outputs, fake execution, provenance (not a full scan)
+   jan02-next-design-capturability.md  next-round design draft (not run): capturability-stratified grid + real-executable verifier arms
 ```
 
 ## Quickstart

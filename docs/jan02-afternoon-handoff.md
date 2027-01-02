@@ -47,7 +47,7 @@
 
 ## 文件
 
-- 新报告：`docs/jan02-newpool-report.md`；协议：`docs/jan02-newpool-protocol.md`；本交接：`docs/jan02-afternoon-handoff.md`。
+- 新报告：`docs/jan02-newpool-report.md`；协议：`docs/jan02-newpool-protocol.md`；E24-FU 协议/报告：`docs/jan02-newpool-fu-protocol.md`、`docs/jan02-newpool-fu-report.md`；下午文献速记：`docs/jan02-afternoon-literature.md`（3 篇读到摘要原文 + 搜索片段清单，未并入 literature.md）；下一轮设计草案：`docs/jan02-next-design-capturability.md`（可捕获性分层 + 真实执行产物，未运行）；本交接：`docs/jan02-afternoon-handoff.md`。
 - 更新：`docs/jan02-day-summary.md`（标题/规模/第 12 行/文末新节）、`docs/innovation-brief.md` §19、`README.md`（清单 E24 bullet、docs 列表、叙述段、draft 说明）。
 - 新代码：`analysis/jan02_newpool/{screen_new,rescreen_long,gen_cues,gen_cues_extra,build_dataset,run_newpool,analyze_extra}.py`；`tests/test_newpool_data.py`；`analysis/jan02_day/aggregate_runs.py` 加入 `jan02_newpool_grid`。
 - 数据：`data/jan02_newpool_benchmark.jsonl`、`data/jan02_newpool_cues.json`。
@@ -62,3 +62,9 @@
 - 对比（12 对，全部探索性未校正）：主 `anon_tool − anon_decl` **−41.67 pp**（2 vs 7，**p=.1797 ns**）；`peer_tool − peer_decl` +16.67（2 vs 0，p=.5）；`ref_tool − ref_decl` +16.67（p=.5）；`anon_tool − peer_tool` −58.33（0 vs 7，p=.0156）；`anon_decl − ref_decl` +83.33（10 vs 0，p=.00195）；`anon_tool − ref_decl` +41.67（5 vs 0，p=.0625）；`anon_tool − ref_tool` +25.0（4 vs 1，p=.375）。
 - **与 E24 该题 4 轮合并（描述性 n=16/臂）**：W%/G%——peer_decl 81.2/6.2、peer_tool 93.8/0.0、anon_decl 87.5/0.0、anon_tool **43.8/56.2**、ref_decl **0.0/93.8**、ref_tool 25.0/75.0。
 - **判读**：高捕获新题上旧模式整体再现（匿名+工具降 W 且回 G；署名同伴+工具无收益甚至略升；参考臂强保护）；与 E24 整体 null 并置，支持「**题的可捕获性（裸断言基线）是 E20–E22 工具效应的条件**」假设。**不能当确证**：单题、事后选出、n=12 对（p=.18 ns）、未校正、preset wrong 132 与 gold 140 仅差 8；需在预筛高/低捕获分层上正式预注册检验。未做：真实 verifier 产物、机制 2×2×2、训练、GPU 实例。
+
+
+## 17:20–17:35 收尾补充（文献与下一轮设计，无 API 调用）
+
+- **[jan02-afternoon-literature.md](jan02-afternoon-literature.md)**：抓取 3 篇 arXiv 摘要原文——(1) Agents' Overreliance on Unreliable Tools（arXiv:2609.05587：14 模型×3 工具，被篡改的工具返回采纳率均值 >1/3、web search 达 68%，常覆盖正确答案；verification prompts 有效、post-training 收益有限）；(2) When Tools Silently Lie（arXiv:2609.37153：ToxicBench，poisoning 降任务成功率 26–39 pp，反复 poisoning 下「检查后仍采纳」）；(3) Who Verifies the Tools?（arXiv:2610.32110：formatter 遗漏信息使 verifier 从 90/90 接受错答变为 90/90 拒绝）。另有 7 条只见搜索片段的条目（Simulated Execution…、Assertion-Conditioned Compliance…、Tool Receipts…、Agentic Scaffolding Amplifies Sycophantic… 等）。**不是系统文献增量**，未写入 literature.md/references.bib。
+- **[jan02-next-design-capturability.md](jan02-next-design-capturability.md)**（草案，未预注册、未运行）：E25 预案——阶段 1 用 2 个基线臂（anon_decl/peer_decl × R=2）预筛题池的可捕获性并预注册高/中/低分层阈值；阶段 2 高捕获层 6 臂 × 8 题 × R=5=240 格主检验 `anon_tool − anon_decl` + 分层交互，低捕获层只描述；阶段 3 provenance 臂（decl/claim/real 可执行 verifier/fake_log）。含精确 McNemar 功效：按 FU 的 22:78 不一致对拆分约需 18 个不一致对（每臂 24–32 对较稳）；低捕获层需数百对、不设确证检验。题源需新题（现有 MathArena 60 + fresh60 60 已用尽），并给出预计吞吐/预算。
