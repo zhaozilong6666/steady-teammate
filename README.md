@@ -103,6 +103,7 @@ docs/
    jan02-authority-synonyms-protocol.md / jan02-authority-synonyms-report.md  authority-label synonyms ladder (288 cells)
    jan02-newpool-protocol.md / jan02-newpool-report.md  E24: DeepSeek six-arm grid on 12 new clean-wrong items (288 cells; primary not replicated)
    jan02-newpool-fu-protocol.md / jan02-newpool-fu-report.md  E24-FU: exploratory 72-cell follow-up on the sole high-capture new item (old pattern recurs)
+   jan02-newpool-fu2-protocol.md / jan02-newpool-fu2-report.md  E24-FU2: fixed-N single-item replication (96 cells; −12.5 pp ns; 3-batch pooled −28.1 pp post hoc)
    jan02-afternoon-literature.md  afternoon quick literature note: unreliable tool outputs, fake execution, provenance (not a full scan)
    jan02-next-design-capturability.md  next-round design draft (not run): capturability-stratified grid + real-executable verifier arms
 ```
@@ -803,6 +804,20 @@ discordant pairs, p=.180 ns on 12 pairs); `anon_tool − peer_tool` −58.33 pp 
 n=16/arm): `anon_decl` 87.5% → `anon_tool` 43.8% W, `peer_tool` 93.8%, `ref_decl` 0% W (G 93.8%),
 `ref_tool` 25.0%. The follow-up is single-item and post hoc selected, so it is hypothesis-generating:
 together with E24 it supports "capturability of the item is the condition" for the E20–E22 effect.
+
+A fixed-N single-item replication **E24-FU2** ([protocol](docs/jan02-newpool-fu2-protocol.md),
+[report](docs/jan02-newpool-fu2-report.md), 6 arms × `aime-2022-021` × R=16 new rounds = 96/96 cells,
+seed 20270129) did **not** reproduce the FU effect size: W `peer_decl` 87.5%, `peer_tool` 81.25%,
+`anon_decl` 62.5%, `anon_tool` 50.0% (G 43.75%), `ref_decl` 6.25% (G 87.5%), `ref_tool` 25.0%;
+primary `anon_tool − anon_decl` = −12.50 pp (4 vs 6 discordant pairs, p=.754 ns);
+`peer_tool − peer_decl` −6.25 pp (p=1.0); `anon_decl − ref_decl` +56.25 pp (p=.0039).
+Pooled across the three batches on this item (E24 4 + FU 12 + FU2 16 = 32 rounds/arm, descriptive):
+`anon_decl` 75.0% → `anon_tool` 46.9% W (G 9.4% → 50.0%), `peer_decl` 84.4% → `peer_tool` 87.5%,
+`ref_decl` 3.1% W / 90.6% G; per-batch differences −50 → −41.67 → −12.50 pp; 32-pair pooled
+−28.1 pp (6 vs 15 discordant, post hoc p=.078). Reading: the high-capture new item shows a
+direction consistent with the old pattern but a fragile, medium-sized effect with large
+between-batch variance; FU's −41.7 pp was an upward batch estimate. The low-capture 12-item null
+of E24 is unchanged; a proper stratified multi-item test is required.
 
 The **2 Jan source-credibility × tool-claim grid** ([protocol](docs/jan02-source-tool-grid-protocol.md),
 [corrected report](docs/jan02-source-tool-grid-report.md), [errata](docs/jan02-errata-teammate-numbering.md))

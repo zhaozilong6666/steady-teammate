@@ -41,7 +41,7 @@ def main() -> None:
         "jan02_auth_qwen", "jan02_cross_deepseek", "jan02_grid_qwen_r2",
         "jan02_dsgrid_qwen", "jan02_dsgrid_rep", "jan02_dsgrid_rep2", "jan02_toolspec",
         "jan02_neutral_peer_fix", "jan02_cross_deepseek_peer_fix",
-        "jan02_grid_qwen", "jan02_newpool_grid", "jan02_newpool_fu",
+        "jan02_grid_qwen", "jan02_newpool_grid", "jan02_newpool_fu", "jan02_newpool_fu2",
     ]
     out = []
     for run in runs:
@@ -49,7 +49,7 @@ def main() -> None:
             out.append(summarize(run))
     if not sys.argv[1:]:
         # Include the afternoon E24 run only once its ledger is complete.
-        for _run in ("jan02_newpool_grid", "jan02_newpool_fu"):
+        for _run in ("jan02_newpool_grid", "jan02_newpool_fu", "jan02_newpool_fu2"):
             summary = ROOT / "runs" / _run / "summary.json"
             if not summary.exists():
                 out = [r for r in out if r["run"] != _run]

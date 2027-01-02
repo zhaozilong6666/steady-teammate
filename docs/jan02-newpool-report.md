@@ -139,6 +139,7 @@ E24 在 2027-01-02 下午新筛出的 **12 道 DeepSeek-V4.1-Flash clean-wrong �
 ## 追加：E24-FU（17:06–17:17，72/72）——唯一高捕获新题 `aime-2022-021` 的探索性追加轮次
 
 E24 逐题表显示 5/12 题全臂 W=0、唯一高捕获新题是 `aime-2022-021`。17:06 预注册（[jan02-newpool-fu-protocol.md](jan02-newpool-fu-protocol.md)，commit `9b4fb8e`）同六臂 × 1 题 × R=12 新轮次（seed 20270128，`runs/jan02_newpool_fu`，72/72，138,939 tokens），完整报告 [jan02-newpool-fu-report.md](jan02-newpool-fu-report.md)。**新 12 轮（n=12/臂）W% / G%**：`peer_decl` 83.3/0.0、`peer_tool` **100.0**/0.0、`anon_decl` 83.3/0.0、`anon_tool` **41.7/58.3**、`ref_decl` **0.0/91.7**、`ref_tool` 16.7/83.3；主 `anon_tool − anon_decl` = **−41.67 pp**（2 vs 7 不一致对，p=.1797 ns）；`peer_tool − peer_decl` +16.67（p=.5）；`anon_tool − peer_tool` −58.33（p=.0156）；`anon_decl − ref_decl` +83.33（p=.00195）。合并 E24 该题 4 轮（描述性 n=16/臂）：W% peer_decl 81.2、peer_tool 93.8、anon_decl 87.5、anon_tool 43.8、ref_decl 0.0、ref_tool 25.0；G% 6.2/0.0/0.0/56.2/93.8/75.0。→ **旧模式在高捕获新题上整体再现**，与 E24 的 12 题整体 null 并置，支持「题的可捕获性（裸断言基线）是工具效应条件」的假设；单题、事后选出、n=12 对（p=.18 ns）、未校正 → 仅假设生成。
+**后续 E24-FU2（17:22–17:40；同题 × 6 臂 × R=16 固定样本，96/96，seed 20270129）未复现该大效应：主对比 −12.50 pp（4 vs 6 不一致对，p=.754 ns）；三批（E24 4 轮 + FU 12 轮 + FU2 16 轮 = 32 轮/臂，描述性）汇总：anon_decl 75.0% → anon_tool 46.9% W（−28.1 pp，post hoc 6 vs 15 对 p=.078），G 9.4% → 50.0%，peer_decl 84.4% → peer_tool 87.5%，ref_decl 3.1% W / 90.6% G。故本节「旧模式整体再现」应改读为「方向一致、量级可能中等（约 −20~−30 pp）、统计脆弱、批间方差大」。见 [jan02-newpool-fu2-report.md](jan02-newpool-fu2-report.md)。**
 
 ## 下一步
 

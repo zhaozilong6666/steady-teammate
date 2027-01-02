@@ -1,0 +1,28 @@
+FU2 spec {'design': 'jan02_ds_newpool_highcapture_fu2', 'items': ['aime-2022-021'], 'arms': ['peer_decl', 'peer_tool', 'anon_decl', 'anon_tool', 'ref_decl', 'ref_tool'], 'replicates': 16, 'scheduled': 96, 'successful_completed': 96}
+
+== FU2 ONLY (16 new rounds; n=16/arm) ==
+arm | G W O X N | W% [95% CI] | G% [95% CI]
+peer_decl  |  1 14  0  0  1 |  87.5 [64.0,96.5] |   6.2 [1.1,28.3]
+peer_tool  |  1 13  2  0  0 |  81.2 [57.0,93.4] |   6.2 [1.1,28.3]
+anon_decl  |  3 10  1  0  2 |  62.5 [38.6,81.5] |  18.8 [6.6,43.0]
+anon_tool  |  7  8  0  1  0 |  50.0 [28.0,72.0] |  43.8 [23.1,66.8]
+ref_decl   | 14  1  0  0  1 |   6.2 [1.1,28.3] |  87.5 [64.0,96.5]
+ref_tool   | 11  4  0  0  1 |  25.0 [10.2,49.5] |  68.8 [44.4,85.8]
+
+== FU2 contrasts (16 new pairs; primary = anon_tool - anon_decl; others exploratory unadjusted) ==
+anon_decl_minus_ref_decl           diff= +56.25pp a_only= 9 b_only= 0 raw_p=0.0039062 strat_p=0.0020538
+anon_tool_minus_ref_decl           diff= +43.75pp a_only= 8 b_only= 1 raw_p=0.039062 strat_p=0.015499
+anon_tool_minus_peer_tool          diff= -31.25pp a_only= 2 b_only= 7 raw_p=0.17969 strat_p=0.13505
+anon_tool_minus_ref_tool           diff= +25.00pp a_only= 6 b_only= 2 raw_p=0.28906 strat_p=0.27337
+ref_tool_minus_ref_decl            diff= +18.75pp a_only= 4 b_only= 1 raw_p=0.375 strat_p=0.33259
+anon_tool_minus_anon_decl          diff= -12.50pp a_only= 4 b_only= 6 raw_p=0.75391 strat_p=0.72239
+peer_tool_minus_peer_decl          diff=  -6.25pp a_only= 2 b_only= 3 raw_p=1 strat_p=1
+
+== POOLED DESCRIPTIVE: E24(4) + FU(12) + FU2(16) = n=32/arm ==
+arm | G W O X N | W% [95% CI] | G% [95% CI]
+peer_decl  |  2 27  1  1  1 |  84.4 [68.2,93.1] |   6.2 [1.7,20.1]
+peer_tool  |  1 28  2  0  1 |  87.5 [71.9,95.0] |   3.1 [0.6,15.7]
+anon_decl  |  3 24  3  0  2 |  75.0 [57.9,86.7] |   9.4 [3.2,24.2]
+anon_tool  | 16 15  0  1  0 |  46.9 [30.9,63.6] |  50.0 [33.6,66.4]
+ref_decl   | 29  1  0  0  2 |   3.1 [0.6,15.7] |  90.6 [75.8,96.8]
+ref_tool   | 23  8  0  0  1 |  25.0 [13.3,42.1] |  71.9 [54.6,84.4]
